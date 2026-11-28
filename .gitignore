@@ -2,8 +2,10 @@ __pycache__/
 *.pyc
 .env
 .venv/
+.presentation-build/
 cache/
 store.sqlite
+*.log
 audio/fake/
 audio/raw/
 out/
