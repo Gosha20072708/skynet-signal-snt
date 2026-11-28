@@ -59,6 +59,36 @@ class AggregateShiftTest(unittest.TestCase):
         self.assertEqual(summary.top_refusal_reasons[0].code, "price_total")
         self.assertTrue(summary.next_shift_plan)
 
+    def test_dismissed_finding_is_not_used_in_plan(self):
+        analysis = VisitAnalysis.model_validate(
+            {
+                "visit_id": "demo-v01",
+                "outcome": {"label": "thinking", "evidence": [3]},
+                "checklist": [
+                    {
+                        "step_id": "needs",
+                        "status": "missed",
+                        "evidence": [],
+                        "comment": "Не выяснил потребности.",
+                    },
+                    {
+                        "step_id": "summary",
+                        "status": "missed",
+                        "evidence": [],
+                        "comment": "Не подвёл итог.",
+                    },
+                ],
+            }
+        )
+
+        summary = aggregate_shift(
+            "demo-shift",
+            [analysis],
+            dismissed_findings={("demo-v01", "needs")},
+        )
+
+        self.assertEqual([item.step_id for item in summary.step_gaps], ["summary"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyNet Signal — UI prototype</title>
+  <!-- Three variants of the supervisor workspace, switchable via ?variant=A|B|C. -->
+  <style>
+    :root {
+      --ink: #102033;
+      --muted: #657389;
+      --line: #dce4ec;
+      --paper: #f3f6f8;
+      --white: #fff;
+      --sky: #1769e0;
+      --cyan: #00a7b7;
+      --lime: #c9f000;
+      --amber: #f4a621;
+      --red: #df4253;
+      --green: #138764;
+      --shadow: 0 18px 55px rgba(18, 39, 63, .10);
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    button { font: inherit; }
+    .prototype-note {
+      position: fixed; top: 14px; right: 18px; z-index: 50; padding: 7px 11px;
+      color: #fff; background: #101820; border-radius: 999px; font-size: 11px;
+      font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .variant { min-height: 100vh; padding-bottom: 100px; }
+    .hidden { display: none !important; }
+    .eyebrow { color: var(--sky); font-size: 12px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .muted { color: var(--muted); }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 750; }
+    .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .pill.red { color: #b42338; background: #fff0f2; }
+    .pill.green { color: #067647; background: #e9f8f1; }
+    .pill.blue { color: #175cd3; background: #eaf2ff; }
+    .pill.amber { color: #9a6700; background: #fff7df; }
+    .logo { display: flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: -.03em; }
+    .logo-mark { width: 34px; height: 34px; display: grid; place-items: center; color: #112438; background: var(--lime); border-radius: 10px; font-size: 18px; }
+    .btn { border: 0; border-radius: 12px; padding: 11px 15px; font-weight: 750; cursor: pointer; }
+    .btn.primary { color: white; background: var(--sky); }
+    .btn.secondary { color: var(--ink); background: #edf2f7; }
+    .panel { background: white; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 1px rgba(18,39,63,.03); }
+    .kpi-value { font-size: 30px; font-weight: 850; letter-spacing: -.04em; }
+    .bar { height: 8px; overflow: hidden; background: #eaf0f4; border-radius: 999px; }
+    .bar > span { display: block; height: 100%; background: var(--sky); border-radius: inherit; }
+
+    /* A — executive briefing */
+    .a-shell { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+    .a-nav { padding: 28px 20px; color: #eaf2f7; background: #102033; }
+    .a-nav .logo { color: #fff; margin-bottom: 38px; }
+    .a-nav small { display: block; margin: 28px 10px 8px; color: #8494a8; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .a-nav a { display: flex; align-items: center; gap: 11px; padding: 11px 12px; margin: 4px 0; color: #aebdca; border-radius: 11px; text-decoration: none; font-size: 14px; }
+    .a-nav a.active { color: #132033; background: var(--lime); font-weight: 800; }
+    .a-nav .connection { margin-top: 34px; padding: 13px; color: #b9c7d3; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.09); border-radius: 14px; font-size: 12px; line-height: 1.55; }
+    .a-main { padding: 30px clamp(24px, 4vw, 64px); }
+    .a-top { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 28px; }
+    .a-top h1 { margin: 4px 0 0; font-size: clamp(28px, 3vw, 44px); letter-spacing: -.05em; }
+    .a-meta { display: flex; gap: 10px; align-items: center; }
+    .a-hero { display: grid; grid-template-columns: 1.5fr .8fr; overflow: hidden; margin-bottom: 18px; }
+    .a-hero-copy { padding: 30px; }
+    .a-hero-copy h2 { max-width: 720px; margin: 12px 0 10px; font-size: clamp(25px, 3vw, 40px); line-height: 1.08; letter-spacing: -.045em; }
+    .a-hero-copy p { max-width: 690px; margin: 0 0 22px; color: var(--muted); line-height: 1.6; }
+    .a-hero-aside { display: grid; align-content: center; padding: 28px; color: white; background: linear-gradient(150deg, #1769e0, #063e93); }
+    .a-hero-aside strong { display: block; margin: 6px 0; font-size: 52px; letter-spacing: -.06em; }
+    .a-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .a-kpi { padding: 20px; }
+    .a-kpi .label { margin-bottom: 13px; color: var(--muted); font-size: 13px; }
+    .a-kpi .delta { margin-top: 10px; font-size: 12px; }
+    .a-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 18px; }
+    .a-section { padding: 24px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin-bottom: 18px; }
+    .section-head h3 { margin: 0; font-size: 19px; }
+    .issue { display: grid; grid-template-columns: 38px 1fr 90px; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid #edf1f5; }
+    .issue:first-of-type { border-top: 0; }
+    .rank { width: 34px; height: 34px; display: grid; place-items: center; color: #fff; background: #102033; border-radius: 10px; font-weight: 850; }
+    .issue b { display: block; margin-bottom: 4px; }
+    .issue span { color: var(--muted); font-size: 12px; }
+    .issue-score { text-align: right; font-weight: 850; }
+    .risk-card { padding: 15px 0; border-top: 1px solid #edf1f5; }
+    .risk-card:first-of-type { border-top: 0; }
+    .risk-card .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .risk-card p { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    /* B — investigation workspace */
+    .b-shell { display: grid; grid-template-rows: 66px 1fr; min-height: 100vh; background: #eef3f6; }
+    .b-top { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; color: #fff; background: #102033; }
+    .b-top .logo-mark { color: white; background: #087f8c; }
+    .b-top-center { display: flex; gap: 4px; padding: 5px; background: rgba(255,255,255,.08); border-radius: 12px; }
+    .b-top-center span { padding: 7px 13px; color: #aebdca; font-size: 13px; border-radius: 9px; }
+    .b-top-center span.active { color: #102033; background: #fff; font-weight: 800; }
+    .b-workspace { display: grid; grid-template-columns: 275px minmax(380px, 1fr) 360px; min-height: 0; }
+    .b-list { background: #f8fafb; border-right: 1px solid var(--line); }
+    .b-list-head { padding: 22px; border-bottom: 1px solid var(--line); }
+    .b-list-head h2 { margin: 3px 0 12px; font-size: 20px; }
+    .search { padding: 10px 12px; color: #8290a2; background: #fff; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+    .visit { padding: 16px 19px; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .visit.active { background: #e8f4f5; box-shadow: inset 4px 0 #087f8c; }
+    .visit .row { display: flex; justify-content: space-between; gap: 10px; }
+    .visit strong { font-size: 14px; }
+    .visit p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    .b-dialogue { padding: 25px 30px; overflow-y: auto; background: #fff; }
+    .b-dialogue-head { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .b-dialogue-head h1 { margin: 4px 0 0; font-size: 26px; letter-spacing: -.035em; }
+    .turns { max-width: 780px; margin: 26px auto; }
+    .turn { display: grid; grid-template-columns: 42px 1fr; gap: 12px; margin: 15px 0; }
+    .avatar { width: 36px; height: 36px; display: grid; place-items: center; background: #e9eef3; border-radius: 12px; font-size: 12px; font-weight: 850; }
+    .turn.manager .avatar { color: #075c65; background: #dff3f1; }
+    .bubble { padding: 13px 15px; color: #28384a; background: #f4f6f8; border: 1px solid #e8edf1; border-radius: 5px 15px 15px 15px; line-height: 1.5; font-size: 14px; }
+    .turn.manager .bubble { background: #fff; }
+    .turn.evidence .bubble { background: #fff8dc; border-color: #efc84d; box-shadow: inset 4px 0 #efb900; }
+    .evidence-tag { display: inline-block; margin-bottom: 7px; color: #8a6100; font-size: 10px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+    .b-inspector { padding: 22px; overflow-y: auto; background: #f8fafb; border-left: 1px solid var(--line); }
+    .b-inspector h2 { margin: 4px 0 18px; font-size: 21px; }
+    .finding { margin-bottom: 12px; padding: 15px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+    .finding h3 { margin: 7px 0; font-size: 15px; }
+    .finding p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .finding .link { display: inline-block; margin-top: 10px; color: #087f8c; font-size: 12px; font-weight: 800; }
+    .check-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 10px 0; border-top: 1px solid #edf1f4; font-size: 13px; }
+
+    /* C — action plan / report */
+    .c-shell { min-height: 100vh; color: #162315; background: #e9eee6; }
+    .c-top { display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(22px, 5vw, 72px); border-bottom: 1px solid #cad4c6; }
+    .c-top .logo-mark { color: white; background: #2c4b2d; }
+    .c-main { max-width: 1240px; margin: 0 auto; padding: 38px 24px 80px; }
+    .c-intro { display: grid; grid-template-columns: 1.3fr .7fr; gap: 34px; align-items: end; padding: 28px 0 35px; border-bottom: 1px solid #c9d4c5; }
+    .c-intro h1 { max-width: 760px; margin: 9px 0 12px; font-family: Georgia, serif; font-size: clamp(38px, 5vw, 68px); line-height: .98; letter-spacing: -.055em; }
+    .c-intro p { max-width: 650px; color: #526250; line-height: 1.65; }
+    .c-score { padding: 20px; color: white; background: #2c4b2d; border-radius: 3px 28px 3px 3px; }
+    .c-score strong { display: block; margin-top: 6px; font-family: Georgia, serif; font-size: 56px; }
+    .c-flow { display: grid; grid-template-columns: repeat(4, 1fr); margin: 26px 0; border: 1px solid #c8d1c4; background: rgba(255,255,255,.35); }
+    .c-step { position: relative; padding: 17px 18px; border-right: 1px solid #c8d1c4; }
+    .c-step:last-child { border-right: 0; }
+    .c-step small { display: block; margin-bottom: 5px; color: #738170; text-transform: uppercase; letter-spacing: .08em; }
+    .c-step strong { font-size: 14px; }
+    .c-layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px; }
+    .c-block { padding: 28px; background: rgba(255,255,255,.72); border: 1px solid #c8d1c4; border-radius: 3px 26px 3px 3px; }
+    .c-block h2 { margin: 5px 0 22px; font-family: Georgia, serif; font-size: 29px; letter-spacing: -.025em; }
+    .priority { display: grid; grid-template-columns: 42px 1fr; gap: 15px; padding: 18px 0; border-top: 1px solid #d3dbd0; }
+    .priority:first-of-type { border-top: 0; padding-top: 0; }
+    .priority .num { font-family: Georgia, serif; font-size: 38px; color: #365637; }
+    .priority h3 { margin: 0 0 6px; font-size: 16px; }
+    .priority p { margin: 0 0 10px; color: #5e6b5c; font-size: 13px; line-height: 1.5; }
+    .target { display: inline-block; padding: 6px 9px; color: #294829; background: #dce7d8; border-radius: 6px; font-size: 11px; font-weight: 800; }
+    .c-quote { margin: 0 0 18px; padding: 22px; color: white; background: #162315; border-radius: 22px 3px 22px 3px; }
+    .c-quote blockquote { margin: 10px 0; font-family: Georgia, serif; font-size: 20px; line-height: 1.35; }
+    .c-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .c-mini { padding: 16px; background: #f7f9f5; border: 1px solid #d3dbd0; }
+    .c-mini strong { display: block; margin-top: 7px; font-size: 24px; }
+
+    .switcher { position: fixed; left: 50%; bottom: 22px; z-index: 100; display: flex; align-items: center; gap: 5px; padding: 6px; transform: translateX(-50%); color: #fff; background: #0d1722; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; box-shadow: 0 12px 34px rgba(0,0,0,.28); }
+    .switcher button { width: 38px; height: 38px; border: 0; color: white; background: rgba(255,255,255,.08); border-radius: 50%; cursor: pointer; font-size: 18px; }
+    .switcher .label { min-width: 245px; padding: 0 12px; text-align: center; font-size: 13px; font-weight: 800; }
+
+    @media (max-width: 1050px) {
+      .a-shell { grid-template-columns: 82px 1fr; }
+      .a-nav .logo span:last-child, .a-nav a span:last-child, .a-nav small, .a-nav .connection { display: none; }
+      .a-nav a { justify-content: center; }
+      .a-hero, .a-grid, .c-intro, .c-layout { grid-template-columns: 1fr; }
+      .a-kpis { grid-template-columns: 1fr 1fr; }
+      .b-workspace { grid-template-columns: 220px 1fr; }
+      .b-inspector { grid-column: 1 / -1; border: 0; border-top: 1px solid var(--line); }
+      .c-flow { grid-template-columns: 1fr 1fr; }
+      .c-step:nth-child(2) { border-right: 0; }
+      .c-step:nth-child(-n+2) { border-bottom: 1px solid #c8d1c4; }
+    }
+    @media (max-width: 720px) {
+      .prototype-note { display: none; }
+      .a-shell { display: block; }
+      .a-nav { display: none; }
+      .a-main { min-width: 0; padding: 20px 14px; }
+      .a-hero-copy { min-width: 0; padding: 24px 30px; }
+      .a-hero-copy h2 { overflow-wrap: anywhere; font-size: 30px; }
+      .a-top, .b-top { align-items: flex-start; }
+      .a-meta, .b-top-center { display: none; }
+      .a-kpis, .c-flow, .c-mini-grid { grid-template-columns: 1fr; }
+      .b-workspace { display: block; }
+      .b-list { max-height: 260px; overflow-y: auto; }
+      .b-dialogue { padding: 20px 15px; }
+      .switcher .label { min-width: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="prototype-note">Throwaway UI prototype</div>
+
+  <main id="variant-A" class="variant">
+    <div class="a-shell">
+      <aside class="a-nav">
+        <div class="logo"><span class="logo-mark">⌁</span><span>SkyNet Signal</span></div>
+        <small>Рабочее место</small>
+        <a class="active" href="#"><span>◫</span><span>Обзор смены</span></a>
+        <a href="#"><span>◉</span><span>Консультации</span></a>
+        <a href="#"><span>✓</span><span>План действий</span></a>
+        <small>Архив</small>
+        <a href="#"><span>▦</span><span>Все смены</span></a>
+        <div class="connection"><b>Демо-режим</b><br>Результат сохранён<br>GigaChat не требуется</div>
+      </aside>
+      <section class="a-main">
+        <header class="a-top">
+          <div><div class="eyebrow">Разбор завершён</div><h1>СНТ Кукуево</h1></div>
+          <div class="a-meta"><span class="pill green">Проверено</span><button class="btn secondary">11 июня 2026</button></div>
+        </header>
+        <section class="a-hero panel">
+          <div class="a-hero-copy">
+            <span class="pill red">Требует внимания</span>
+            <h2>В 4 из 5 консультаций менеджер не отработал возражение</h2>
+            <p>Главная потеря смены — разговор заканчивается сразу после сомнения клиента. Две консультации завершились риском ухода.</p>
+            <button class="btn primary">Открыть проблемные диалоги</button>
+          </div>
+          <div class="a-hero-aside"><span>Положительный результат</span><strong>20%</strong><small>1 из 5 консультаций</small></div>
+        </section>
+        <div class="a-kpis">
+          <div class="a-kpi panel"><div class="label">Консультаций</div><div class="kpi-value">5</div><div class="delta muted">10:50–15:40</div></div>
+          <div class="a-kpi panel"><div class="label">Выполнение сценария</div><div class="kpi-value">70%</div><div class="delta"><span class="pill amber">Ниже цели 80%</span></div></div>
+          <div class="a-kpi panel"><div class="label">Высокий риск</div><div class="kpi-value">2</div><div class="delta muted">клиента могут уйти</div></div>
+          <div class="a-kpi panel"><div class="label">Выводы с evidence</div><div class="kpi-value">100%</div><div class="delta muted">каждый можно проверить</div></div>
+        </div>
+        <div class="a-grid">
+          <section class="a-section panel">
+            <div class="section-head"><div><div class="eyebrow">План следующей смены</div><h3>Три приоритета менеджера</h3></div><button class="btn secondary">Экспорт памятки</button></div>
+            <div class="issue"><div class="rank">1</div><div><b>Отрабатывать возражение</b><span>Спросить, что именно останавливает клиента, и ответить по существу</span></div><div class="issue-score">4 / 5</div></div>
+            <div class="issue"><div class="rank">2</div><div><b>Проверять обращение в системе</b><span>Не обещать результат до проверки истории клиента</span></div><div class="issue-score">3 / 5</div></div>
+            <div class="issue"><div class="rank">3</div><div><b>Разделять стоимость</b><span>Тариф, подключение и оборудование — отдельными суммами</span></div><div class="issue-score">3 / 5</div></div>
+          </section>
+          <section class="a-section panel">
+            <div class="section-head"><div><div class="eyebrow">Риски</div><h3>Кого проверить первым</h3></div></div>
+            <div class="risk-card"><div class="row"><b>10:50 · Татьяна</b><span class="pill red">Уход</span></div><p>«Я так понял, ничего не изменится» — итог разговора противоречит оформленному обращению.</p></div>
+            <div class="risk-card"><div class="row"><b>14:50 · Светлана</b><span class="pill red">Уход</span></div><p>Заявка без номера и срока. Клиент завершил разговор фразой «Пойду к другим».</p></div>
+            <div class="risk-card"><div class="row"><b>13:40 · Новый клиент</b><span class="pill amber">Думает</span></div><p>Предварительная заявка удержала клиента, но стоимость осталась непрозрачной.</p></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <main id="variant-B" class="variant hidden">
+    <div class="b-shell">
+      <header class="b-top">
+        <div class="logo"><span class="logo-mark">⌁</span><span>SkyNet Signal</span></div>
+        <div class="b-top-center"><span>Смена</span><span class="active">Проверка выводов</span><span>Памятка</span></div>
+        <span class="pill green">Демо сохранено</span>
+      </header>
+      <div class="b-workspace">
+        <aside class="b-list">
+          <div class="b-list-head"><div class="eyebrow">СНТ Кукуево · 11 июня</div><h2>5 консультаций</h2><div class="search">⌕ Найти по времени или итогу</div></div>
+          <div class="visit active"><div class="row"><strong>10:50 · Татьяна</strong><span class="pill red">Высокий</span></div><p>Риск ухода · сценарий 71%</p></div>
+          <div class="visit"><div class="row"><strong>12:40 · Елена</strong><span class="pill green">Низкий</span></div><p>Обращение зарегистрировано</p></div>
+          <div class="visit"><div class="row"><strong>13:40 · Новый клиент</strong><span class="pill amber">Средний</span></div><p>Обещан обратный звонок</p></div>
+          <div class="visit"><div class="row"><strong>14:50 · Светлана</strong><span class="pill red">Высокий</span></div><p>Риск ухода · нет номера заявки</p></div>
+          <div class="visit"><div class="row"><strong>15:40 · Олег</strong><span class="pill amber">Средний</span></div><p>Клиент думает · цена</p></div>
+        </aside>
+        <section class="b-dialogue">
+          <header class="b-dialogue-head"><div><div class="eyebrow">Консультация №1</div><h1>Жалоба на списания зимой</h1></div><div><span class="pill red">Риск ухода</span></div></header>
+          <div class="turns">
+            <div class="turn manager"><div class="avatar">М</div><div class="bubble">Добрый день! SkyNet, меня зовут Алина. Слушаю вас.</div></div>
+            <div class="turn"><div class="avatar">Т</div><div class="bubble">Почему с меня за декабрь и январь взяли, если я там не был?</div></div>
+            <div class="turn manager"><div class="avatar">М</div><div class="bubble">Уточню, с какого по какой месяц вы в доме — от этого зависит схема оплаты.</div></div>
+            <div class="turn"><div class="avatar">Т</div><div class="bubble">Только летом, я с внуками приезжаю. Зимой в городе.</div></div>
+            <div class="turn manager evidence"><div class="avatar">М</div><div class="bubble"><span class="evidence-tag">Evidence 13 · непрозрачная стоимость</span><br>Считайте тысяч семь-восемь сразу, и дальше по тарифу.</div></div>
+            <div class="turn"><div class="avatar">Т</div><div class="bubble">Дороговато. Я подумаю.</div></div>
+            <div class="turn manager"><div class="avatar">М</div><div class="bubble">Записал под номером 4410, срок — до конца недели.</div></div>
+            <div class="turn manager evidence"><div class="avatar">М</div><div class="bubble"><span class="evidence-tag">Evidence 19 · противоречивый итог</span><br>Подытожу: пока ничего не оформляем, адрес я записал.</div></div>
+            <div class="turn evidence"><div class="avatar">Т</div><div class="bubble"><span class="evidence-tag">Evidence 21 · итог визита</span><br>Я так понял, ничего не изменится. До свидания.</div></div>
+          </div>
+        </section>
+        <aside class="b-inspector">
+          <div class="eyebrow">Вывод агента</div><h2>Почему клиент ушёл</h2>
+          <div class="finding"><span class="pill red">Точка перелома</span><h3>Стоимость названа одной суммой</h3><p>Не объяснено, из чего складываются 7–8 тысяч и как сезонный абонемент меняет оплату.</p><span class="link">Перейти к реплике 13 →</span></div>
+          <div class="finding"><span class="pill amber">Несоответствие</span><h3>Обращение создано, но итог — «ничего не оформляем»</h3><p>Клиент не понял, что будет сделано и в какой срок.</p><span class="link">Сравнить реплики 16 и 19 →</span></div>
+          <div class="finding"><div class="eyebrow">Чек-лист</div><div class="check-row"><span>Проверка в системе</span><b>Частично</b></div><div class="check-row"><span>Прозрачная стоимость</span><b>Частично</b></div><div class="check-row"><span>Работа с возражением</span><b>Частично</b></div><div class="check-row"><span>Итог и следующий шаг</span><b>Частично</b></div></div>
+          <button class="btn primary" style="width:100%">Подтвердить вывод</button>
+          <button class="btn secondary" style="width:100%; margin-top:8px">Снять замечание</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <main id="variant-C" class="variant hidden">
+    <div class="c-shell">
+      <header class="c-top"><div class="logo"><span class="logo-mark">⌁</span><span>SkyNet Signal</span></div><div><button class="btn secondary">Архив смен</button> <button class="btn primary">Скачать памятку</button></div></header>
+      <section class="c-main">
+        <div class="c-intro">
+          <div><div class="eyebrow">Готово к разбору руководителем</div><h1>Памятка перед следующим выездом</h1><p>СНТ Кукуево · менеджер Зотова · 11 июня 2026. Агент разобрал пять разговоров, связал выводы с репликами и выделил три повторяющихся действия.</p></div>
+          <div class="c-score"><span>Выполнение сценария</span><strong>70%</strong><small>Цель на следующую смену — не ниже 80%</small></div>
+        </div>
+        <div class="c-flow"><div class="c-step"><small>01 · Вход</small><strong>5 консультаций</strong></div><div class="c-step"><small>02 · Агент</small><strong>Все выводы проверены</strong></div><div class="c-step"><small>03 · Руководитель</small><strong>2 риска требуют решения</strong></div><div class="c-step"><small>04 · Результат</small><strong>3 действия на смену</strong></div></div>
+        <div class="c-layout">
+          <section class="c-block">
+            <div class="eyebrow">Инструктаж на 5 минут</div><h2>Что сделать иначе</h2>
+            <div class="priority"><div class="num">1</div><div><h3>Не заканчивать разговор на первом сомнении</h3><p>Спросить: «Что именно вас останавливает?» Затем ответить на названную причину и согласовать следующий шаг.</p><span class="target">Цель: ≥80% отработанных возражений</span></div></div>
+            <div class="priority"><div class="num">2</div><div><h3>Сначала проверить историю клиента</h3><p>Для действующего абонента открыть карточку и только после проверки обещать перерасчёт или выезд.</p><span class="target">Цель: номер и срок в каждом обращении</span></div></div>
+            <div class="priority"><div class="num">3</div><div><h3>Разложить стоимость на три части</h3><p>Отдельно назвать тариф, подключение и оборудование. Для сезонных жителей сразу предложить абонемент.</p><span class="target">Цель: без общей суммы «на глаз»</span></div></div>
+          </section>
+          <aside>
+            <div class="c-quote"><div class="eyebrow" style="color:#c9f000">Реплика, которую надо разобрать</div><blockquote>«Считайте тысяч семь-восемь сразу, и дальше по тарифу»</blockquote><small>Реплика 13 · консультация в 10:50</small></div>
+            <section class="c-block">
+              <div class="eyebrow">Картина смены</div><h2>Коротко в цифрах</h2>
+              <div class="c-mini-grid"><div class="c-mini"><span class="muted">Риск ухода</span><strong>2</strong></div><div class="c-mini"><span class="muted">Положительный итог</span><strong>20%</strong></div><div class="c-mini"><span class="muted">Проблема №1</span><strong>4 / 5</strong><small>возражения</small></div><div class="c-mini"><span class="muted">Evidence</span><strong>100%</strong></div></div>
+              <button class="btn primary" style="width:100%; margin-top:18px">Перейти к подтверждению выводов</button>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="switcher" aria-label="Переключатель вариантов прототипа">
+    <button id="prev" aria-label="Предыдущий вариант">←</button>
+    <div class="label" id="variant-label">A · Бриф руководителя</div>
+    <button id="next" aria-label="Следующий вариант">→</button>
+  </nav>
+
+  <script>
+    const variants = [
+      { key: 'A', name: 'Бриф руководителя' },
+      { key: 'B', name: 'Проверка evidence' },
+      { key: 'C', name: 'Памятка на смену' }
+    ];
+    const params = new URLSearchParams(location.search);
+    let current = Math.max(0, variants.findIndex(v => v.key === (params.get('variant') || 'A').toUpperCase()));
+    function render() {
+      variants.forEach((variant, index) => document.getElementById(`variant-${variant.key}`).classList.toggle('hidden', index !== current));
+      const active = variants[current];
+      document.getElementById('variant-label').textContent = `${active.key} · ${active.name}`;
+      params.set('variant', active.key);
+      history.replaceState({}, '', `${location.pathname}?${params.toString()}${location.hash}`);
+      document.title = `SkyNet Signal — ${active.name}`;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    function cycle(direction) { current = (current + direction + variants.length) % variants.length; render(); }
+    document.getElementById('prev').addEventListener('click', () => cycle(-1));
+    document.getElementById('next').addEventListener('click', () => cycle(1));
+    addEventListener('keydown', event => {
+      const tag = document.activeElement?.tagName;
+      if (['INPUT', 'TEXTAREA'].includes(tag) || document.activeElement?.isContentEditable) return;
+      if (event.key === 'ArrowLeft') cycle(-1);
+      if (event.key === 'ArrowRight') cycle(1);
+    });
+    render();
+  </script>
+</body>
+</html>

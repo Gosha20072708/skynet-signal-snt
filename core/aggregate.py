@@ -46,6 +46,7 @@ def aggregate_shift(
     analyses: list[VisitAnalysis],
     *,
     manager_by_visit: dict[str, str] | None = None,
+    dismissed_findings: set[tuple[str, str]] | None = None,
 ) -> ShiftSummary:
     outcome_counts = Counter(item.outcome.label for item in analyses)
     gap_visits: dict[str, list[str]] = defaultdict(list)
@@ -53,10 +54,14 @@ def aggregate_shift(
     good_moves: list[GoodMove] = []
     manager_gaps: dict[str, Counter] = defaultdict(Counter)
     manager_by_visit = manager_by_visit or {}
+    dismissed_findings = dismissed_findings or set()
 
     for analysis in analyses:
         for item in analysis.checklist:
-            if item.status in {"missed", "partial"}:
+            if (
+                item.status in {"missed", "partial"}
+                and (analysis.visit_id, item.step_id) not in dismissed_findings
+            ):
                 gap_visits[item.step_id].append(analysis.visit_id)
                 manager = manager_by_visit.get(analysis.visit_id, "Не указан")
                 manager_gaps[manager][item.step_id] += 1
