@@ -5,7 +5,9 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
-Speaker = Literal["manager", "visitor", "unknown"]
+# В датасете есть визиты, где говорящих больше двух: пришли вдвоём (companion)
+# или слышен голос из очереди (bystander). Без них не грузится 21 смена из 30.
+Speaker = Literal["manager", "visitor", "companion", "bystander", "unknown"]
 ChecklistStatus = Literal[
     "done", "partial", "missed", "not_applicable", "unknown"
 ]
@@ -17,6 +19,11 @@ OutcomeLabel = Literal[
     "thinking",
     "rejected",
     "churn_risk",
+    # Зашли поговорить не по делу: ничего не оформлялось, и это не провал.
+    "no_business",
+    # Кусок записи, который консультацией не был: радио в вагончике, разговор
+    # сотрудников между собой, звонок менеджера в офис.
+    "not_a_visit",
 ]
 RiskLevel = Literal["low", "medium", "high"]
 
@@ -26,6 +33,7 @@ class Turn(BaseModel):
     speaker: Speaker
     text: str = Field(min_length=1)
     t_start: float | None = Field(default=None, ge=0)
+    t_end: float | None = Field(default=None, ge=0)
 
 
 class Visit(BaseModel):
@@ -33,6 +41,10 @@ class Visit(BaseModel):
     shift_id: str
     manager: str = "Не указан"
     started_at: str | None = None
+    # секунды от начала записи смены, если визит пришёл из аудио
+    t_start: float | None = Field(default=None, ge=0)
+    t_end: float | None = Field(default=None, ge=0)
+    speakers: list[str] = Field(default_factory=list)
     turns: list[Turn]
 
 
@@ -42,6 +54,7 @@ class Shift(BaseModel):
     date: str | None = None
     coverage: str | None = None
     manager: str = "Не указан"
+    recording: dict | None = None
     visits: list[Visit]
 
 
@@ -107,7 +120,9 @@ class VisitAnalysis(BaseModel):
 
     @property
     def risk_level(self) -> RiskLevel:
-        if self.outcome.label in {"application", "ticket", "resolved_onsite"}:
+        # Болтун ушёл довольным, а кусок радио вообще не визит: рисковать нечем.
+        if self.outcome.label in {"application", "ticket", "resolved_onsite",
+                                  "no_business", "not_a_visit"}:
             return "low"
         if self.outcome.label == "promised_callback":
             return "medium"

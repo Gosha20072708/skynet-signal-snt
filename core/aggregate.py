@@ -26,6 +26,7 @@ STEP_NAMES = {
     "ticket": "Регистрация заявки",
     "contact": "Контакт для обратной связи",
     "referral_capture": "Реферальный контакт",
+    "wrap_offtopic": "Разговор не по делу",
     "summary": "Итог и следующий шаг",
 }
 
@@ -111,6 +112,13 @@ def aggregate_shift(
         )
 
     total = len(analyses)
+    # Конверсию считаем только по тем, кто пришёл по делу. Человек, зашедший
+    # поговорить про клубнику, не мог оформить заявку, и считать его в знаменателе
+    # значит занижать работу менеджера тем сильнее, чем больше болтунов зашло.
+    countable = [
+        item for item in analyses
+        if item.outcome.label not in ("no_business", "not_a_visit")
+    ]
     successes = sum(
         outcome_counts[label]
         for label in ("application", "ticket", "resolved_onsite")
@@ -125,7 +133,9 @@ def aggregate_shift(
         shift_id=shift_id,
         total_visits=total,
         outcome_counts=dict(outcome_counts),
-        conversion_percent=round(100 * successes / total) if total else 0,
+        conversion_percent=(
+            round(100 * successes / len(countable)) if countable else 0
+        ),
         average_script_completion=completion,
         step_gaps=step_gaps,
         manager_gap_matrix={

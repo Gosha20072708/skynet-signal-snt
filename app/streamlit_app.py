@@ -34,6 +34,8 @@ OUTCOME_NAMES = {
     "thinking": "Клиент думает",
     "rejected": "Отказ",
     "churn_risk": "Риск ухода",
+    "no_business": "Не по делу",
+    "not_a_visit": "Это не консультация",
 }
 RISK_NAMES = {"low": "Низкий", "medium": "Средний", "high": "Высокий"}
 STATUS_NAMES = {
@@ -330,7 +332,7 @@ def render_overview(scope: AnalysisScope, analyses: list[VisitAnalysis]) -> None
         for item in risky:
             visit = scope.visit_by_id[item.visit_id]
             shift = scope.shift_by_visit[item.visit_id]
-            reason = item.break_point.why if item.break_point else OUTCOME_NAMES[item.outcome.label]
+            reason = item.break_point.why if item.break_point else OUTCOME_NAMES.get(item.outcome.label, item.outcome.label)
             st.markdown(
                 f"**{escape(shift.date or '')} · {escape(visit.started_at or 'без времени')} · "
                 f"{escape(visit.manager)}**  \n:orange[{escape(reason)}]"
@@ -413,7 +415,7 @@ def render_consultations(scope: AnalysisScope, analyses: list[VisitAnalysis]) ->
             f"{scope.shift_by_visit[value].date or 'без даты'} · "
             f"{scope.visit_by_id[value].started_at or 'без времени'} · "
             f"{scope.visit_by_id[value].manager} · "
-            f"{OUTCOME_NAMES[analysis_by_id[value].outcome.label]}"
+            f"{OUTCOME_NAMES.get(analysis_by_id[value].outcome.label, analysis_by_id[value].outcome.label)}"
         ),
     )
     selected = analysis_by_id[selected_id]
@@ -425,7 +427,7 @@ def render_consultations(scope: AnalysisScope, analyses: list[VisitAnalysis]) ->
     )
     st.caption(
         f"{shift.date or 'Дата не указана'} · менеджер {visit.manager} · "
-        f"{OUTCOME_NAMES[selected.outcome.label]} · риск {RISK_NAMES[selected.risk_level].lower()}"
+        f"{OUTCOME_NAMES.get(selected.outcome.label, selected.outcome.label)} · риск {RISK_NAMES[selected.risk_level].lower()}"
     )
 
     findings_tab, transcript_tab, facts_tab = st.tabs(

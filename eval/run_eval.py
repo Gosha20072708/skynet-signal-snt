@@ -29,13 +29,27 @@ def evaluate(result_path: Path) -> dict:
     grounded_items = grounded_total = 0
     conclusion_total = unsupported_conclusions = 0
     insufficient_visits = 0
-
     visit_turn_counts = {
         visit["visit_id"]: len(visit["turns"]) for visit in result["shift"]["visits"]
     }
+
+    skipped_unknown: list[str] = []
+    stale: list[str] = []
     for analysis in result["analyses"]:
         visit_id = analysis["visit_id"]
-        expected = truth_by_id[visit_id]
+        expected = truth_by_id.get(visit_id)
+        if expected is None:
+            # Визита нет в разметке: либо прогон сделан по другой версии датасета,
+            # либо это кусок записи, который консультацией не был. Считать по нему
+            # нечего, но и падать незачем.
+            skipped_unknown.append(visit_id)
+            continue
+        # Тот же visit_id мог достаться другому разговору после перегенерации
+        # датасета. Тогда метрики посчитаются и будут выглядеть правдоподобно,
+        # хотя сравнивают разные диалоги. Ловим по числу реплик.
+        if expected.get("turns_count") is not None and                 expected["turns_count"] != visit_turn_counts.get(visit_id):
+            stale.append(visit_id)
+            continue
         insufficient_visits += bool(analysis.get("insufficient"))
         outcome_total += 1
         outcome_correct += analysis["outcome"]["label"] == expected["expected_outcome"]
@@ -90,9 +104,24 @@ def evaluate(result_path: Path) -> dict:
             safe_div(2 * step_precision * step_recall, step_precision + step_recall),
             3,
         )
+    if stale or not outcome_total:
+        return {
+            "shift_id": shift_id,
+            "visits": outcome_total,
+            "error": ("прогон сделан по другой версии датасета: у части визитов "
+                      "совпал только идентификатор, а реплики другие. Метрики по "
+                      "такому файлу сравнивают разные диалоги — нужно перепрогнать "
+                      "смену через tools/run_analysis.py"),
+            "stale_visits": len(stale),
+            "stale_examples": stale[:5],
+            "skipped_unknown": len(skipped_unknown),
+            "skipped_examples": skipped_unknown[:5],
+        }
+
     return {
         "shift_id": shift_id,
         "visits": outcome_total,
+        "skipped_unknown": len(skipped_unknown),
         "outcome_accuracy": round(safe_div(outcome_correct, outcome_total), 3),
         "missed_steps_precision": round(precision, 3),
         "missed_steps_recall": round(recall, 3),
