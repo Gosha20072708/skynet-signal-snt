@@ -3,8 +3,11 @@
 
 Зачем так. Память должна лежать в main, иначе до мерджа её никто не видит.
 Но переключать ветку посреди работы нельзя — потеряешь контекст и незакоммиченные
-правки. Поэтому скрипт держит отдельное рабочее дерево на main рядом с репозиторием
-и публикует файл через него. Твоя ветка и твои правки не трогаются.
+правки. Поэтому скрипт держит служебное рабочее дерево в .memory-main и публикует
+файл через него. Твоя ветка и твои правки не трогаются.
+
+Дерево сидит на отсоединённом HEAD, а не на ветке main: иначе git считает main
+занятой и ты не сможешь сделать `git checkout main` у себя.
 
 Правило: свой файл пишешь только ты. Чужие не трогаются, поэтому конфликтов нет.
 
@@ -57,7 +60,7 @@ def whoami(explicit=None):
 
 def read_others(nick):
     """Печатает записи остальных из main."""
-    git("fetch", "-q", "origin", BRANCH)
+    git("fetch", "-q", "origin", "+%s:refs/remotes/origin/%s" % (BRANCH, BRANCH))
     listing = git("ls-tree", "--name-only", "origin/" + BRANCH, "memory/").stdout
     files = [line.strip() for line in listing.splitlines()
              if line.strip().endswith(".md") and not line.strip().endswith("README.md")]
@@ -76,7 +79,10 @@ def read_others(nick):
 
 
 def ensure_worktree():
-    """Отдельное дерево на main, чтобы не переключать свою ветку."""
+    """Служебное дерево для публикации, чтобы не переключать свою ветку.
+
+    HEAD там отсоединён: занятую ветку main нельзя было бы потом забрать себе.
+    """
     current = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     if current == BRANCH:
         return ROOT, False
@@ -87,8 +93,9 @@ def ensure_worktree():
     if WORKTREE.resolve() not in listed:
         if WORKTREE.exists() and any(WORKTREE.iterdir()):
             raise SystemExit("Папка %s занята, а рабочего дерева в ней нет." % WORKTREE)
-        git("worktree", "add", "-q", str(WORKTREE), BRANCH)
-        print("Создал рабочее дерево для main: %s" % WORKTREE)
+        git("fetch", "-q", "origin", "+%s:refs/remotes/origin/%s" % (BRANCH, BRANCH))
+        git("worktree", "add", "-q", "--detach", str(WORKTREE), "origin/" + BRANCH)
+        print("Создал служебное дерево для публикации: %s" % WORKTREE)
     return WORKTREE, True
 
 
@@ -98,29 +105,35 @@ def push_mine(nick):
         raise SystemExit("Нет файла %s. Создай его и напиши, где остановился." % source)
 
     tree, separate = ensure_worktree()
-    if separate:
-        git("pull", "-q", "--rebase", "origin", BRANCH, cwd=tree)
-        target = tree / "memory" / ("%s.md" % nick)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
-    else:
-        git("pull", "-q", "--rebase", "origin", BRANCH, cwd=tree)
-
     rel = "memory/%s.md" % nick
-    if not git("status", "--porcelain", "--", rel, cwd=tree).stdout.strip():
+
+    def stage_on_fresh_main():
+        """Берём свежий main и кладём на него только свой файл."""
+        if separate:
+            git("fetch", "-q", "origin", "+%s:refs/remotes/origin/%s" % (BRANCH, BRANCH))
+            git("reset", "-q", "--hard", "origin/" + BRANCH, cwd=tree)
+            target = tree / "memory" / ("%s.md" % nick)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+        else:
+            git("pull", "-q", "--rebase", "origin", BRANCH, cwd=tree)
+        return bool(git("status", "--porcelain", "--", rel, cwd=tree).stdout.strip())
+
+    if not stage_on_fresh_main():
         print("Память не менялась, публиковать нечего.")
         return
 
-    git("add", "--", rel, cwd=tree)
-    git("commit", "-q", "-m", "memory: %s" % nick, "--", rel, cwd=tree)
-
     for attempt in range(RETRIES):
+        git("add", "--", rel, cwd=tree)
+        git("commit", "-q", "-m", "memory: %s" % nick, "--", rel, cwd=tree)
         res = git("push", "-q", "origin", "HEAD:" + BRANCH, cwd=tree, check=False)
         if res.returncode == 0:
             print("Опубликовал %s в %s." % (rel, BRANCH))
             return
-        # кто-то успел запушить раньше — подтянуть и повторить
-        git("pull", "-q", "--rebase", "origin", BRANCH, cwd=tree)
+        # кто-то успел запушить раньше: берём его main и накладываем свой файл заново
+        if not stage_on_fresh_main():
+            print("Чужой пуш уже содержит эту версию памяти.")
+            return
     raise SystemExit("Не смог запушить память за %d попытки." % RETRIES)
 
 
