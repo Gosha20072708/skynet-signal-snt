@@ -19,12 +19,15 @@ ROOT = Path(__file__).resolve().parent.parent
 WATCHED_DIRS = ["core", "llm", "app", "audio", "prompts", "schemas"]
 
 # Кому читать разметку разрешено.
-ALLOWED = {"eval/run_eval.py", "tools/make_answers.py", "tools/check_isolation.py",
-           "tools/generate_dataset.py"}
+ALLOWED = {"eval/run_eval.py", "eval/run_eval_audio.py",
+           "tools/make_answers.py", "tools/check_isolation.py",
+           "tools/generate_dataset.py", "tools/make_asr_variant.py",
+           "tools/make_fake_recording.py"}
 
 FORBIDDEN = [
     (re.compile(r"ground_truth"), "обращение к разметке data/ground_truth"),
     (re.compile(r"answers\.md"), "обращение к файлу ответов eval/answers.md"),
+    (re.compile(r"\.map\.json"), "обращение к карте сегментов записи (ответы аудиослоя)"),
     (re.compile(r"expected_steps|expected_outcome|planted_errors"),
      "поле из разметки (expected_steps / expected_outcome / planted_errors)"),
 ]
@@ -40,6 +43,9 @@ def files_to_check():
         for path in sorted(base.rglob("*")):
             if path.is_file() and path.suffix in SUFFIXES:
                 if "__pycache__" in path.parts:
+                    continue
+                # сгенерированные записи и их карты — не код агента
+                if {"fake", "raw"} & set(path.parts):
                     continue
                 yield path
 

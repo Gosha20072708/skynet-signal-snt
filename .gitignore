@@ -4,3 +4,8 @@ __pycache__/
 .venv/
 cache/
 store.sqlite
+audio/fake/
+audio/raw/
+out/
+*.wav
+*.mp3

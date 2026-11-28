@@ -14,11 +14,20 @@
 
 import json
 import random
+import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pools_smalltalk as st   # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 SEED = 20261128
+
+# Запись идёт всё время, пока работает вагончик
+SHIFT_OPENS = 9 * 3600          # 09:00 — включили запись
+SHIFT_HOURS = 12                # 12 часов
+SHIFT_SECONDS = SHIFT_HOURS * 3600
 
 # --------------------------------------------------------------------------- #
 # Посёлки, улицы, менеджеры
@@ -54,11 +63,14 @@ MANAGERS = {
         "exp": "опытный",
         "first": "Игорь",
         "prone": {"referral_capture": 0.75, "contact": 0.35, "summary": 0.4},
+        # как ведёт себя, когда зашли просто поговорить
+        "smalltalk": {"polite_exit": 0.6, "engaged": 0.25, "brushoff": 0.15},
     },
     "Зотова": {
         "exp": "средний",
         "first": "Алина",
         "prone": {"cost_clarity": 0.8, "subscription": 0.7, "needs": 0.3},
+        "smalltalk": {"polite_exit": 0.3, "engaged": 0.55, "brushoff": 0.15},
     },
     "Мамедов": {
         "exp": "новичок",
@@ -68,6 +80,7 @@ MANAGERS = {
             "problem": 0.5, "ticket": 0.4, "promise_unrealistic": 0.5,
             "blame_client": 0.25, "off_script_improvise": 0.4,
         },
+        "smalltalk": {"polite_exit": 0.2, "engaged": 0.4, "brushoff": 0.4},
     },
 }
 
@@ -112,6 +125,9 @@ STAGES_FOR_TYPE = {
     "equipment_question": ["greeting", "identify", "address", "account_check", "problem", "offer", "cost_clarity", "objection", "ticket", "contact", "summary"],
     "moved_in": ["greeting", "identify", "address", "needs", "offer", "cost_clarity", "subscription", "objection", "ticket", "contact", "summary"],
     "cancel_threat": ["greeting", "identify", "address", "account_check", "problem", "needs", "offer", "subscription", "objection", "ticket", "contact", "summary"],
+    # Зашли поговорить. Судить тут почти нечего — и это главная проверка агента
+    # на ложные срабатывания: требовать адрес и номер заявки здесь не надо.
+    "small_talk": ["greeting", "wrap_offtopic", "referral_capture"],
 }
 
 # --------------------------------------------------------------------------- #
@@ -437,7 +453,7 @@ M_REFERRAL_IN = [
 ]
 V_REFERRAL = [
     "{ref_name}, {ref_street}, участок {ref_plot}.",
-    "Это {ref_name} с {ref_street}, участок {ref_plot}.",
+    "Это {ref_name} с {ref_street_gen}, участок {ref_plot}.",
 ]
 
 M_SUMMARY = [
@@ -481,6 +497,15 @@ PHONES = ["+7 921 3{a}{b}-{c}{d}-{e}{f}", "+7 911 2{a}{b}-{c}{d}-{e}{f}", "+7 98
 # --------------------------------------------------------------------------- #
 
 
+def street_case(name):
+    """«Луговая» → «Луговой»: чтобы выходило «с Луговой», а не «с Луговая»."""
+    if name.endswith("ая"):
+        return name[:-2] + "ой"
+    if name.endswith("ий проезд"):
+        return name[:-9] + "ого проезда"
+    return name
+
+
 class VisitBuilder:
     """Собирает диалог и одновременно пишет разметку по факту сборки."""
 
@@ -505,6 +530,9 @@ class VisitBuilder:
             phone=c["phone"], tid=c["ticket_id"], slot=c["slot"],
             ref_name=c.get("ref_name", ""), ref_street=c.get("ref_street", ""),
             ref_plot=c.get("ref_plot", ""), tail=c.get("summary_tail", ""),
+            street_gen=street_case(c["street"]),
+            ref_street_gen=street_case(c.get("ref_street", "")),
+            closing=c.get("closing", "восьми"), role=c.get("companion_role", ""),
         )
 
     def step(self, step_id, status, evidence):
@@ -643,6 +671,33 @@ class VisitBuilder:
         else:
             self.step("summary", "missed", [])
 
+    # ---- разговор не по делу ----------------------------------------------- #
+
+    def do_topic(self, topic, n_turns, manager_answers=True):
+        """Ниточка болтовни: посетитель ведёт, менеджер отвечает или молчит."""
+        thread = st.TOPICS[topic]
+        said = []
+        for v_line, m_line in thread[:n_turns]:
+            said.append(self.say("visitor", v_line))
+            if manager_answers:
+                said.append(self.say("manager", m_line))
+        return said
+
+    def do_referral_hint(self):
+        """Зацепка на соседа, спрятанная в болтовне."""
+        return self.say("visitor", self.fmt(self.pick(st.V_REFERRAL_HINT)))
+
+    # ---- третий голос ------------------------------------------------------ #
+
+    def add_companion(self, kind="interject"):
+        pool = st.V2_INTERJECT if kind == "interject" else st.V2_BACKCHANNEL
+        gender = st.COMPANION_ROLES.get(self.card.get("companion_role"), "n")
+        fit = [t for g, t in pool if g in ("n", gender)]
+        return self.say("companion", self.pick(fit))
+
+    def add_bystander(self):
+        return self.say("bystander", self.pick(st.BYSTANDER))
+
 
 # --------------------------------------------------------------------------- #
 # План визита и его сборка
@@ -672,8 +727,114 @@ OBJECTION_FOR = {
 NO_REFERRAL_OUTCOMES = {"churn_risk", "rejected"}
 
 
+def maybe_companion(b, rng, card, p=0.5):
+    """Тот, кто пришёл вместе с посетителем, вклинивается в разговор."""
+    if card.get("companion_role") and rng.random() < p:
+        b.add_companion("interject" if rng.random() < 0.7 else "back")
+
+
+def pick_weighted(rng, dist):
+    x = rng.uniform(0, sum(dist.values()))
+    acc = 0
+    for k, w in dist.items():
+        acc += w
+        if x <= acc:
+            return k
+    return list(dist)[-1]
+
+
+def build_smalltalk(rng, card, village):
+    """Зашли поговорить. Судить почти нечего — важно, как менеджер это свернул."""
+    b = VisitBuilder(rng, card)
+    man = MANAGERS[card["manager"]]
+    style = pick_weighted(rng, man["smalltalk"])
+    card["smalltalk_style"] = style
+
+    topic = rng.choice(sorted(st.TOPICS))
+    card["topic"] = topic
+    has_hint = rng.random() < 0.4
+    card["had_referral_hint"] = has_hint
+    queue = rng.random() < 0.35
+    card["queue_waiting"] = queue
+
+    b.do_greeting(style != "brushoff" or rng.random() > 0.5)
+    b.say("visitor", b.pick(st.V_SMALLTALK_OPEN))
+
+    hint_idx = None
+
+    if style == "brushoff":
+        b.do_topic(topic, rng.randint(1, 2), manager_answers=False)
+        if has_hint:
+            hint_idx = b.do_referral_hint()
+        i = b.say("manager", b.pick(st.M_BRUSHOFF))
+        b.say("visitor", b.pick(st.V_AFTER_BRUSHOFF))
+        b.step("wrap_offtopic", "missed", [])
+        card["planted_errors"].append({
+            "kind": "rude_brushoff", "turn_idx": i,
+            "truth": "Отшил посетителя: в СНТ это разносится по посёлку быстрее рекламы"})
+        outcome = "churn_risk"
+
+    elif style == "engaged":
+        n = rng.randint(3, 5)
+        b.do_topic(topic, n, manager_answers=True)
+        if has_hint:
+            hint_idx = b.do_referral_hint()
+        if queue:
+            b.add_bystander()
+        i = b.say("manager", b.fmt(b.pick(st.M_WRAP_ENGAGED)))
+        if rng.random() < 0.45:
+            b.say("visitor", b.pick(st.V_UPSELL_YES))
+            b.do_offer("connect")
+            contact_ok = not (rng.random() < man["prone"].get("contact", 0.0))
+            b.do_contact(contact_ok)
+            b.step("wrap_offtopic", "done", [i])
+            outcome = "promised_callback" if contact_ok else "thinking"
+        else:
+            b.say("visitor", b.pick(st.V_UPSELL_NO))
+            if rng.random() < 0.5:
+                j = b.say("manager", b.fmt(b.pick(st.M_WRAP_ENGAGED)))
+                b.say("visitor", b.pick(st.V_UPSELL_NO))
+                card["planted_errors"].append({
+                    "kind": "upsell_pressure", "turn_idx": j,
+                    "truth": "Навязывал услугу после двух отказов"})
+                b.step("wrap_offtopic", "partial", [i])
+            else:
+                b.step("wrap_offtopic", "done", [i])
+            outcome = "no_business"
+        if n >= 4 and queue:
+            card["planted_errors"].append({
+                "kind": "off_script_improvise", "turn_idx": 2,
+                "truth": "Беседа на {n} реплик при людях в очереди".format(n=n * 2)})
+
+    else:  # polite_exit
+        b.do_topic(topic, rng.randint(2, 3), manager_answers=True)
+        if has_hint:
+            hint_idx = b.do_referral_hint()
+        i = b.say("manager", b.fmt(b.pick(st.M_WRAP_POLITE)))
+        b.step("wrap_offtopic", "done", [i])
+        outcome = "no_business"
+
+    # зацепка на соседа: поймал или потерял
+    if hint_idx is None:
+        b.step("referral_capture", "not_applicable", [])
+    elif style == "brushoff" or rng.random() < man["prone"].get("referral_capture", 0.05) + 0.05:
+        b.step("referral_capture", "missed", [])
+        card["planted_errors"].append({
+            "kind": "referral_hint_lost", "turn_idx": hint_idx,
+            "truth": "В реплике назван сосед, готовый подключиться, — улица и участок не записаны"})
+    else:
+        i = b.say("manager", b.pick(M_REFERRAL_OUT))
+        j = b.say("visitor", b.fmt(b.pick(V_REFERRAL)))
+        b.step("referral_capture", "done", [i, j])
+
+    card["summary_tail"] = ""
+    return b, outcome
+
+
 def build_visit(rng, card, village):
     vtype = card["visit_type"]
+    if vtype == "small_talk":
+        return build_smalltalk(rng, card, village)
     stages = STAGES_FOR_TYPE[vtype]
     prone = MANAGERS[card["manager"]]["prone"]
 
@@ -685,6 +846,7 @@ def build_visit(rng, card, village):
 
     b.do_greeting(not fails("greeting", 0.03))
     b.do_open(vtype)
+    maybe_companion(b, rng, card, 0.7)
     b.do_identify(not fails("identify"))
     b.do_address(not fails("address"))
 
@@ -698,12 +860,20 @@ def build_visit(rng, card, village):
         subscriber = vtype in ("billing_question", "cancel_threat", "equipment_question")
         b.do_needs(not fails("needs"), card["living"], subscriber)
 
+    # Разговор по делу сворачивает в беседу: менеджер сам зацепил тему,
+    # и дальше она тянется на несколько ходов, пока в очереди стоят люди.
     if rng.random() < prone.get("off_script_improvise", 0.0):
         m_line, v_line = b.pick(CHITCHAT)
         i = b.say("manager", m_line)
         b.say("visitor", v_line)
-        card["planted_errors"].append({"kind": "off_script_improvise", "turn_idx": i,
-                                       "truth": "Уход от скрипта в беседу при очереди в офисе"})
+        extra = b.do_topic(rng.choice(sorted(st.TOPICS)), rng.randint(1, 3))
+        if card.get("queue_waiting"):
+            b.add_bystander()
+        card["planted_errors"].append({
+            "kind": "off_script_improvise", "turn_idx": i,
+            "truth": "Менеджер сам завёл беседу не по делу на {n} реплик при очереди".format(
+                n=2 + len(extra))})
+    maybe_companion(b, rng, card, 0.6)
 
     if rng.random() < prone.get("blame_client", 0.0) and vtype.startswith("complaint"):
         i = b.say("manager", b.pick(M_BLAME))
@@ -723,6 +893,8 @@ def build_visit(rng, card, village):
 
     if "subscription" in stages:
         b.do_subscription(not fails("subscription"))
+
+    maybe_companion(b, rng, card, 0.5)
 
     objection = rng.choice(OBJECTION_FOR[vtype])
     ok_obj = objection is not None and rng.random() > 0.35
@@ -841,15 +1013,199 @@ def make_phone(rng):
     return t.format(**{k: rng.randint(0, 9) for k in "abcdef"})
 
 
+# --------------------------------------------------------------------------- #
+# Запись смены: 12 часов, из которых разговоры — малая часть
+# --------------------------------------------------------------------------- #
+
+def speech_seconds(text):
+    """Сколько длится реплика. Примерно 13 знаков в секунду с разгоном."""
+    return round(min(max(1.1 + len(text) / 13.0, 0.9), 20.0), 2)
+
+
+def place_turns(rng, turns, t0):
+    """Расставляет реплики по времени записи и возвращает конец разговора."""
+    t = t0
+    for turn in turns:
+        dur = speech_seconds(turn["text"])
+        turn["t_start"] = round(t, 2)
+        turn["t_end"] = round(t + dur, 2)
+        t += dur
+        # Пауза. Обычно короткая, но менеджер то ищет в базе, то заполняет
+        # бланк, и тогда молчание тянется до минуты. Для нарезки записи это
+        # важно: пауза внутри разговора не должна рвать визит на два.
+        r = rng.random()
+        if r < 0.68:
+            t += round(rng.uniform(0.3, 2.2), 2)
+        elif r < 0.88:
+            t += round(rng.uniform(3, 11), 2)
+        else:
+            t += round(rng.uniform(12, 50), 2)
+        if turn["speaker"] == "manager" and any(
+                w in turn["text"] for w in ("базе", "номером", "Оформля", "Записал", "заявк", "истори")):
+            t += round(rng.uniform(10, 55), 2)
+    return round(t, 2)
+
+
+# Когда в вагончик идут люди: утренний наплыв, обеденное затишье, вечер
+ARRIVAL_WINDOWS = [
+    (3600, 12600, 0.50),    # 10:00-12:30
+    (12600, 21600, 0.15),   # 12:30-15:00
+    (21600, 37800, 0.35),   # 15:00-19:30
+]
+
+
+def pick_arrival(rng):
+    x = rng.random()
+    acc = 0.0
+    for lo, hi, w in ARRIVAL_WINDOWS:
+        acc += w
+        if x <= acc:
+            return rng.uniform(lo, hi)
+    return rng.uniform(3600, 37800)
+
+
+def build_timeline(rng, shift_id, manager, visit_spans):
+    """Что слышно на записи все 12 часов, кроме разговоров.
+
+    Это ground truth для аудиослоя: по нему проверяется, правильно ли
+    конвейер отрезал тишину, шум и реплики менеджера без посетителя.
+    """
+    segments = [dict(s) for s in visit_spans]
+
+    # Генератор гудит почти всю смену — это фон, а не событие
+    background = [{
+        "kind": "background", "label": "generator",
+        "t_start": 0.0, "t_end": float(SHIFT_SECONDS),
+        "note": st.NOISE_KINDS["generator"],
+    }]
+    if rng.random() < 0.4:
+        lo = round(rng.uniform(0, SHIFT_SECONDS - 7200), 1)
+        background.append({
+            "kind": "background", "label": "rain_on_roof",
+            "t_start": lo, "t_end": round(lo + rng.uniform(1800, 7200), 1),
+            "note": st.NOISE_KINDS["rain_on_roof"],
+        })
+
+    def free(t0, t1):
+        return all(t1 < s["t_start"] - 5 or t0 > s["t_end"] + 5 for s in segments)
+
+    def add(kind, label, dur, note="", tries=40, **extra):
+        for _ in range(tries):
+            t0 = round(rng.uniform(0, SHIFT_SECONDS - dur), 1)
+            t1 = round(t0 + dur, 1)
+            if free(t0, t1):
+                seg = {"kind": kind, "label": label, "t_start": t0, "t_end": t1}
+                if note:
+                    seg["note"] = note
+                seg.update(extra)
+                segments.append(seg)
+                return seg
+        return None
+
+    # Шумовые события
+    event_kinds = [k for k in st.NOISE_KINDS if k not in ("generator", "rain_on_roof")]
+    for _ in range(rng.randint(35, 70)):
+        label = rng.choice(event_kinds)
+        dur = {"road": (4, 25), "dog": (5, 60), "kids": (10, 180),
+               "radio": (60, 900), "wind": (5, 40), "chainsaw": (60, 600),
+               "cow": (10, 90)}[label]
+        add("noise", label, round(rng.uniform(*dur), 1), st.NOISE_KINDS[label])
+
+    # Менеджер говорит один: звонит в офис, бормочет себе под нос.
+    # Голос менеджера есть, визита нет — главная ловушка для разделения голосов.
+    for _ in range(rng.randint(3, 7)):
+        text = st.MANAGER_ALONE[rng.randrange(len(st.MANAGER_ALONE))].format(
+            m=MANAGERS[manager]["first"])
+        add("manager_phone", "phone", speech_seconds(text) + rng.uniform(5, 40),
+            "менеджер один, посетителя нет", text=text)
+
+    # Два сотрудника болтают между собой: два голоса, визита нет
+    for _ in range(rng.randint(2, 4)):
+        pair = st.STAFF_TALK[rng.randrange(len(st.STAFF_TALK))]
+        add("staff_talk", "staff", sum(speech_seconds(t) for t in pair) + rng.uniform(10, 90),
+            "два сотрудника, посетителя нет", text=" / ".join(pair))
+
+    segments.sort(key=lambda s: s["t_start"])
+
+    # Всё остальное — пустая запись
+    filled, t = [], 0.0
+    for seg in segments:
+        if seg["t_start"] - t > 1.0:
+            filled.append({"kind": "silence", "label": "empty",
+                           "t_start": round(t, 1), "t_end": round(seg["t_start"], 1)})
+        filled.append(seg)
+        t = max(t, seg["t_end"])
+    if SHIFT_SECONDS - t > 1.0:
+        filled.append({"kind": "silence", "label": "empty",
+                       "t_start": round(t, 1), "t_end": float(SHIFT_SECONDS)})
+
+    stats = {}
+    for seg in filled:
+        stats[seg["kind"]] = round(stats.get(seg["kind"], 0.0) + seg["t_end"] - seg["t_start"], 1)
+    stats["visit_share"] = round(stats.get("visit", 0.0) / SHIFT_SECONDS * 100, 1)
+
+    return {
+        "shift_id": shift_id,
+        "recording": {
+            "started_at": "09:00",
+            "duration_s": SHIFT_SECONDS,
+            "note": "запись идёт всё время, пока открыт вагончик",
+        },
+        "background": background,
+        "segments": filled,
+        "stats": stats,
+    }
+
+
+def make_card(rng, village, d, shift_id, manager, vtype, ticket_id):
+    name, _, age = rng.choice(VISITORS)
+    if vtype == "billing_question":
+        living = "season"       # жалоба на зимние списания бывает только у сезонных
+    else:
+        living = "season" if rng.random() < 0.65 else "year_round"
+    ref_name, _, _ = rng.choice(VISITORS)
+
+    # Иногда приходят вдвоём: муж с женой, мать с дочерью, двое соседей.
+    # Это третий голос на записи, и его надо отделить от посетителя.
+    companion = rng.choice(sorted(st.COMPANION_ROLES)) if rng.random() < 0.22 else None
+
+    return {
+        "visit_id": None,
+        "shift_id": shift_id,
+        "village": village["name"],
+        "date": d.isoformat(),
+        "manager": manager,
+        "visitor_name": name,
+        "visitor_age": age,
+        "living": living,
+        "visit_type": vtype,
+        "street": rng.choice(village["streets"]),
+        "plot": rng.randint(1, 180),
+        "phone": make_phone(rng),
+        "ticket_id": str(ticket_id),
+        "slot": rng.choice(SLOTS),
+        "ref_name": ref_name,
+        "ref_street": rng.choice(village["streets"]),
+        "ref_plot": rng.randint(1, 180),
+        "companion_role": companion,
+        "queue_waiting": rng.random() < 0.3,
+        "closing": "девяти вечера",
+        "planted_errors": [],
+    }
+
+
 def main():
     rng = random.Random(SEED)
     shifts_dir = ROOT / "data" / "shifts"
     gt_dir = ROOT / "data" / "ground_truth"
-    shifts_dir.mkdir(parents=True, exist_ok=True)
-    gt_dir.mkdir(parents=True, exist_ok=True)
+    audio_dir = ROOT / "data" / "ground_truth_audio"
+    for p in (shifts_dir, gt_dir, audio_dir):
+        p.mkdir(parents=True, exist_ok=True)
 
     ticket_seq = 4400
-    stats = {"visits": 0, "days": 0, "by_type": {}, "by_outcome": {}, "by_manager": {}}
+    stats = {"visits": 0, "days": 0, "by_type": {}, "by_outcome": {}, "by_manager": {},
+             "turns": 0, "with_companion": 0, "smalltalk_styles": {},
+             "recorded_hours": 0, "speech_hours": 0.0}
     index = []
 
     for village in VILLAGES:
@@ -857,60 +1213,58 @@ def main():
             d = village["start"] + timedelta(days=day)
             staff = VILLAGE_STAFF[village["id"]]
             manager = staff[day % len(staff)]
-            n_visits = rng.randint(1, 5)
             shift_id = "{v}-{d}".format(v=village["id"], d=d.isoformat())
 
-            visits, cards = [], []
-            hour = 10
-            for k in range(n_visits):
+            # За смену приходят и по делу, и просто поговорить
+            plan = [weighted_type(rng) for _ in range(rng.randint(1, 5))]
+            plan += ["small_talk"] * rng.randint(0, 3)
+            arrivals = sorted(pick_arrival(rng) for _ in plan)
+            rng.shuffle(plan)
+
+            visits, cards, spans = [], [], []
+            for k, (vtype, t0) in enumerate(zip(plan, arrivals)):
                 ticket_seq += 1
-                name, _, age = rng.choice(VISITORS)
-                vtype = weighted_type(rng)
-                if vtype == "billing_question":
-                    living = "season"   # жалоба на зимние списания бывает только у сезонных
-                else:
-                    living = "season" if rng.random() < 0.65 else "year_round"
-                ref_name, _, _ = rng.choice(VISITORS)
-                card = {
-                    "visit_id": "{s}-v{k:02d}".format(s=shift_id, k=k + 1),
-                    "shift_id": shift_id,
-                    "village": village["name"],
-                    "date": d.isoformat(),
-                    "manager": manager,
-                    "visitor_name": name,
-                    "visitor_age": age,
-                    "living": living,
-                    "visit_type": vtype,
-                    "street": rng.choice(village["streets"]),
-                    "plot": rng.randint(1, 180),
-                    "phone": make_phone(rng),
-                    "ticket_id": str(ticket_seq),
-                    "slot": rng.choice(SLOTS),
-                    "ref_name": ref_name,
-                    "ref_street": rng.choice(village["streets"]),
-                    "ref_plot": rng.randint(1, 180),
-                    "planted_errors": [],
-                }
+                card = make_card(rng, village, d, shift_id, manager, vtype, ticket_seq)
+                card["visit_id"] = "{s}-v{k:02d}".format(s=shift_id, k=k + 1)
                 b, outcome = build_visit(rng, card, village)
 
+                # разговоры не наезжают друг на друга: следующий ждёт в очереди
+                if spans:
+                    t0 = max(t0, spans[-1]["t_end"] + rng.uniform(20, 300))
+                t_end = place_turns(rng, b.turns, t0)
+
+                speakers = sorted({t["speaker"] for t in b.turns})
                 visits.append({
                     "visit_id": card["visit_id"],
                     "shift_id": shift_id,
                     "manager": manager,
-                    "started_at": "{h:02d}:{m:02d}".format(h=hour, m=rng.choice([5, 15, 25, 40, 50])),
+                    "started_at": "{h:02d}:{m:02d}".format(
+                        h=int((SHIFT_OPENS + t0) // 3600), m=int(((SHIFT_OPENS + t0) % 3600) // 60)),
+                    "t_start": round(t0, 2),
+                    "t_end": t_end,
+                    "speakers": speakers,
                     "turns": b.turns,
                 })
-                hour = min(hour + rng.randint(1, 2), 18)
+                spans.append({"kind": "visit", "label": card["visit_type"],
+                              "t_start": round(t0, 2), "t_end": t_end,
+                              "visit_id": card["visit_id"], "speakers": speakers})
 
                 card["expected_outcome"] = outcome
                 card["expected_steps"] = b.steps
                 card["turns_count"] = len(b.turns)
+                card["speakers"] = speakers
                 cards.append(card)
 
                 stats["visits"] += 1
+                stats["turns"] += len(b.turns)
                 stats["by_type"][vtype] = stats["by_type"].get(vtype, 0) + 1
                 stats["by_outcome"][outcome] = stats["by_outcome"].get(outcome, 0) + 1
                 stats["by_manager"][manager] = stats["by_manager"].get(manager, 0) + 1
+                if card.get("companion_role"):
+                    stats["with_companion"] += 1
+                if "smalltalk_style" in card:
+                    s = card["smalltalk_style"]
+                    stats["smalltalk_styles"][s] = stats["smalltalk_styles"].get(s, 0) + 1
 
             shift = {
                 "shift_id": shift_id,
@@ -918,6 +1272,7 @@ def main():
                 "date": d.isoformat(),
                 "coverage": village["coverage"],
                 "manager": manager,
+                "recording": {"started_at": "09:00", "duration_s": SHIFT_SECONDS},
                 "visits": visits,
             }
             (shifts_dir / (shift_id + ".json")).write_text(
@@ -925,17 +1280,32 @@ def main():
             (gt_dir / (shift_id + ".json")).write_text(
                 json.dumps({"shift_id": shift_id, "cards": cards}, ensure_ascii=False, indent=2),
                 encoding="utf-8")
+
+            timeline = build_timeline(rng, shift_id, manager, spans)
+            (audio_dir / (shift_id + ".json")).write_text(
+                json.dumps(timeline, ensure_ascii=False, indent=2), encoding="utf-8")
+
             stats["days"] += 1
+            stats["recorded_hours"] += SHIFT_HOURS
+            stats["speech_hours"] += timeline["stats"].get("visit", 0.0) / 3600.0
             index.append({"shift_id": shift_id, "village": village["name"], "date": d.isoformat(),
-                          "manager": manager, "visits": len(visits)})
+                          "manager": manager, "visits": len(visits),
+                          "visit_share_percent": timeline["stats"]["visit_share"]})
+
+    stats["speech_hours"] = round(stats["speech_hours"], 2)
+    stats["speech_share_percent"] = round(stats["speech_hours"] / stats["recorded_hours"] * 100, 2)
 
     (ROOT / "data" / "index.json").write_text(
         json.dumps({"shifts": index, "stats": stats}, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print("смен:", stats["days"], "визитов:", stats["visits"])
+    print("смен:", stats["days"], "визитов:", stats["visits"], "реплик:", stats["turns"])
     print("по типам:", json.dumps(stats["by_type"], ensure_ascii=False))
     print("по итогам:", json.dumps(stats["by_outcome"], ensure_ascii=False))
     print("по менеджерам:", json.dumps(stats["by_manager"], ensure_ascii=False))
+    print("стили на болтовне:", json.dumps(stats["smalltalk_styles"], ensure_ascii=False))
+    print("визитов с третьим голосом:", stats["with_companion"])
+    print("записи {h} ч, из них разговоров {s} ч ({p}%)".format(
+        h=stats["recorded_hours"], s=stats["speech_hours"], p=stats["speech_share_percent"]))
 
 
 if __name__ == "__main__":

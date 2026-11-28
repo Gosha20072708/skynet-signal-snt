@@ -7,32 +7,35 @@
       "village": "СНТ Бурмалдеевка",
       "date": "2026-07-10",
       "manager": "Мамедов",
-      "visitor_name": "Михаил",
-      "visitor_age": 50,
-      "living": "season",
-      "visit_type": "billing_question",
-      "street": "Заречная",
-      "plot": 47,
-      "phone": "+7 911 208-25-21",
-      "ticket_id": "4480",
-      "slot": "до конца недели",
-      "ref_name": "Валерий",
-      "ref_street": "Садовая",
-      "ref_plot": 37,
+      "visitor_name": "Кирилл",
+      "visitor_age": 31,
+      "living": "year_round",
+      "visit_type": "complaint_works_badly",
+      "street": "Луговая",
+      "plot": 106,
+      "phone": "+7 911 227-89-30",
+      "ticket_id": "4515",
+      "slot": "в четверг после обеда",
+      "ref_name": "Руслан",
+      "ref_street": "Заречная",
+      "ref_plot": 31,
+      "companion_role": null,
+      "queue_waiting": true,
+      "closing": "девяти вечера",
       "planted_errors": [
         {
           "kind": "off_script_improvise",
           "turn_idx": 6,
-          "truth": "Уход от скрипта в беседу при очереди в офисе"
+          "truth": "Менеджер сам завёл беседу не по делу на 4 реплик при очереди"
         },
         {
           "kind": "promise_unrealistic",
-          "turn_idx": 13,
+          "turn_idx": 14,
           "truth": "Регламентный срок — два рабочих дня, «завтра с утра» не гарантируется"
         }
       ],
-      "summary_tail": "вопрос закрыли, обращение 4480 оставляю для истории",
-      "expected_outcome": "resolved_onsite",
+      "summary_tail": "обращение 4515, мастер приедет в четверг после обеда",
+      "expected_outcome": "ticket",
       "expected_steps": {
         "greeting": {
           "status": "done",
@@ -41,77 +44,65 @@
           ]
         },
         "identify": {
-          "status": "missed",
-          "evidence": []
-        },
-        "address": {
-          "status": "missed",
-          "evidence": []
-        },
-        "account_check": {
-          "status": "missed",
-          "evidence": []
-        },
-        "problem": {
           "status": "done",
           "evidence": [
             2,
             3
           ]
         },
-        "needs": {
+        "address": {
           "status": "done",
           "evidence": [
             4,
             5
           ]
         },
+        "account_check": {
+          "status": "missed",
+          "evidence": []
+        },
+        "problem": {
+          "status": "missed",
+          "evidence": []
+        },
         "offer": {
           "status": "done",
           "evidence": [
-            8
-          ]
-        },
-        "cost_clarity": {
-          "status": "done",
-          "evidence": [
-            9
-          ]
-        },
-        "subscription": {
-          "status": "done",
-          "evidence": [
-            10
+            11
           ]
         },
         "objection": {
-          "status": "done",
-          "evidence": [
-            12
-          ]
+          "status": "missed",
+          "evidence": []
         },
         "ticket": {
           "status": "done",
           "evidence": [
-            14
+            15
           ]
         },
         "contact": {
           "status": "done",
           "evidence": [
-            15,
-            16
+            16,
+            17
           ]
         },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        },
         "summary": {
-          "status": "done",
-          "evidence": [
-            17,
-            18
-          ]
+          "status": "missed",
+          "evidence": []
         }
       },
-      "turns_count": 20
+      "turns_count": 19,
+      "speakers": [
+        "bystander",
+        "manager",
+        "visitor"
+      ]
     },
     {
       "visit_id": "burmaldeevka-2026-07-10-v02",
@@ -119,26 +110,23 @@
       "village": "СНТ Бурмалдеевка",
       "date": "2026-07-10",
       "manager": "Мамедов",
-      "visitor_name": "Ирина",
-      "visitor_age": 36,
+      "visitor_name": "Сергей",
+      "visitor_age": 41,
       "living": "season",
-      "visit_type": "moved_in",
-      "street": "Заречная",
-      "plot": 159,
-      "phone": "+7 921 375-53-36",
-      "ticket_id": "4481",
+      "visit_type": "referral_outgoing",
+      "street": "Луговая",
+      "plot": 147,
+      "phone": "+7 981 796-60-44",
+      "ticket_id": "4516",
       "slot": "до конца недели",
-      "ref_name": "Нина Фёдоровна",
-      "ref_street": "Луговая",
-      "ref_plot": 47,
-      "planted_errors": [
-        {
-          "kind": "promise_unrealistic",
-          "turn_idx": 11,
-          "truth": "Регламентный срок — два рабочих дня, «завтра с утра» не гарантируется"
-        }
-      ],
-      "summary_tail": "предварительная заявка 4481, я наберу вас на этой неделе",
+      "ref_name": "Светлана",
+      "ref_street": "Пасечная",
+      "ref_plot": 142,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "summary_tail": "предварительная заявка 4516, я наберу вас на этой неделе",
       "expected_outcome": "promised_callback",
       "expected_steps": {
         "greeting": {
@@ -158,48 +146,32 @@
             3
           ]
         },
-        "needs": {
-          "status": "done",
-          "evidence": [
-            4,
-            5
-          ]
-        },
         "offer": {
           "status": "done",
           "evidence": [
+            4
+          ]
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "missed",
+          "evidence": []
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            5,
             6
           ]
         },
-        "cost_clarity": {
+        "referral_capture": {
           "status": "done",
           "evidence": [
-            7
-          ]
-        },
-        "subscription": {
-          "status": "done",
-          "evidence": [
+            7,
             8
-          ]
-        },
-        "objection": {
-          "status": "done",
-          "evidence": [
-            10
-          ]
-        },
-        "ticket": {
-          "status": "done",
-          "evidence": [
-            12
-          ]
-        },
-        "contact": {
-          "status": "done",
-          "evidence": [
-            13,
-            14
           ]
         },
         "summary": {
@@ -207,109 +179,11 @@
           "evidence": []
         }
       },
-      "turns_count": 16
-    },
-    {
-      "visit_id": "burmaldeevka-2026-07-10-v03",
-      "shift_id": "burmaldeevka-2026-07-10",
-      "village": "СНТ Бурмалдеевка",
-      "date": "2026-07-10",
-      "manager": "Мамедов",
-      "visitor_name": "Нина Фёдоровна",
-      "visitor_age": 71,
-      "living": "season",
-      "visit_type": "billing_question",
-      "street": "Луговая",
-      "plot": 128,
-      "phone": "+7 921 358-15-67",
-      "ticket_id": "4482",
-      "slot": "в четверг после обеда",
-      "ref_name": "Галина Петровна",
-      "ref_street": "Заречная",
-      "ref_plot": 169,
-      "planted_errors": [],
-      "summary_tail": "вопрос закрыли, обращение 4482 оставляю для истории",
-      "expected_outcome": "resolved_onsite",
-      "expected_steps": {
-        "greeting": {
-          "status": "done",
-          "evidence": [
-            0
-          ]
-        },
-        "identify": {
-          "status": "done",
-          "evidence": [
-            2,
-            3
-          ]
-        },
-        "address": {
-          "status": "missed",
-          "evidence": []
-        },
-        "account_check": {
-          "status": "missed",
-          "evidence": []
-        },
-        "problem": {
-          "status": "done",
-          "evidence": [
-            4,
-            5
-          ]
-        },
-        "needs": {
-          "status": "done",
-          "evidence": [
-            6,
-            7
-          ]
-        },
-        "offer": {
-          "status": "done",
-          "evidence": [
-            8
-          ]
-        },
-        "cost_clarity": {
-          "status": "done",
-          "evidence": [
-            9
-          ]
-        },
-        "subscription": {
-          "status": "done",
-          "evidence": [
-            10
-          ]
-        },
-        "objection": {
-          "status": "done",
-          "evidence": [
-            12
-          ]
-        },
-        "ticket": {
-          "status": "missed",
-          "evidence": []
-        },
-        "contact": {
-          "status": "done",
-          "evidence": [
-            13,
-            14
-          ]
-        },
-        "summary": {
-          "status": "done",
-          "evidence": [
-            15,
-            16
-          ]
-        }
-      },
-      "turns_count": 18
+      "turns_count": 10,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
     }
   ]
 }

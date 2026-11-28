@@ -39,6 +39,7 @@ VISIT_TYPES = {
     "equipment_question": "вопрос по оборудованию",
     "moved_in": "переехал",
     "cancel_threat": "хочет отключиться",
+    "small_talk": "зашёл поговорить",
 }
 OUTCOMES = {
     "application": "оформлена заявка",
@@ -48,6 +49,8 @@ OUTCOMES = {
     "thinking": "ушёл подумать",
     "rejected": "не подошли условия",
     "churn_risk": "ушёл недовольным",
+    "no_business": "не по делу, ничего не оформляли",
+    "not_a_visit": "это не консультация",
 }
 
 
@@ -145,11 +148,23 @@ def main():
         w("")
         for c in group:
             probs = problems(c)
-            w("**`%s`** — %s, %s, %s (%s). Итог: %s."
+            extra = []
+            if c.get("smalltalk_style"):
+                extra.append({"polite_exit": "вежливо свернул",
+                              "engaged": "поддержал и предложил услугу",
+                              "brushoff": "отшил"}[c["smalltalk_style"]])
+            if c.get("had_referral_hint"):
+                extra.append("в разговоре названа зацепка на соседа")
+            if c.get("companion_role"):
+                extra.append("пришли вдвоём: %s, третий голос на записи" % c["companion_role"])
+            if c.get("queue_waiting"):
+                extra.append("в очереди люди")
+            w("**`%s`** — %s, %s, %s (%s). Итог: %s.%s"
               % (c["visit_id"], c["manager"], c["visitor_name"],
                  VISIT_TYPES.get(c["visit_type"], c["visit_type"]),
                  "ул. %s, уч. %d" % (c["street"], c["plot"]),
-                 OUTCOMES.get(c["expected_outcome"], c["expected_outcome"])))
+                 OUTCOMES.get(c["expected_outcome"], c["expected_outcome"]),
+                 (" " + "; ".join(extra) + ".") if extra else ""))
             w("")
             if not probs:
                 w("- всё по скрипту, замечаний нет")
