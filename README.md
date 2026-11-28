@@ -18,6 +18,7 @@ MVP ИИ-агента для анализа живых консультаций 
 |---|---|
 | Дизайн решения, контракты данных, план работ | [docs/design.md](docs/design.md) |
 | Что делать дальше и правило изоляции агента | [AGENTS.md](AGENTS.md) |
+| Память команды: кто чем занят и где остановился | [memory/](memory/README.md) |
 | Эталонный скрипт консультации, таксономии | [config/script.yaml](config/script.yaml) |
 | Каталог тарифов и оборудования с сайта SkyNet | [data/catalog/skynet_catalog.json](data/catalog/skynet_catalog.json) |
 | Учебный датасет: 3 посёлка × 10 дней, 139 разговоров с разметкой | [data/README.md](data/README.md) |
