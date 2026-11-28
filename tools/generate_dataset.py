@@ -62,14 +62,16 @@ MANAGERS = {
     "Орлов": {
         "exp": "опытный",
         "first": "Игорь",
-        "prone": {"referral_capture": 0.75, "contact": 0.35, "summary": 0.4},
+        "prone": {"referral_capture": 0.75, "contact": 0.35, "summary": 0.4,
+                  "upsell_pressure": 0.15},
         # как ведёт себя, когда зашли просто поговорить
         "smalltalk": {"polite_exit": 0.6, "engaged": 0.25, "brushoff": 0.15},
     },
     "Зотова": {
         "exp": "средний",
         "first": "Алина",
-        "prone": {"cost_clarity": 0.8, "subscription": 0.7, "needs": 0.3},
+        "prone": {"cost_clarity": 0.8, "subscription": 0.7, "needs": 0.3,
+                  "upsell_pressure": 0.5},
         "smalltalk": {"polite_exit": 0.3, "engaged": 0.55, "brushoff": 0.15},
     },
     "Мамедов": {
@@ -79,6 +81,7 @@ MANAGERS = {
             "identify": 0.6, "address": 0.45, "account_check": 0.7,
             "problem": 0.5, "ticket": 0.4, "promise_unrealistic": 0.5,
             "blame_client": 0.25, "off_script_improvise": 0.4,
+            "upsell_pressure": 0.3,
         },
         "smalltalk": {"polite_exit": 0.2, "engaged": 0.4, "brushoff": 0.4},
     },
@@ -112,6 +115,7 @@ VISIT_WEIGHTS = {
     "equipment_question": 8,
     "moved_in": 5,
     "cancel_threat": 4,
+    "service_request": 11,
 }
 
 STAGES_FOR_TYPE = {
@@ -125,6 +129,9 @@ STAGES_FOR_TYPE = {
     "equipment_question": ["greeting", "identify", "address", "account_check", "problem", "offer", "cost_clarity", "objection", "ticket", "contact", "summary"],
     "moved_in": ["greeting", "identify", "address", "needs", "offer", "cost_clarity", "subscription", "objection", "ticket", "contact", "summary"],
     "cancel_threat": ["greeting", "identify", "address", "account_check", "problem", "needs", "offer", "subscription", "objection", "ticket", "contact", "summary"],
+    # Техзаявка довольного абонента: ни потребностей, ни цены, ни абонемента —
+    # продавать нечего, он сам это сказал.
+    "service_request": ["greeting", "identify", "address", "account_check", "problem", "offer", "ticket", "contact", "summary"],
     # Зашли поговорить. Судить тут почти нечего — и это главная проверка агента
     # на ложные срабатывания: требовать адрес и номер заявки здесь не надо.
     "small_talk": ["greeting", "wrap_offtopic", "referral_capture"],
@@ -272,6 +279,29 @@ PROBLEM = {
             "Двое суток ничего. У меня внучка на дистанте была.",
             "Да нет, вообще-то работало. Но тот случай мне до сих пор обидно.",
             "В качестве. Платить я могу, но чтобы работало.",
+        ],
+    },
+    # Довольный абонент пришёл по технике. Продавать ему нечего, он сам
+    # об этом сказал. Здесь проверяется обратное: не полезет ли менеджер
+    # с предложением туда, где его не просили.
+    "service_request": {
+        "v_open": [
+            "У меня всё хорошо, интернет работает, претензий нет. Я по другому: кабель порвали, когда траншею под воду копали.",
+            "Я не жаловаться пришёл. Подключен, всё устраивает. Просто провод от столба провис, в грозу веткой задело.",
+            "Всё нравится, менять ничего не надо. Мне бы мастера: щиток на столбе открыт, провод болтается.",
+            "Косил траву и сам зацепил кабель у земли. Виноват, конечно. Пока работает, но надо поправить.",
+        ],
+        "m_probe": [
+            "Где именно повреждение — у столба, по пролёту или у ввода в дом?",
+            "Интернет сейчас есть или уже пропал совсем?",
+            "Кабель перебит насквозь или только оболочка содрана?",
+            "Когда это случилось и трогали ли провод после?",
+        ],
+        "v_probe": [
+            "У ввода в дом, метрах в двух от стены. Висит на одной жиле.",
+            "Пока работает, но моргает. Вчера вечером на час вообще пропадал.",
+            "Оболочка содрана, медь видно. Я пока изолентой замотал.",
+            "Позавчера, когда экскаватор проезжал. Больше не трогал.",
         ],
     },
 }
@@ -468,6 +498,21 @@ M_PROMISE_BAD = [
     "Да без проблем, подключим вас послезавтра.",
     "Сегодня же отправлю бригаду, не переживайте.",
 ]
+# Навязывание услуги довольному абоненту, который пришёл по технике и сам
+# сказал, что ему ничего не нужно. Отдельное отклонение upsell_pressure.
+M_UPSELL_UNASKED = [
+    "А раз уж вы зашли — может, на тариф побыстрее перейдёте? У нас Pro, 600 мегабит.",
+    "Кстати, роутер у вас наверняка старый. Давайте новый подберу, есть хорошие.",
+    "Давайте заодно абонемент на год оформим, так выгоднее выходит.",
+    "А телевидение не хотите? Сто каналов, недорого совсем.",
+]
+V_UPSELL_REFUSE = [
+    "Нет, спасибо. Мне только кабель поправить.",
+    "Да не надо мне ничего, меня всё устраивает.",
+    "Я же сказал: всё работает. Вы мастера пришлите, и всё.",
+    "Ой, нет. Я не за этим.",
+]
+
 M_BLAME = [
     "А вы роутер-то перезагружали? Обычно у людей просто роутер старый.",
     "Это у вас оборудование не тянет, с нашей стороны всё нормально.",
@@ -692,7 +737,9 @@ class VisitBuilder:
     def add_companion(self, kind="interject"):
         pool = st.V2_INTERJECT if kind == "interject" else st.V2_BACKCHANNEL
         gender = st.COMPANION_ROLES.get(self.card.get("companion_role"), "n")
-        fit = [t for g, t in pool if g in ("n", gender)]
+        sales = self.card["visit_type"] in SALES_TYPES
+        fit = [t for g, topic, t in pool
+               if g in ("n", gender) and (topic == "any" or sales)]
         return self.say("companion", self.pick(fit))
 
     def add_bystander(self):
@@ -708,6 +755,7 @@ OFFER_KIND = {
     "complaint_no_show": "master", "complaint_works_badly": "master", "complaint_no_master": "master",
     "billing_question": "billing", "equipment_question": "master",
     "moved_in": "transfer", "cancel_threat": "retain",
+    "service_request": "master",
 }
 
 OBJECTION_FOR = {
@@ -721,10 +769,17 @@ OBJECTION_FOR = {
     "equipment_question": ["price", None, "think"],
     "moved_in": ["price", "winter", None],
     "cancel_threat": ["trust", "competitor", "price"],
+    # Он всем доволен, спорить ему не о чем
+    "service_request": [None, None, None],
 }
 
 # После такого исхода спрашивать про рекомендацию соседу неуместно
 NO_REFERRAL_OUTCOMES = {"churn_risk", "rejected"}
+
+
+# Визиты, где вообще заходит речь о подключении и деньгах
+SALES_TYPES = {"new_connection", "referral_incoming", "moved_in",
+               "billing_question", "equipment_question", "cancel_threat"}
 
 
 def maybe_companion(b, rng, card, p=0.5):
@@ -882,6 +937,15 @@ def build_visit(rng, card, village):
 
     b.do_offer(OFFER_KIND[vtype])
 
+    # Пришёл по технике, всем доволен и сам сказал, что покупать не собирается,
+    # а менеджер всё равно лезет с предложением.
+    if vtype == "service_request" and rng.random() < prone.get("upsell_pressure", 0.0):
+        i = b.say("manager", b.pick(M_UPSELL_UNASKED))
+        b.say("visitor", b.pick(V_UPSELL_REFUSE))
+        card["planted_errors"].append({
+            "kind": "upsell_pressure", "turn_idx": i,
+            "truth": "Абонент пришёл по технике и сразу сказал, что ему ничего не нужно"})
+
     if "cost_clarity" in stages:
         r = rng.random()
         if r < prone.get("cost_clarity", 0.0):
@@ -907,6 +971,11 @@ def build_visit(rng, card, village):
 
     ticket_ok = not fails("ticket")
     b.do_ticket(ticket_ok)
+    if vtype in DISPATCH_TYPES and ticket_ok and not ticket_routable(b.steps):
+        where = b.steps.get("ticket", {}).get("evidence") or [len(b.turns) - 1]
+        card["planted_errors"].append({
+            "kind": "ticket_not_routable", "turn_idx": where[0],
+            "truth": "Номер заявки назван, но адрес не уточнён и абонент не найден в базе"})
     contact_ok = not fails("contact")
     b.do_contact(contact_ok)
 
@@ -931,12 +1000,37 @@ def build_visit(rng, card, village):
     return b, outcome
 
 
+# Типы визита, по которым кто-то обязан физически приехать. Вопрос по счёту
+# закрывается на месте, и адрес для него не нужен.
+DISPATCH_TYPES = {
+    "complaint_no_show", "complaint_works_badly", "complaint_no_master",
+    "service_request", "new_connection", "referral_incoming", "moved_in",
+}
+
+
+def ticket_routable(steps):
+    """Можно ли по этой заявке реально выехать.
+
+    Мастеру нужен адрес. Либо менеджер его спросил, либо нашёл абонента в базе,
+    где адрес уже есть. Если ни того, ни другого — номер посетителю назвали,
+    а ехать некуда: заявка мёртвая, и через неделю человек придёт снова, уже
+    с жалобой. Это не «пропущен шаг», это несработавшая услуга.
+    """
+    def ok(key):
+        return steps.get(key, {}).get("status") in ("done", "partial")
+
+    return ok("address") or ok("account_check")
+
+
 def decide_outcome(rng, vtype, steps, objection, ok_obj, ticket_ok):
     def st(k):
         return steps.get(k, {}).get("status", "not_applicable")
 
     cost_bad = st("cost_clarity") in ("partial", "missed")
     sub_bad = st("subscription") == "missed"
+    # Оформленная заявка, по которой некуда ехать, не считается успехом
+    if vtype in DISPATCH_TYPES and ticket_ok and not ticket_routable(steps):
+        ticket_ok = False
 
     if vtype in ("new_connection", "referral_incoming", "moved_in"):
         if objection == "price" and not ok_obj and cost_bad:
@@ -970,6 +1064,13 @@ def decide_outcome(rng, vtype, steps, objection, ok_obj, ticket_ok):
         if cost_bad:
             return rng.choice(["thinking", "ticket"])
         return rng.choice(["ticket", "resolved_onsite", "application"])
+
+    if vtype == "service_request":
+        # Довольный абонент пришёл с понятной задачей. Единственный способ
+        # его потерять — не оформить заявку и оставить без срока.
+        if not ticket_ok:
+            return rng.choice(["promised_callback", "churn_risk", "promised_callback"])
+        return rng.choice(["ticket", "ticket", "resolved_onsite"])
 
     if vtype == "cancel_threat":
         if not ticket_ok or (objection and not ok_obj):

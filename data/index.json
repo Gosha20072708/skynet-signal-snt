@@ -6,87 +6,87 @@
       "date": "2026-06-08",
       "manager": "Орлов",
       "visits": 7,
-      "visit_share_percent": 2.7
+      "visit_share_percent": 3.1
     },
     {
       "shift_id": "kukuevo-2026-06-09",
       "village": "СНТ Кукуево",
       "date": "2026-06-09",
       "manager": "Зотова",
-      "visits": 3,
-      "visit_share_percent": 1.5
+      "visits": 6,
+      "visit_share_percent": 3.7
     },
     {
       "shift_id": "kukuevo-2026-06-10",
       "village": "СНТ Кукуево",
       "date": "2026-06-10",
       "manager": "Орлов",
-      "visits": 2,
-      "visit_share_percent": 0.9
+      "visits": 5,
+      "visit_share_percent": 2.7
     },
     {
       "shift_id": "kukuevo-2026-06-11",
       "village": "СНТ Кукуево",
       "date": "2026-06-11",
       "manager": "Зотова",
-      "visits": 4,
-      "visit_share_percent": 2.0
+      "visits": 1,
+      "visit_share_percent": 0.5
     },
     {
       "shift_id": "kukuevo-2026-06-12",
       "village": "СНТ Кукуево",
       "date": "2026-06-12",
       "manager": "Орлов",
-      "visits": 4,
-      "visit_share_percent": 1.8
+      "visits": 2,
+      "visit_share_percent": 0.9
     },
     {
       "shift_id": "kukuevo-2026-06-13",
       "village": "СНТ Кукуево",
       "date": "2026-06-13",
       "manager": "Зотова",
-      "visits": 8,
-      "visit_share_percent": 4.3
+      "visits": 5,
+      "visit_share_percent": 2.7
     },
     {
       "shift_id": "kukuevo-2026-06-14",
       "village": "СНТ Кукуево",
       "date": "2026-06-14",
       "manager": "Орлов",
-      "visits": 6,
-      "visit_share_percent": 2.0
+      "visits": 5,
+      "visit_share_percent": 2.8
     },
     {
       "shift_id": "kukuevo-2026-06-15",
       "village": "СНТ Кукуево",
       "date": "2026-06-15",
       "manager": "Зотова",
-      "visits": 5,
-      "visit_share_percent": 2.8
+      "visits": 4,
+      "visit_share_percent": 2.0
     },
     {
       "shift_id": "kukuevo-2026-06-16",
       "village": "СНТ Кукуево",
       "date": "2026-06-16",
       "manager": "Орлов",
-      "visits": 6,
-      "visit_share_percent": 2.9
+      "visits": 3,
+      "visit_share_percent": 1.7
     },
     {
       "shift_id": "kukuevo-2026-06-17",
       "village": "СНТ Кукуево",
       "date": "2026-06-17",
       "manager": "Зотова",
-      "visits": 4,
-      "visit_share_percent": 1.6
+      "visits": 7,
+      "visit_share_percent": 3.6
     },
     {
       "shift_id": "duplino-2026-06-22",
       "village": "СНТ Дуплино",
       "date": "2026-06-22",
       "manager": "Зотова",
-      "visits": 4,
-      "visit_share_percent": 1.2
+      "visits": 5,
+      "visit_share_percent": 2.4
     },
     {
       "shift_id": "duplino-2026-06-23",
@@ -94,47 +94,47 @@
       "date": "2026-06-23",
       "manager": "Мамедов",
       "visits": 5,
-      "visit_share_percent": 1.8
+      "visit_share_percent": 2.6
     },
     {
       "shift_id": "duplino-2026-06-24",
       "village": "СНТ Дуплино",
       "date": "2026-06-24",
       "manager": "Зотова",
-      "visits": 4,
-      "visit_share_percent": 2.2
+      "visits": 5,
+      "visit_share_percent": 2.5
     },
     {
       "shift_id": "duplino-2026-06-25",
       "village": "СНТ Дуплино",
       "date": "2026-06-25",
       "manager": "Мамедов",
-      "visits": 5,
-      "visit_share_percent": 2.7
+      "visits": 2,
+      "visit_share_percent": 1.3
     },
     {
       "shift_id": "duplino-2026-06-26",
       "village": "СНТ Дуплино",
       "date": "2026-06-26",
       "manager": "Зотова",
-      "visits": 4,
-      "visit_share_percent": 2.1
+      "visits": 5,
+      "visit_share_percent": 1.7
     },
     {
       "shift_id": "duplino-2026-06-27",
       "village": "СНТ Дуплино",
       "date": "2026-06-27",
       "manager": "Мамедов",
-      "visits": 3,
-      "visit_share_percent": 0.8
+      "visits": 4,
+      "visit_share_percent": 1.9
     },
     {
       "shift_id": "duplino-2026-06-28",
       "village": "СНТ Дуплино",
       "date": "2026-06-28",
       "manager": "Зотова",
-      "visits": 2,
-      "visit_share_percent": 0.9
+      "visits": 8,
+      "visit_share_percent": 4.0
     },
     {
       "shift_id": "duplino-2026-06-29",
@@ -150,39 +150,39 @@
       "date": "2026-06-30",
       "manager": "Зотова",
       "visits": 5,
-      "visit_share_percent": 3.2
+      "visit_share_percent": 2.6
     },
     {
       "shift_id": "duplino-2026-07-01",
       "village": "СНТ Дуплино",
       "date": "2026-07-01",
       "manager": "Мамедов",
-      "visits": 7,
-      "visit_share_percent": 3.3
+      "visits": 4,
+      "visit_share_percent": 1.8
     },
     {
       "shift_id": "burmaldeevka-2026-07-06",
       "village": "СНТ Бурмалдеевка",
       "date": "2026-07-06",
       "manager": "Мамедов",
-      "visits": 7,
-      "visit_share_percent": 2.6
+      "visits": 5,
+      "visit_share_percent": 2.5
     },
     {
       "shift_id": "burmaldeevka-2026-07-07",
       "village": "СНТ Бурмалдеевка",
       "date": "2026-07-07",
       "manager": "Орлов",
-      "visits": 7,
-      "visit_share_percent": 2.8
+      "visits": 2,
+      "visit_share_percent": 1.2
     },
     {
       "shift_id": "burmaldeevka-2026-07-08",
       "village": "СНТ Бурмалдеевка",
       "date": "2026-07-08",
       "manager": "Мамедов",
-      "visits": 4,
-      "visit_share_percent": 2.0
+      "visits": 6,
+      "visit_share_percent": 3.1
     },
     {
       "shift_id": "burmaldeevka-2026-07-09",
@@ -190,97 +190,98 @@
       "date": "2026-07-09",
       "manager": "Орлов",
       "visits": 3,
-      "visit_share_percent": 0.7
+      "visit_share_percent": 0.9
     },
     {
       "shift_id": "burmaldeevka-2026-07-10",
       "village": "СНТ Бурмалдеевка",
       "date": "2026-07-10",
       "manager": "Мамедов",
-      "visits": 2,
-      "visit_share_percent": 0.9
+      "visits": 6,
+      "visit_share_percent": 2.8
     },
     {
       "shift_id": "burmaldeevka-2026-07-11",
       "village": "СНТ Бурмалдеевка",
       "date": "2026-07-11",
       "manager": "Орлов",
-      "visits": 4,
-      "visit_share_percent": 1.8
+      "visits": 6,
+      "visit_share_percent": 2.3
     },
     {
       "shift_id": "burmaldeevka-2026-07-12",
       "village": "СНТ Бурмалдеевка",
       "date": "2026-07-12",
       "manager": "Мамедов",
-      "visits": 3,
-      "visit_share_percent": 1.2
+      "visits": 6,
+      "visit_share_percent": 2.6
     },
     {
       "shift_id": "burmaldeevka-2026-07-13",
       "village": "СНТ Бурмалдеевка",
       "date": "2026-07-13",
       "manager": "Орлов",
-      "visits": 8,
-      "visit_share_percent": 4.0
+      "visits": 2,
+      "visit_share_percent": 0.8
     },
     {
       "shift_id": "burmaldeevka-2026-07-14",
       "village": "СНТ Бурмалдеевка",
       "date": "2026-07-14",
       "manager": "Мамедов",
-      "visits": 5,
-      "visit_share_percent": 2.6
+      "visits": 2,
+      "visit_share_percent": 1.2
     },
     {
       "shift_id": "burmaldeevka-2026-07-15",
       "village": "СНТ Бурмалдеевка",
       "date": "2026-07-15",
       "manager": "Орлов",
-      "visits": 3,
-      "visit_share_percent": 0.8
+      "visits": 4,
+      "visit_share_percent": 1.2
     }
   ],
   "stats": {
-    "visits": 139,
+    "visits": 135,
     "days": 30,
     "by_type": {
-      "equipment_question": 10,
-      "small_talk": 46,
-      "complaint_no_show": 16,
+      "cancel_threat": 4,
+      "small_talk": 37,
+      "complaint_no_show": 12,
+      "service_request": 12,
+      "referral_incoming": 6,
+      "equipment_question": 13,
       "billing_question": 6,
-      "cancel_threat": 8,
-      "complaint_works_badly": 14,
-      "referral_outgoing": 6,
-      "new_connection": 12,
-      "moved_in": 4,
-      "complaint_no_master": 13,
-      "referral_incoming": 4
+      "new_connection": 8,
+      "complaint_works_badly": 12,
+      "referral_outgoing": 5,
+      "complaint_no_master": 12,
+      "moved_in": 8
     },
     "by_outcome": {
-      "thinking": 9,
-      "no_business": 22,
-      "ticket": 33,
-      "churn_risk": 34,
-      "resolved_onsite": 17,
-      "promised_callback": 15,
-      "application": 8,
+      "resolved_onsite": 21,
+      "no_business": 23,
+      "ticket": 32,
+      "churn_risk": 22,
+      "thinking": 13,
+      "application": 11,
+      "promised_callback": 12,
       "rejected": 1
     },
     "by_manager": {
-      "Орлов": 50,
-      "Зотова": 43,
-      "Мамедов": 46
+      "Орлов": 39,
+      "Зотова": 51,
+      "Мамедов": 45
     },
-    "turns": 2031,
-    "with_companion": 32,
+    "turns": 2042,
+    "with_companion": 29,
     "smalltalk_styles": {
-      "polite_exit": 19,
-      "brushoff": 16,
-      "engaged": 11
+      "engaged": 17,
+      "brushoff": 8,
+      "polite_exit": 12
     },
     "recorded_hours": 360,
-    "speech_hours": 7.46,
-    "speech_share_percent": 2.07
+    "speech_hours": 7.82,
+    "speech_share_percent": 2.17
   }
 }

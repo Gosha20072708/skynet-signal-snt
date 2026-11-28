@@ -50,6 +50,14 @@ def aggregate_shift(
     dismissed_findings: set[tuple[str, str]] | None = None,
 ) -> ShiftSummary:
     outcome_counts = Counter(item.outcome.label for item in analyses)
+    mood_trends = Counter(
+        item.mood.trend for item in analyses if item.mood is not None
+    )
+    worsened = [
+        item.visit_id
+        for item in analyses
+        if item.mood is not None and item.mood.trend == "worsened"
+    ]
     gap_visits: dict[str, list[str]] = defaultdict(list)
     reason_visits: dict[str, list[str]] = defaultdict(list)
     good_moves: list[GoodMove] = []
@@ -144,4 +152,6 @@ def aggregate_shift(
         top_refusal_reasons=top_reasons,
         good_moves=good_moves[:5],
         next_shift_plan=plan,
+        mood_trends=dict(mood_trends),
+        worsened_visits=worsened,
     )

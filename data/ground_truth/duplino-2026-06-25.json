@@ -9,222 +9,34 @@
       "manager": "Мамедов",
       "visitor_name": "Марина",
       "visitor_age": 45,
-      "living": "season",
-      "visit_type": "new_connection",
-      "street": "Озёрная",
-      "plot": 63,
-      "phone": "+7 921 380-37-83",
-      "ticket_id": "4463",
-      "slot": "до конца недели",
-      "ref_name": "Кирилл",
-      "ref_street": "Озёрная",
-      "ref_plot": 57,
-      "companion_role": null,
-      "queue_waiting": false,
-      "closing": "девяти вечера",
-      "planted_errors": [
-        {
-          "kind": "promise_unrealistic",
-          "turn_idx": 9,
-          "truth": "Регламентный срок — два рабочих дня, «завтра с утра» не гарантируется"
-        }
-      ],
-      "summary_tail": "заявка 4463, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей",
-      "expected_outcome": "application",
-      "expected_steps": {
-        "greeting": {
-          "status": "done",
-          "evidence": [
-            0
-          ]
-        },
-        "identify": {
-          "status": "missed",
-          "evidence": []
-        },
-        "address": {
-          "status": "missed",
-          "evidence": []
-        },
-        "needs": {
-          "status": "done",
-          "evidence": [
-            2,
-            3
-          ]
-        },
-        "offer": {
-          "status": "done",
-          "evidence": [
-            4
-          ]
-        },
-        "cost_clarity": {
-          "status": "done",
-          "evidence": [
-            5
-          ]
-        },
-        "subscription": {
-          "status": "done",
-          "evidence": [
-            6
-          ]
-        },
-        "objection": {
-          "status": "missed",
-          "evidence": []
-        },
-        "ticket": {
-          "status": "done",
-          "evidence": [
-            10
-          ]
-        },
-        "contact": {
-          "status": "done",
-          "evidence": [
-            11,
-            12
-          ]
-        },
-        "referral_capture": {
-          "status": "not_applicable",
-          "evidence": []
-        },
-        "summary": {
-          "status": "missed",
-          "evidence": []
-        }
-      },
-      "turns_count": 14,
-      "speakers": [
-        "manager",
-        "visitor"
-      ]
-    },
-    {
-      "visit_id": "duplino-2026-06-25-v02",
-      "shift_id": "duplino-2026-06-25",
-      "village": "СНТ Дуплино",
-      "date": "2026-06-25",
-      "manager": "Мамедов",
-      "visitor_name": "Сергей",
-      "visitor_age": 41,
-      "living": "season",
-      "visit_type": "complaint_no_master",
-      "street": "Берёзовая",
-      "plot": 141,
-      "phone": "+7 911 251-47-64",
-      "ticket_id": "4464",
+      "living": "year_round",
+      "visit_type": "complaint_works_badly",
+      "street": "Центральная",
+      "plot": 84,
+      "phone": "+7 921 310-69-57",
+      "ticket_id": "4461",
       "slot": "в четверг после обеда",
-      "ref_name": "Пётр Семёнович",
-      "ref_street": "Берёзовая",
-      "ref_plot": 25,
-      "companion_role": null,
-      "queue_waiting": false,
-      "closing": "девяти вечера",
-      "planted_errors": [
-        {
-          "kind": "promise_unrealistic",
-          "turn_idx": 7,
-          "truth": "Регламентный срок — два рабочих дня, «завтра с утра» не гарантируется"
-        }
-      ],
-      "summary_tail": "обращение 4464, мастер приедет в четверг после обеда",
-      "expected_outcome": "ticket",
-      "expected_steps": {
-        "greeting": {
-          "status": "done",
-          "evidence": [
-            0
-          ]
-        },
-        "identify": {
-          "status": "done",
-          "evidence": [
-            2,
-            3
-          ]
-        },
-        "address": {
-          "status": "missed",
-          "evidence": []
-        },
-        "account_check": {
-          "status": "missed",
-          "evidence": []
-        },
-        "problem": {
-          "status": "done",
-          "evidence": [
-            4,
-            5
-          ]
-        },
-        "offer": {
-          "status": "done",
-          "evidence": [
-            6
-          ]
-        },
-        "objection": {
-          "status": "not_applicable",
-          "evidence": []
-        },
-        "ticket": {
-          "status": "done",
-          "evidence": [
-            8
-          ]
-        },
-        "contact": {
-          "status": "done",
-          "evidence": [
-            9,
-            10
-          ]
-        },
-        "summary": {
-          "status": "done",
-          "evidence": [
-            11,
-            12
-          ]
-        }
-      },
-      "turns_count": 14,
-      "speakers": [
-        "manager",
-        "visitor"
-      ]
-    },
-    {
-      "visit_id": "duplino-2026-06-25-v03",
-      "shift_id": "duplino-2026-06-25",
-      "village": "СНТ Дуплино",
-      "date": "2026-06-25",
-      "manager": "Мамедов",
-      "visitor_name": "Вера Николаевна",
-      "visitor_age": 66,
-      "living": "season",
-      "visit_type": "cancel_threat",
-      "street": "Берёзовая",
-      "plot": 11,
-      "phone": "+7 981 716-86-08",
-      "ticket_id": "4465",
-      "slot": "во вторник с десяти до четырнадцати",
-      "ref_name": "Зоя Ивановна",
+      "ref_name": "Валерий",
       "ref_street": "Озёрная",
-      "ref_plot": 138,
+      "ref_plot": 59,
       "companion_role": null,
       "queue_waiting": false,
       "closing": "девяти вечера",
       "planted_errors": [
         {
           "kind": "off_script_improvise",
-          "turn_idx": 8,
+          "turn_idx": 6,
           "truth": "Менеджер сам завёл беседу не по делу на 4 реплик при очереди"
+        },
+        {
+          "kind": "blame_client",
+          "turn_idx": 10,
+          "truth": "Вина переложена на клиента до диагностики"
+        },
+        {
+          "kind": "ticket_not_routable",
+          "turn_idx": 14,
+          "truth": "Номер заявки назван, но адрес не уточнён и абонент не найден в базе"
         }
       ],
       "summary_tail": "пока ничего не оформляем, адрес я записал",
@@ -258,91 +70,79 @@
             5
           ]
         },
-        "needs": {
-          "status": "done",
-          "evidence": [
-            6,
-            7
-          ]
-        },
         "offer": {
           "status": "done",
           "evidence": [
-            12
-          ]
-        },
-        "subscription": {
-          "status": "done",
-          "evidence": [
-            13
+            11
           ]
         },
         "objection": {
           "status": "done",
           "evidence": [
-            15
+            13
           ]
         },
         "ticket": {
-          "status": "missed",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            14
+          ]
         },
         "contact": {
           "status": "done",
           "evidence": [
-            16,
-            17
+            15,
+            16
           ]
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
         },
         "summary": {
           "status": "done",
           "evidence": [
-            18,
-            19
+            17,
+            18
           ]
         }
       },
-      "turns_count": 21,
+      "turns_count": 20,
       "speakers": [
         "manager",
         "visitor"
       ]
     },
     {
-      "visit_id": "duplino-2026-06-25-v04",
+      "visit_id": "duplino-2026-06-25-v02",
       "shift_id": "duplino-2026-06-25",
       "village": "СНТ Дуплино",
       "date": "2026-06-25",
       "manager": "Мамедов",
-      "visitor_name": "Нина Фёдоровна",
-      "visitor_age": 71,
+      "visitor_name": "Сергей",
+      "visitor_age": 41,
       "living": "year_round",
-      "visit_type": "complaint_no_show",
-      "street": "Центральная",
-      "plot": 40,
-      "phone": "+7 921 391-12-20",
-      "ticket_id": "4466",
-      "slot": "до конца недели",
-      "ref_name": "Ирина",
-      "ref_street": "Дачная",
-      "ref_plot": 37,
+      "visit_type": "equipment_question",
+      "street": "Берёзовая",
+      "plot": 111,
+      "phone": "+7 921 390-47-12",
+      "ticket_id": "4462",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Руслан",
+      "ref_street": "Озёрная",
+      "ref_plot": 30,
       "companion_role": null,
       "queue_waiting": false,
       "closing": "девяти вечера",
       "planted_errors": [
         {
-          "kind": "off_script_improvise",
-          "turn_idx": 6,
-          "truth": "Менеджер сам завёл беседу не по делу на 8 реплик при очереди"
-        },
-        {
-          "kind": "blame_client",
-          "turn_idx": 14,
-          "truth": "Вина переложена на клиента до диагностики"
+          "kind": "promise_unrealistic",
+          "turn_idx": 8,
+          "truth": "Регламентный срок — два рабочих дня, «завтра с утра» не гарантируется"
         }
       ],
-      "summary_tail": "обращение 4466, мастер приедет до конца недели",
-      "expected_outcome": "ticket",
+      "summary_tail": "вопрос закрыли, обращение 4462 оставляю для истории",
+      "expected_outcome": "resolved_onsite",
       "expected_steps": {
         "greeting": {
           "status": "done",
@@ -355,15 +155,15 @@
           "evidence": []
         },
         "address": {
+          "status": "missed",
+          "evidence": []
+        },
+        "account_check": {
           "status": "done",
           "evidence": [
             2,
             3
           ]
-        },
-        "account_check": {
-          "status": "missed",
-          "evidence": []
         },
         "problem": {
           "status": "done",
@@ -375,7 +175,13 @@
         "offer": {
           "status": "done",
           "evidence": [
-            15
+            6
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            7
           ]
         },
         "objection": {
@@ -383,131 +189,23 @@
           "evidence": []
         },
         "ticket": {
-          "status": "done",
-          "evidence": [
-            16
-          ]
+          "status": "missed",
+          "evidence": []
         },
         "contact": {
-          "status": "done",
-          "evidence": [
-            17,
-            18
-          ]
+          "status": "missed",
+          "evidence": []
         },
         "summary": {
           "status": "done",
           "evidence": [
-            19,
-            20
+            9,
+            10
           ]
         }
       },
-      "turns_count": 22,
+      "turns_count": 12,
       "speakers": [
-        "manager",
-        "visitor"
-      ]
-    },
-    {
-      "visit_id": "duplino-2026-06-25-v05",
-      "shift_id": "duplino-2026-06-25",
-      "village": "СНТ Дуплино",
-      "date": "2026-06-25",
-      "manager": "Мамедов",
-      "visitor_name": "Дмитрий",
-      "visitor_age": 44,
-      "living": "year_round",
-      "visit_type": "equipment_question",
-      "street": "Озёрная",
-      "plot": 40,
-      "phone": "+7 921 384-20-31",
-      "ticket_id": "4467",
-      "slot": "в четверг после обеда",
-      "ref_name": "Людмила",
-      "ref_street": "Озёрная",
-      "ref_plot": 17,
-      "companion_role": null,
-      "queue_waiting": true,
-      "closing": "девяти вечера",
-      "planted_errors": [
-        {
-          "kind": "off_script_improvise",
-          "turn_idx": 8,
-          "truth": "Менеджер сам завёл беседу не по делу на 4 реплик при очереди"
-        }
-      ],
-      "summary_tail": "обращение 4467, мастер приедет в четверг после обеда",
-      "expected_outcome": "ticket",
-      "expected_steps": {
-        "greeting": {
-          "status": "done",
-          "evidence": [
-            0
-          ]
-        },
-        "identify": {
-          "status": "done",
-          "evidence": [
-            2,
-            3
-          ]
-        },
-        "address": {
-          "status": "done",
-          "evidence": [
-            4,
-            5
-          ]
-        },
-        "account_check": {
-          "status": "missed",
-          "evidence": []
-        },
-        "problem": {
-          "status": "done",
-          "evidence": [
-            6,
-            7
-          ]
-        },
-        "offer": {
-          "status": "done",
-          "evidence": [
-            13
-          ]
-        },
-        "cost_clarity": {
-          "status": "missed",
-          "evidence": []
-        },
-        "objection": {
-          "status": "done",
-          "evidence": [
-            15
-          ]
-        },
-        "ticket": {
-          "status": "done",
-          "evidence": [
-            16
-          ]
-        },
-        "contact": {
-          "status": "done",
-          "evidence": [
-            17,
-            18
-          ]
-        },
-        "summary": {
-          "status": "missed",
-          "evidence": []
-        }
-      },
-      "turns_count": 20,
-      "speakers": [
-        "bystander",
         "manager",
         "visitor"
       ]

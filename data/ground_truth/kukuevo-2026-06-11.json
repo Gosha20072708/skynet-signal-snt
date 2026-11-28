@@ -7,24 +7,24 @@
       "village": "СНТ Кукуево",
       "date": "2026-06-11",
       "manager": "Зотова",
-      "visitor_name": "Ирина",
-      "visitor_age": 36,
+      "visitor_name": "Светлана",
+      "visitor_age": 43,
       "living": "season",
-      "visit_type": "complaint_works_badly",
-      "street": "Полевая",
-      "plot": 1,
-      "phone": "+7 911 244-20-16",
-      "ticket_id": "4413",
+      "visit_type": "cancel_threat",
+      "street": "Сосновая",
+      "plot": 60,
+      "phone": "+7 921 333-38-35",
+      "ticket_id": "4419",
       "slot": "во вторник с десяти до четырнадцати",
-      "ref_name": "Михаил",
-      "ref_street": "Тихий проезд",
-      "ref_plot": 60,
+      "ref_name": "Кирилл",
+      "ref_street": "Сосновая",
+      "ref_plot": 13,
       "companion_role": null,
       "queue_waiting": true,
       "closing": "девяти вечера",
       "planted_errors": [],
-      "summary_tail": "пока ничего не оформляем, адрес я записал",
-      "expected_outcome": "churn_risk",
+      "summary_tail": "обращение 4419, мастер приедет во вторник с десяти до четырнадцати",
+      "expected_outcome": "ticket",
       "expected_steps": {
         "greeting": {
           "status": "done",
@@ -60,76 +60,11 @@
             9
           ]
         },
-        "offer": {
+        "needs": {
           "status": "done",
           "evidence": [
-            10
-          ]
-        },
-        "objection": {
-          "status": "missed",
-          "evidence": []
-        },
-        "ticket": {
-          "status": "done",
-          "evidence": [
-            13
-          ]
-        },
-        "contact": {
-          "status": "missed",
-          "evidence": []
-        },
-        "referral_capture": {
-          "status": "not_applicable",
-          "evidence": []
-        },
-        "summary": {
-          "status": "done",
-          "evidence": [
-            14,
-            15
-          ]
-        }
-      },
-      "turns_count": 17,
-      "speakers": [
-        "manager",
-        "visitor"
-      ]
-    },
-    {
-      "visit_id": "kukuevo-2026-06-11-v02",
-      "shift_id": "kukuevo-2026-06-11",
-      "village": "СНТ Кукуево",
-      "date": "2026-06-11",
-      "manager": "Зотова",
-      "visitor_name": "Ирина",
-      "visitor_age": 36,
-      "living": "year_round",
-      "visit_type": "small_talk",
-      "street": "Малиновая",
-      "plot": 178,
-      "phone": "+7 921 313-23-45",
-      "ticket_id": "4414",
-      "slot": "во вторник с десяти до четырнадцати",
-      "ref_name": "Антон",
-      "ref_street": "Полевая",
-      "ref_plot": 78,
-      "companion_role": null,
-      "queue_waiting": true,
-      "closing": "девяти вечера",
-      "planted_errors": [],
-      "smalltalk_style": "engaged",
-      "topic": "клубника",
-      "had_referral_hint": true,
-      "summary_tail": "",
-      "expected_outcome": "promised_callback",
-      "expected_steps": {
-        "greeting": {
-          "status": "done",
-          "evidence": [
-            0
+            10,
+            11
           ]
         },
         "offer": {
@@ -138,153 +73,35 @@
             12
           ]
         },
-        "contact": {
+        "subscription": {
+          "status": "missed",
+          "evidence": []
+        },
+        "objection": {
           "status": "done",
           "evidence": [
-            13,
             14
           ]
         },
-        "wrap_offtopic": {
+        "ticket": {
           "status": "done",
           "evidence": [
-            10
-          ]
-        },
-        "referral_capture": {
-          "status": "done",
-          "evidence": [
-            15,
-            16
-          ]
-        }
-      },
-      "turns_count": 17,
-      "speakers": [
-        "bystander",
-        "manager",
-        "visitor"
-      ]
-    },
-    {
-      "visit_id": "kukuevo-2026-06-11-v03",
-      "shift_id": "kukuevo-2026-06-11",
-      "village": "СНТ Кукуево",
-      "date": "2026-06-11",
-      "manager": "Зотова",
-      "visitor_name": "Ирина",
-      "visitor_age": 36,
-      "living": "year_round",
-      "visit_type": "small_talk",
-      "street": "Малиновая",
-      "plot": 103,
-      "phone": "+7 981 742-55-20",
-      "ticket_id": "4415",
-      "slot": "в течение двух рабочих дней",
-      "ref_name": "Галина Петровна",
-      "ref_street": "Малиновая",
-      "ref_plot": 115,
-      "companion_role": null,
-      "queue_waiting": false,
-      "closing": "девяти вечера",
-      "planted_errors": [
-        {
-          "kind": "referral_hint_lost",
-          "turn_idx": 10,
-          "truth": "В реплике назван сосед, готовый подключиться, — улица и участок не записаны"
-        }
-      ],
-      "smalltalk_style": "engaged",
-      "topic": "цены",
-      "had_referral_hint": true,
-      "summary_tail": "",
-      "expected_outcome": "promised_callback",
-      "expected_steps": {
-        "greeting": {
-          "status": "done",
-          "evidence": [
-            0
-          ]
-        },
-        "offer": {
-          "status": "done",
-          "evidence": [
-            13
+            15
           ]
         },
         "contact": {
           "status": "done",
           "evidence": [
-            14,
-            15
+            16,
+            17
           ]
         },
-        "wrap_offtopic": {
-          "status": "done",
-          "evidence": [
-            11
-          ]
-        },
-        "referral_capture": {
+        "summary": {
           "status": "missed",
           "evidence": []
         }
       },
-      "turns_count": 16,
-      "speakers": [
-        "manager",
-        "visitor"
-      ]
-    },
-    {
-      "visit_id": "kukuevo-2026-06-11-v04",
-      "shift_id": "kukuevo-2026-06-11",
-      "village": "СНТ Кукуево",
-      "date": "2026-06-11",
-      "manager": "Зотова",
-      "visitor_name": "Зоя Ивановна",
-      "visitor_age": 69,
-      "living": "year_round",
-      "visit_type": "small_talk",
-      "street": "Тихий проезд",
-      "plot": 3,
-      "phone": "+7 981 737-72-95",
-      "ticket_id": "4416",
-      "slot": "в четверг после обеда",
-      "ref_name": "Галина Петровна",
-      "ref_street": "Тихий проезд",
-      "ref_plot": 131,
-      "companion_role": "сосед",
-      "queue_waiting": false,
-      "closing": "девяти вечера",
-      "planted_errors": [],
-      "smalltalk_style": "polite_exit",
-      "topic": "дорога",
-      "had_referral_hint": true,
-      "summary_tail": "",
-      "expected_outcome": "no_business",
-      "expected_steps": {
-        "greeting": {
-          "status": "done",
-          "evidence": [
-            0
-          ]
-        },
-        "wrap_offtopic": {
-          "status": "done",
-          "evidence": [
-            9
-          ]
-        },
-        "referral_capture": {
-          "status": "done",
-          "evidence": [
-            10,
-            11
-          ]
-        }
-      },
-      "turns_count": 12,
+      "turns_count": 19,
       "speakers": [
         "manager",
         "visitor"

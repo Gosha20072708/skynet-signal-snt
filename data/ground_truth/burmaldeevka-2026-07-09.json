@@ -7,39 +7,37 @@
       "village": "СНТ Бурмалдеевка",
       "date": "2026-07-09",
       "manager": "Орлов",
-      "visitor_name": "Дмитрий",
-      "visitor_age": 44,
+      "visitor_name": "Елена",
+      "visitor_age": 52,
       "living": "season",
       "visit_type": "small_talk",
-      "street": "Луговая",
-      "plot": 60,
-      "phone": "+7 911 268-16-39",
-      "ticket_id": "4512",
-      "slot": "в четверг после обеда",
-      "ref_name": "Марина",
-      "ref_street": "Луговая",
-      "ref_plot": 11,
+      "street": "Заречная",
+      "plot": 95,
+      "phone": "+7 981 772-04-89",
+      "ticket_id": "4507",
+      "slot": "до конца недели",
+      "ref_name": "Зоя Ивановна",
+      "ref_street": "Еловая",
+      "ref_plot": 6,
       "companion_role": null,
       "queue_waiting": false,
       "closing": "девяти вечера",
       "planted_errors": [
         {
           "kind": "rude_brushoff",
-          "turn_idx": 3,
+          "turn_idx": 4,
           "truth": "Отшил посетителя: в СНТ это разносится по посёлку быстрее рекламы"
         }
       ],
       "smalltalk_style": "brushoff",
-      "topic": "здоровье",
+      "topic": "вода",
       "had_referral_hint": false,
       "summary_tail": "",
       "expected_outcome": "churn_risk",
       "expected_steps": {
         "greeting": {
-          "status": "done",
-          "evidence": [
-            0
-          ]
+          "status": "missed",
+          "evidence": []
         },
         "wrap_offtopic": {
           "status": "missed",
@@ -50,7 +48,7 @@
           "evidence": []
         }
       },
-      "turns_count": 5,
+      "turns_count": 6,
       "speakers": [
         "manager",
         "visitor"
@@ -62,77 +60,24 @@
       "village": "СНТ Бурмалдеевка",
       "date": "2026-07-09",
       "manager": "Орлов",
-      "visitor_name": "Вера Николаевна",
-      "visitor_age": 66,
-      "living": "season",
-      "visit_type": "small_talk",
-      "street": "Еловая",
-      "plot": 42,
-      "phone": "+7 981 739-53-44",
-      "ticket_id": "4513",
-      "slot": "до конца недели",
-      "ref_name": "Дмитрий",
-      "ref_street": "Заречная",
-      "ref_plot": 17,
-      "companion_role": "муж",
-      "queue_waiting": false,
-      "closing": "девяти вечера",
-      "planted_errors": [
-        {
-          "kind": "rude_brushoff",
-          "turn_idx": 3,
-          "truth": "Отшил посетителя: в СНТ это разносится по посёлку быстрее рекламы"
-        }
-      ],
-      "smalltalk_style": "brushoff",
-      "topic": "телевизор",
-      "had_referral_hint": false,
-      "summary_tail": "",
-      "expected_outcome": "churn_risk",
-      "expected_steps": {
-        "greeting": {
-          "status": "missed",
-          "evidence": []
-        },
-        "wrap_offtopic": {
-          "status": "missed",
-          "evidence": []
-        },
-        "referral_capture": {
-          "status": "not_applicable",
-          "evidence": []
-        }
-      },
-      "turns_count": 5,
-      "speakers": [
-        "manager",
-        "visitor"
-      ]
-    },
-    {
-      "visit_id": "burmaldeevka-2026-07-09-v03",
-      "shift_id": "burmaldeevka-2026-07-09",
-      "village": "СНТ Бурмалдеевка",
-      "date": "2026-07-09",
-      "manager": "Орлов",
       "visitor_name": "Татьяна",
       "visitor_age": 49,
       "living": "season",
-      "visit_type": "equipment_question",
-      "street": "Пасечная",
-      "plot": 118,
-      "phone": "+7 911 242-73-97",
-      "ticket_id": "4514",
-      "slot": "в четверг после обеда",
-      "ref_name": "Галина Петровна",
+      "visit_type": "referral_outgoing",
+      "street": "Садовая",
+      "plot": 135,
+      "phone": "+7 921 383-35-18",
+      "ticket_id": "4508",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Зоя Ивановна",
       "ref_street": "Заречная",
-      "ref_plot": 8,
+      "ref_plot": 71,
       "companion_role": null,
       "queue_waiting": false,
       "closing": "девяти вечера",
       "planted_errors": [],
-      "summary_tail": "обращение 4514, мастер приедет в четверг после обеда",
-      "expected_outcome": "ticket",
+      "summary_tail": "вопрос закрыли, обращение 4508 оставляю для истории",
+      "expected_outcome": "resolved_onsite",
       "expected_steps": {
         "greeting": {
           "status": "done",
@@ -148,33 +93,16 @@
           ]
         },
         "address": {
-          "status": "missed",
-          "evidence": []
-        },
-        "account_check": {
           "status": "done",
           "evidence": [
             4,
             5
           ]
         },
-        "problem": {
-          "status": "done",
-          "evidence": [
-            6,
-            7
-          ]
-        },
         "offer": {
           "status": "done",
           "evidence": [
-            8
-          ]
-        },
-        "cost_clarity": {
-          "status": "done",
-          "evidence": [
-            9
+            6
           ]
         },
         "objection": {
@@ -184,22 +112,80 @@
         "ticket": {
           "status": "done",
           "evidence": [
-            10
+            7
           ]
         },
         "contact": {
           "status": "missed",
           "evidence": []
         },
+        "referral_capture": {
+          "status": "missed",
+          "evidence": []
+        },
         "summary": {
-          "status": "done",
-          "evidence": [
-            11,
-            12
-          ]
+          "status": "missed",
+          "evidence": []
         }
       },
-      "turns_count": 14,
+      "turns_count": 9,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-09-v03",
+      "shift_id": "burmaldeevka-2026-07-09",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-09",
+      "manager": "Орлов",
+      "visitor_name": "Руслан",
+      "visitor_age": 29,
+      "living": "season",
+      "visit_type": "small_talk",
+      "street": "Заречная",
+      "plot": 53,
+      "phone": "+7 981 732-36-08",
+      "ticket_id": "4509",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Вера Николаевна",
+      "ref_street": "Еловая",
+      "ref_plot": 71,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [
+        {
+          "kind": "referral_hint_lost",
+          "turn_idx": 8,
+          "truth": "В реплике назван сосед, готовый подключиться, — улица и участок не записаны"
+        }
+      ],
+      "smalltalk_style": "polite_exit",
+      "topic": "сосед",
+      "had_referral_hint": true,
+      "summary_tail": "",
+      "expected_outcome": "no_business",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "wrap_offtopic": {
+          "status": "done",
+          "evidence": [
+            9
+          ]
+        },
+        "referral_capture": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 10,
       "speakers": [
         "manager",
         "visitor"

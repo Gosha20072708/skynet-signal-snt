@@ -27,6 +27,39 @@ OutcomeLabel = Literal[
 ]
 RiskLevel = Literal["low", "medium", "high"]
 
+# Типы визита из config/script.yaml. Модель обязана выбрать один, потому что
+# от него зависит, какие шаги скрипта вообще применимы: у зашедшего поговорить
+# нельзя требовать адрес подключения и номер заявки.
+VisitType = Literal[
+    "new_connection",
+    "referral_incoming",
+    "referral_outgoing",
+    "complaint_no_show",
+    "complaint_works_badly",
+    "complaint_no_master",
+    "billing_question",
+    "equipment_question",
+    "moved_in",
+    "cancel_threat",
+    "service_request",
+    "small_talk",
+    "not_a_visit",
+]
+
+# Эмоциональное состояние посетителя. Руководителю важно не само чувство,
+# а разница между входом и выходом: ушёл человек спокойнее или злее, чем пришёл.
+MoodLabel = Literal[
+    "calm",
+    "chatty",
+    "anxious",
+    "frustrated",
+    "angry",
+    "satisfied",
+    "grateful",
+    "resigned",
+]
+MoodTrend = Literal["improved", "stable", "worsened"]
+
 
 class Turn(BaseModel):
     idx: int = Field(ge=0)
@@ -85,6 +118,21 @@ class GoodMove(BaseModel):
     evidence: list[int] = Field(default_factory=list)
 
 
+class Mood(BaseModel):
+    """Эмоциональный срез визита.
+
+    `at_start` и `at_end` обязаны опираться на конкретные реплики, иначе это
+    гадание. `trend` выводится из них и отвечает на единственный вопрос, ради
+    которого это считают: стало человеку лучше или хуже от разговора.
+    """
+
+    at_start: MoodLabel
+    at_end: MoodLabel
+    trend: MoodTrend
+    why: str = ""
+    evidence: list[int] = Field(default_factory=list)
+
+
 class FactCheck(BaseModel):
     claim: str
     turn_idx: int = Field(ge=0)
@@ -95,6 +143,8 @@ class FactCheck(BaseModel):
 
 class VisitAnalysis(BaseModel):
     visit_id: str
+    visit_type: VisitType | None = None
+    mood: Mood | None = None
     outcome: Outcome
     checklist: list[ChecklistItem] = Field(default_factory=list)
     refusal_reasons: list[RefusalReason] = Field(default_factory=list)
@@ -161,3 +211,8 @@ class ShiftSummary(BaseModel):
     top_refusal_reasons: list[ReasonStat]
     good_moves: list[GoodMove]
     next_shift_plan: list[PlanItem]
+    # Сколько визитов кончилось лучше, так же и хуже, чем начиналось.
+    mood_trends: dict[str, int] = Field(default_factory=dict)
+    # Визиты, после которых человек ушёл раздражённее, чем пришёл: именно их
+    # руководитель открывает первыми.
+    worsened_visits: list[str] = Field(default_factory=list)

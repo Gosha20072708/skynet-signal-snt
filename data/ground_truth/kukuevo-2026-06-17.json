@@ -7,23 +7,29 @@
       "village": "СНТ Кукуево",
       "date": "2026-06-17",
       "manager": "Зотова",
-      "visitor_name": "Руслан",
-      "visitor_age": 29,
-      "living": "year_round",
-      "visit_type": "moved_in",
-      "street": "Сосновая",
-      "plot": 46,
-      "phone": "+7 981 725-53-53",
-      "ticket_id": "4446",
-      "slot": "во вторник с десяти до четырнадцати",
-      "ref_name": "Зоя Ивановна",
-      "ref_street": "Тихий проезд",
-      "ref_plot": 179,
-      "companion_role": "соседка",
+      "visitor_name": "Борис",
+      "visitor_age": 61,
+      "living": "season",
+      "visit_type": "new_connection",
+      "street": "Ветеранская",
+      "plot": 34,
+      "phone": "+7 921 348-15-94",
+      "ticket_id": "4439",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Людмила",
+      "ref_street": "Малиновая",
+      "ref_plot": 45,
+      "companion_role": null,
       "queue_waiting": false,
       "closing": "девяти вечера",
-      "planted_errors": [],
-      "summary_tail": "заявка 4446, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей",
+      "planted_errors": [
+        {
+          "kind": "price_only_total",
+          "turn_idx": 7,
+          "truth": "Подключение 1000 ₽ при абонементе от 90 дней, роутер не обязателен, установка входит в тариф"
+        }
+      ],
+      "summary_tail": "заявка 4439, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей",
       "expected_outcome": "application",
       "expected_steps": {
         "greeting": {
@@ -35,15 +41,15 @@
         "identify": {
           "status": "done",
           "evidence": [
-            3,
-            4
+            2,
+            3
           ]
         },
         "address": {
           "status": "done",
           "evidence": [
-            5,
-            6
+            4,
+            5
           ]
         },
         "needs": {
@@ -53,13 +59,13 @@
         "offer": {
           "status": "done",
           "evidence": [
-            8
+            6
           ]
         },
         "cost_clarity": {
-          "status": "done",
+          "status": "partial",
           "evidence": [
-            9
+            7
           ]
         },
         "subscription": {
@@ -67,30 +73,35 @@
           "evidence": []
         },
         "objection": {
-          "status": "not_applicable",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            9
+          ]
         },
         "ticket": {
           "status": "done",
           "evidence": [
-            11
+            10
           ]
         },
         "contact": {
-          "status": "missed",
+          "status": "done",
+          "evidence": [
+            11,
+            12
+          ]
+        },
+        "referral_capture": {
+          "status": "not_applicable",
           "evidence": []
         },
         "summary": {
-          "status": "done",
-          "evidence": [
-            12,
-            13
-          ]
+          "status": "missed",
+          "evidence": []
         }
       },
-      "turns_count": 15,
+      "turns_count": 14,
       "speakers": [
-        "companion",
         "manager",
         "visitor"
       ]
@@ -101,46 +112,48 @@
       "village": "СНТ Кукуево",
       "date": "2026-06-17",
       "manager": "Зотова",
-      "visitor_name": "Марина",
-      "visitor_age": 45,
+      "visitor_name": "Сергей",
+      "visitor_age": 41,
       "living": "season",
       "visit_type": "small_talk",
-      "street": "Ветеранская",
-      "plot": 57,
-      "phone": "+7 911 207-97-67",
-      "ticket_id": "4447",
-      "slot": "до конца недели",
-      "ref_name": "Дмитрий",
-      "ref_street": "Ветеранская",
-      "ref_plot": 101,
-      "companion_role": "соседка",
-      "queue_waiting": false,
+      "street": "Полевая",
+      "plot": 17,
+      "phone": "+7 921 399-84-09",
+      "ticket_id": "4440",
+      "slot": "в четверг после обеда",
+      "ref_name": "Пётр Семёнович",
+      "ref_street": "Полевая",
+      "ref_plot": 99,
+      "companion_role": null,
+      "queue_waiting": true,
       "closing": "девяти вечера",
-      "planted_errors": [],
-      "smalltalk_style": "engaged",
+      "planted_errors": [
+        {
+          "kind": "rude_brushoff",
+          "turn_idx": 3,
+          "truth": "Отшил посетителя: в СНТ это разносится по посёлку быстрее рекламы"
+        }
+      ],
+      "smalltalk_style": "brushoff",
       "topic": "клубника",
       "had_referral_hint": false,
       "summary_tail": "",
-      "expected_outcome": "no_business",
+      "expected_outcome": "churn_risk",
       "expected_steps": {
         "greeting": {
-          "status": "done",
-          "evidence": [
-            0
-          ]
+          "status": "missed",
+          "evidence": []
         },
         "wrap_offtopic": {
-          "status": "done",
-          "evidence": [
-            12
-          ]
+          "status": "missed",
+          "evidence": []
         },
         "referral_capture": {
           "status": "not_applicable",
           "evidence": []
         }
       },
-      "turns_count": 14,
+      "turns_count": 5,
       "speakers": [
         "manager",
         "visitor"
@@ -152,28 +165,240 @@
       "village": "СНТ Кукуево",
       "date": "2026-06-17",
       "manager": "Зотова",
-      "visitor_name": "Пётр Семёнович",
-      "visitor_age": 67,
+      "visitor_name": "Михаил",
+      "visitor_age": 50,
       "living": "season",
-      "visit_type": "complaint_no_show",
-      "street": "Ветеранская",
-      "plot": 56,
-      "phone": "+7 981 771-18-01",
-      "ticket_id": "4448",
+      "visit_type": "moved_in",
+      "street": "Малиновая",
+      "plot": 52,
+      "phone": "+7 981 789-17-45",
+      "ticket_id": "4441",
       "slot": "в течение двух рабочих дней",
       "ref_name": "Галина Петровна",
-      "ref_street": "Тихий проезд",
-      "ref_plot": 92,
+      "ref_street": "Сосновая",
+      "ref_plot": 36,
       "companion_role": null,
-      "queue_waiting": false,
+      "queue_waiting": true,
+      "closing": "девяти вечера",
+      "planted_errors": [
+        {
+          "kind": "price_only_total",
+          "turn_idx": 7,
+          "truth": "Подключение 1000 ₽ при абонементе от 90 дней, роутер не обязателен, установка входит в тариф"
+        }
+      ],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "rejected",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "needs": {
+          "status": "missed",
+          "evidence": []
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            6
+          ]
+        },
+        "cost_clarity": {
+          "status": "partial",
+          "evidence": [
+            7
+          ]
+        },
+        "subscription": {
+          "status": "missed",
+          "evidence": []
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            11,
+            12
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            13,
+            14
+          ]
+        }
+      },
+      "turns_count": 16,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "kukuevo-2026-06-17-v04",
+      "shift_id": "kukuevo-2026-06-17",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-17",
+      "manager": "Зотова",
+      "visitor_name": "Светлана",
+      "visitor_age": 43,
+      "living": "season",
+      "visit_type": "equipment_question",
+      "street": "Тихий проезд",
+      "plot": 154,
+      "phone": "+7 911 224-04-37",
+      "ticket_id": "4442",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Зоя Ивановна",
+      "ref_street": "Сосновая",
+      "ref_plot": 57,
+      "companion_role": null,
+      "queue_waiting": true,
+      "closing": "девяти вечера",
+      "planted_errors": [
+        {
+          "kind": "price_only_total",
+          "turn_idx": 11,
+          "truth": "Подключение 1000 ₽ при абонементе от 90 дней, роутер не обязателен, установка входит в тариф"
+        }
+      ],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "thinking",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "cost_clarity": {
+          "status": "partial",
+          "evidence": [
+            11
+          ]
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            13,
+            14
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            15,
+            16
+          ]
+        }
+      },
+      "turns_count": 18,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "kukuevo-2026-06-17-v05",
+      "shift_id": "kukuevo-2026-06-17",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-17",
+      "manager": "Зотова",
+      "visitor_name": "Валерий",
+      "visitor_age": 55,
+      "living": "season",
+      "visit_type": "complaint_no_show",
+      "street": "Сосновая",
+      "plot": 56,
+      "phone": "+7 921 301-64-01",
+      "ticket_id": "4443",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Людмила",
+      "ref_street": "Сосновая",
+      "ref_plot": 56,
+      "companion_role": null,
+      "queue_waiting": true,
       "closing": "девяти вечера",
       "planted_errors": [],
-      "summary_tail": "обращение 4448, мастер приедет в течение двух рабочих дней",
+      "summary_tail": "обращение 4443, мастер приедет в течение двух рабочих дней",
       "expected_outcome": "ticket",
       "expected_steps": {
         "greeting": {
-          "status": "missed",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            0
+          ]
         },
         "identify": {
           "status": "done",
@@ -241,28 +466,28 @@
       ]
     },
     {
-      "visit_id": "kukuevo-2026-06-17-v04",
+      "visit_id": "kukuevo-2026-06-17-v06",
       "shift_id": "kukuevo-2026-06-17",
       "village": "СНТ Кукуево",
       "date": "2026-06-17",
       "manager": "Зотова",
-      "visitor_name": "Руслан",
-      "visitor_age": 29,
-      "living": "year_round",
-      "visit_type": "referral_outgoing",
-      "street": "Малиновая",
-      "plot": 103,
-      "phone": "+7 921 330-09-56",
-      "ticket_id": "4449",
-      "slot": "во вторник с десяти до четырнадцати",
-      "ref_name": "Елена",
-      "ref_street": "Тихий проезд",
-      "ref_plot": 148,
-      "companion_role": null,
+      "visitor_name": "Татьяна",
+      "visitor_age": 49,
+      "living": "season",
+      "visit_type": "complaint_no_master",
+      "street": "Полевая",
+      "plot": 51,
+      "phone": "+7 911 273-08-78",
+      "ticket_id": "4444",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Валерий",
+      "ref_street": "Малиновая",
+      "ref_plot": 20,
+      "companion_role": "жена",
       "queue_waiting": true,
       "closing": "девяти вечера",
       "planted_errors": [],
-      "summary_tail": "вопрос закрыли, обращение 4449 оставляю для истории",
+      "summary_tail": "вопрос закрыли, обращение 4444 оставляю для истории",
       "expected_outcome": "resolved_onsite",
       "expected_steps": {
         "greeting": {
@@ -274,53 +499,127 @@
         "identify": {
           "status": "done",
           "evidence": [
-            2,
-            3
+            3,
+            4
           ]
         },
         "address": {
           "status": "done",
           "evidence": [
-            4,
-            5
+            5,
+            6
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            7,
+            8
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            9,
+            10
           ]
         },
         "offer": {
           "status": "done",
           "evidence": [
-            6
+            12
           ]
         },
         "objection": {
-          "status": "not_applicable",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            14
+          ]
         },
         "ticket": {
           "status": "done",
           "evidence": [
-            7
+            15
           ]
         },
         "contact": {
           "status": "done",
           "evidence": [
-            8,
-            9
-          ]
-        },
-        "referral_capture": {
-          "status": "done",
-          "evidence": [
-            10,
-            11
+            16,
+            17
           ]
         },
         "summary": {
           "status": "done",
           "evidence": [
-            12,
-            13
+            18,
+            19
           ]
+        }
+      },
+      "turns_count": 21,
+      "speakers": [
+        "companion",
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "kukuevo-2026-06-17-v07",
+      "shift_id": "kukuevo-2026-06-17",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-17",
+      "manager": "Зотова",
+      "visitor_name": "Елена",
+      "visitor_age": 52,
+      "living": "season",
+      "visit_type": "small_talk",
+      "street": "Полевая",
+      "plot": 125,
+      "phone": "+7 911 297-00-43",
+      "ticket_id": "4445",
+      "slot": "до конца недели",
+      "ref_name": "Михаил",
+      "ref_street": "Малиновая",
+      "ref_plot": 60,
+      "companion_role": "дочь",
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "smalltalk_style": "engaged",
+      "topic": "сосед",
+      "had_referral_hint": false,
+      "summary_tail": "",
+      "expected_outcome": "promised_callback",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            13,
+            14
+          ]
+        },
+        "wrap_offtopic": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
         }
       },
       "turns_count": 15,

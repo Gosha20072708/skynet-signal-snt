@@ -68,4 +68,11 @@ def validate_analysis(
     for position, fact in enumerate(analysis.facts):
         check_indices(f"facts[{position}].turn_idx", [fact.turn_idx])
 
+    # Эмоциональный срез без опоры на реплики — это гадание, а весь смысл
+    # решения в том, что любое утверждение проверяется по цитате.
+    if analysis.mood is not None:
+        if not analysis.mood.evidence:
+            errors.append("mood.evidence is required")
+        check_indices("mood.evidence", analysis.mood.evidence)
+
     return errors

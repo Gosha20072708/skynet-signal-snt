@@ -19,158 +19,105 @@
       "kind": "silence",
       "label": "empty",
       "t_start": 0.0,
-      "t_end": 660.2
-    },
-    {
-      "kind": "noise",
-      "label": "road",
-      "t_start": 660.2,
-      "t_end": 667.7,
-      "note": "машина проехала рядом, грузовик"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 667.7,
-      "t_end": 1430.8
-    },
-    {
-      "kind": "noise",
-      "label": "road",
-      "t_start": 1430.8,
-      "t_end": 1444.4,
-      "note": "машина проехала рядом, грузовик"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 1444.4,
-      "t_end": 2435.0
-    },
-    {
-      "kind": "staff_talk",
-      "label": "staff",
-      "t_start": 2435.0,
-      "t_end": 2524.0,
-      "note": "два сотрудника, посетителя нет",
-      "text": "Сколько у тебя с утра? / Шесть человек. Из них пять — поговорить."
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 2524.0,
-      "t_end": 2557.6
-    },
-    {
-      "kind": "noise",
-      "label": "dog",
-      "t_start": 2557.6,
-      "t_end": 2574.0,
-      "note": "собака лает под вагончиком"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 2574.0,
-      "t_end": 3280.2
-    },
-    {
-      "kind": "noise",
-      "label": "kids",
-      "t_start": 3280.2,
-      "t_end": 3316.8,
-      "note": "дети бегают и кричат снаружи"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 3316.8,
-      "t_end": 3495.6
+      "t_end": 389.3
     },
     {
       "kind": "manager_phone",
       "label": "phone",
-      "t_start": 3495.6,
-      "t_end": 3541.5,
+      "t_start": 389.3,
+      "t_end": 429.8,
       "note": "менеджер один, посетителя нет",
-      "text": "Алё, это SkyNet, менеджер Тимур. Я по заявке звоню, вы интернет заказывали. Не отвечает."
+      "text": "Да, я на месте. Четыре человека с утра было. Нет, терминалов не осталось, два штуки привези."
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 3541.5,
-      "t_end": 4126.0
-    },
-    {
-      "kind": "noise",
-      "label": "cow",
-      "t_start": 4126.0,
-      "t_end": 4207.3,
-      "note": "коровы с поля"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 4207.3,
-      "t_end": 4678.2
+      "t_start": 429.8,
+      "t_end": 1863.4
     },
     {
       "kind": "noise",
       "label": "radio",
-      "t_start": 4678.2,
-      "t_end": 5566.7,
+      "t_start": 1863.4,
+      "t_end": 2096.1,
       "note": "радио в вагончике: речь и музыка, но это не разговор"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 5566.7,
-      "t_end": 5777.6
+      "t_start": 2096.1,
+      "t_end": 2131.8
     },
     {
       "kind": "noise",
-      "label": "dog",
-      "t_start": 5777.6,
-      "t_end": 5784.6,
-      "note": "собака лает под вагончиком"
+      "label": "radio",
+      "t_start": 2131.8,
+      "t_end": 2675.5,
+      "note": "радио в вагончике: речь и музыка, но это не разговор"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 5784.6,
-      "t_end": 6122.2
-    },
-    {
-      "kind": "noise",
-      "label": "dog",
-      "t_start": 6122.2,
-      "t_end": 6180.8,
-      "note": "собака лает под вагончиком"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 6180.8,
-      "t_end": 6218.8
+      "t_start": 2675.5,
+      "t_end": 4415.3
     },
     {
       "kind": "noise",
       "label": "kids",
-      "t_start": 6218.8,
-      "t_end": 6271.7,
+      "t_start": 4415.3,
+      "t_end": 4502.7,
       "note": "дети бегают и кричат снаружи"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 6271.7,
-      "t_end": 6334.0
+      "t_start": 4502.7,
+      "t_end": 4515.3
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 4515.3,
+      "t_end": 4959.5,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 4959.5,
+      "t_end": 5701.9
+    },
+    {
+      "kind": "noise",
+      "label": "dog",
+      "t_start": 5701.9,
+      "t_end": 5761.7,
+      "note": "собака лает под вагончиком"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 5761.7,
+      "t_end": 6640.9
+    },
+    {
+      "kind": "noise",
+      "label": "cow",
+      "t_start": 6640.9,
+      "t_end": 6697.6,
+      "note": "коровы с поля"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 6697.6,
+      "t_end": 7873.9
     },
     {
       "kind": "visit",
-      "label": "complaint_works_badly",
-      "t_start": 6333.99,
-      "t_end": 6543.68,
+      "label": "complaint_no_show",
+      "t_start": 7873.92,
+      "t_end": 8077.95,
       "visit_id": "burmaldeevka-2026-07-08-v01",
       "speakers": [
         "manager",
@@ -180,66 +127,54 @@
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 6543.7,
-      "t_end": 6699.7
-    },
-    {
-      "kind": "noise",
-      "label": "chainsaw",
-      "t_start": 6699.7,
-      "t_end": 7091.8,
-      "note": "пила на соседнем участке"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 7091.8,
-      "t_end": 7218.6
+      "t_start": 8077.9,
+      "t_end": 9276.2
     },
     {
       "kind": "noise",
       "label": "wind",
-      "t_start": 7218.6,
-      "t_end": 7243.1,
+      "t_start": 9276.2,
+      "t_end": 9315.4,
       "note": "ветер, хлопает дверь"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 7243.1,
-      "t_end": 7981.2
+      "t_start": 9315.4,
+      "t_end": 9383.1
     },
     {
       "kind": "noise",
-      "label": "road",
-      "t_start": 7981.2,
-      "t_end": 7990.8,
-      "note": "машина проехала рядом, грузовик"
+      "label": "dog",
+      "t_start": 9383.1,
+      "t_end": 9423.4,
+      "note": "собака лает под вагончиком"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 7990.8,
-      "t_end": 8214.3
+      "t_start": 9423.4,
+      "t_end": 9695.3
     },
     {
-      "kind": "noise",
-      "label": "radio",
-      "t_start": 8214.3,
-      "t_end": 8530.8,
-      "note": "радио в вагончике: речь и музыка, но это не разговор"
+      "kind": "staff_talk",
+      "label": "staff",
+      "t_start": 9695.3,
+      "t_end": 9746.0,
+      "note": "два сотрудника, посетителя нет",
+      "text": "Ты обедал? / Нет ещё. Схожу, как эти разойдутся."
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 8530.8,
-      "t_end": 8927.2
+      "t_start": 9746.0,
+      "t_end": 10069.1
     },
     {
       "kind": "visit",
-      "label": "cancel_threat",
-      "t_start": 8927.16,
-      "t_end": 9185.24,
+      "label": "small_talk",
+      "t_start": 10069.12,
+      "t_end": 10222.11,
       "visit_id": "burmaldeevka-2026-07-08-v02",
       "speakers": [
         "manager",
@@ -249,202 +184,108 @@
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 9185.2,
-      "t_end": 9781.9
+      "t_start": 10222.1,
+      "t_end": 10346.5
     },
     {
       "kind": "noise",
-      "label": "cow",
-      "t_start": 9781.9,
-      "t_end": 9863.4,
-      "note": "коровы с поля"
+      "label": "dog",
+      "t_start": 10346.5,
+      "t_end": 10363.9,
+      "note": "собака лает под вагончиком"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 9863.4,
-      "t_end": 11578.0
-    },
-    {
-      "kind": "noise",
-      "label": "kids",
-      "t_start": 11578.0,
-      "t_end": 11743.5,
-      "note": "дети бегают и кричат снаружи"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 11743.5,
-      "t_end": 12001.8
-    },
-    {
-      "kind": "noise",
-      "label": "chainsaw",
-      "t_start": 12001.8,
-      "t_end": 12590.0,
-      "note": "пила на соседнем участке"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 12590.0,
-      "t_end": 12935.1
-    },
-    {
-      "kind": "noise",
-      "label": "radio",
-      "t_start": 12935.1,
-      "t_end": 13750.4,
-      "note": "радио в вагончике: речь и музыка, но это не разговор"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 13750.4,
-      "t_end": 13842.9
-    },
-    {
-      "kind": "noise",
-      "label": "cow",
-      "t_start": 13842.9,
-      "t_end": 13863.5,
-      "note": "коровы с поля"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 13863.5,
-      "t_end": 14591.2
+      "t_start": 10363.9,
+      "t_end": 10492.0
     },
     {
       "kind": "noise",
       "label": "wind",
-      "t_start": 14591.2,
-      "t_end": 14619.6,
+      "t_start": 10492.0,
+      "t_end": 10498.5,
       "note": "ветер, хлопает дверь"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 14619.6,
-      "t_end": 15217.5
+      "t_start": 10498.5,
+      "t_end": 11112.3
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 11112.3,
+      "t_end": 11492.9,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 11492.9,
+      "t_end": 11532.6
+    },
+    {
+      "kind": "noise",
+      "label": "radio",
+      "t_start": 11532.6,
+      "t_end": 12199.5,
+      "note": "радио в вагончике: речь и музыка, но это не разговор"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 12199.5,
+      "t_end": 12640.7
+    },
+    {
+      "kind": "noise",
+      "label": "radio",
+      "t_start": 12640.7,
+      "t_end": 13186.2,
+      "note": "радио в вагончике: речь и музыка, но это не разговор"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 13186.2,
+      "t_end": 13952.0
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 13952.0,
+      "t_end": 14135.8,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 14135.8,
+      "t_end": 14192.8
     },
     {
       "kind": "staff_talk",
       "label": "staff",
-      "t_start": 15217.5,
-      "t_end": 15240.5,
+      "t_start": 14192.8,
+      "t_end": 14239.2,
       "note": "два сотрудника, посетителя нет",
       "text": "Слушай, а терминалы где? Я в ящике смотрел. / Под столом коробка, я вчера привёз."
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 15240.5,
-      "t_end": 16097.6
-    },
-    {
-      "kind": "noise",
-      "label": "road",
-      "t_start": 16097.6,
-      "t_end": 16116.0,
-      "note": "машина проехала рядом, грузовик"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 16116.0,
-      "t_end": 16794.8
-    },
-    {
-      "kind": "staff_talk",
-      "label": "staff",
-      "t_start": 16794.8,
-      "t_end": 16879.7,
-      "note": "два сотрудника, посетителя нет",
-      "text": "Жара какая. Генератор греется. / Да он всегда греется. Дверь открой."
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 16879.7,
-      "t_end": 17197.1
-    },
-    {
-      "kind": "noise",
-      "label": "radio",
-      "t_start": 17197.1,
-      "t_end": 18051.2,
-      "note": "радио в вагончике: речь и музыка, но это не разговор"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 18051.2,
-      "t_end": 18314.4
-    },
-    {
-      "kind": "noise",
-      "label": "cow",
-      "t_start": 18314.4,
-      "t_end": 18327.2,
-      "note": "коровы с поля"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 18327.2,
-      "t_end": 20359.2
-    },
-    {
-      "kind": "manager_phone",
-      "label": "phone",
-      "t_start": 20359.2,
-      "t_end": 20402.7,
-      "note": "менеджер один, посетителя нет",
-      "text": "Алё, Лена? Слушай, у меня тут по Еловой заявка, посмотри, что с ней. Да. Да, жду."
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 20402.7,
-      "t_end": 20526.7
-    },
-    {
-      "kind": "noise",
-      "label": "road",
-      "t_start": 20526.7,
-      "t_end": 20535.1,
-      "note": "машина проехала рядом, грузовик"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 20535.1,
-      "t_end": 21517.9
-    },
-    {
-      "kind": "noise",
-      "label": "kids",
-      "t_start": 21517.9,
-      "t_end": 21596.2,
-      "note": "дети бегают и кричат снаружи"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 21596.2,
-      "t_end": 21791.1
+      "t_start": 14239.2,
+      "t_end": 15047.6
     },
     {
       "kind": "visit",
-      "label": "moved_in",
-      "t_start": 21791.1,
-      "t_end": 22090.63,
+      "label": "small_talk",
+      "t_start": 15047.63,
+      "t_end": 15278.56,
       "visit_id": "burmaldeevka-2026-07-08-v03",
       "speakers": [
-        "companion",
         "manager",
         "visitor"
       ]
@@ -452,250 +293,94 @@
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 22090.6,
-      "t_end": 22555.1
-    },
-    {
-      "kind": "noise",
-      "label": "kids",
-      "t_start": 22555.1,
-      "t_end": 22566.8,
-      "note": "дети бегают и кричат снаружи"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 22566.8,
-      "t_end": 23444.5
-    },
-    {
-      "kind": "noise",
-      "label": "chainsaw",
-      "t_start": 23444.5,
-      "t_end": 23804.4,
-      "note": "пила на соседнем участке"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 23804.4,
-      "t_end": 23996.8
-    },
-    {
-      "kind": "noise",
-      "label": "chainsaw",
-      "t_start": 23996.8,
-      "t_end": 24279.2,
-      "note": "пила на соседнем участке"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 24279.2,
-      "t_end": 24803.5
-    },
-    {
-      "kind": "noise",
-      "label": "radio",
-      "t_start": 24803.5,
-      "t_end": 24975.2,
-      "note": "радио в вагончике: речь и музыка, но это не разговор"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 24975.2,
-      "t_end": 25157.4
-    },
-    {
-      "kind": "noise",
-      "label": "radio",
-      "t_start": 25157.4,
-      "t_end": 25723.1,
-      "note": "радио в вагончике: речь и музыка, но это не разговор"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 25723.1,
-      "t_end": 25789.7
-    },
-    {
-      "kind": "staff_talk",
-      "label": "staff",
-      "t_start": 25789.7,
-      "t_end": 25806.9,
-      "note": "два сотрудника, посетителя нет",
-      "text": "Ты обедал? / Нет ещё. Схожу, как эти разойдутся."
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 25806.9,
-      "t_end": 26850.4
+      "t_start": 15278.6,
+      "t_end": 16702.0
     },
     {
       "kind": "noise",
       "label": "wind",
-      "t_start": 26850.4,
-      "t_end": 26867.6,
+      "t_start": 16702.0,
+      "t_end": 16717.8,
       "note": "ветер, хлопает дверь"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 26867.6,
-      "t_end": 27299.7
+      "t_start": 16717.8,
+      "t_end": 17547.3
     },
     {
       "kind": "noise",
-      "label": "chainsaw",
-      "t_start": 27299.7,
-      "t_end": 27710.2,
-      "note": "пила на соседнем участке"
+      "label": "cow",
+      "t_start": 17547.3,
+      "t_end": 17560.8,
+      "note": "коровы с поля"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 27710.2,
-      "t_end": 27746.6
-    },
-    {
-      "kind": "noise",
-      "label": "dog",
-      "t_start": 27746.6,
-      "t_end": 27801.5,
-      "note": "собака лает под вагончиком"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 27801.5,
-      "t_end": 30093.7
-    },
-    {
-      "kind": "noise",
-      "label": "kids",
-      "t_start": 30093.7,
-      "t_end": 30171.8,
-      "note": "дети бегают и кричат снаружи"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 30171.8,
-      "t_end": 30539.9
+      "t_start": 17560.8,
+      "t_end": 18307.6
     },
     {
       "kind": "manager_phone",
       "label": "phone",
-      "t_start": 30539.9,
-      "t_end": 30555.3,
+      "t_start": 18307.6,
+      "t_end": 18341.2,
       "note": "менеджер один, посетителя нет",
-      "text": "Алё, это SkyNet, менеджер Тимур. Я по заявке звоню, вы интернет заказывали. Не отвечает."
+      "text": "Так, где у меня бланки... Угу. Ладно, потом."
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 30555.3,
-      "t_end": 30783.6
+      "t_start": 18341.2,
+      "t_end": 20707.2
+    },
+    {
+      "kind": "staff_talk",
+      "label": "staff",
+      "t_start": 20707.2,
+      "t_end": 20799.9,
+      "note": "два сотрудника, посетителя нет",
+      "text": "Жара какая. Генератор греется. / Да он всегда греется. Дверь открой."
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 20799.9,
+      "t_end": 21783.8
     },
     {
       "kind": "noise",
-      "label": "road",
-      "t_start": 30783.6,
-      "t_end": 30802.3,
-      "note": "машина проехала рядом, грузовик"
+      "label": "cow",
+      "t_start": 21783.8,
+      "t_end": 21870.0,
+      "note": "коровы с поля"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 30802.3,
-      "t_end": 30915.7
+      "t_start": 21870.0,
+      "t_end": 22844.3
     },
     {
       "kind": "noise",
-      "label": "dog",
-      "t_start": 30915.7,
-      "t_end": 30941.1,
-      "note": "собака лает под вагончиком"
+      "label": "chainsaw",
+      "t_start": 22844.3,
+      "t_end": 23103.1,
+      "note": "пила на соседнем участке"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 30941.1,
-      "t_end": 31589.4
-    },
-    {
-      "kind": "noise",
-      "label": "wind",
-      "t_start": 31589.4,
-      "t_end": 31627.7,
-      "note": "ветер, хлопает дверь"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 31627.7,
-      "t_end": 32773.1
-    },
-    {
-      "kind": "noise",
-      "label": "road",
-      "t_start": 32773.1,
-      "t_end": 32790.4,
-      "note": "машина проехала рядом, грузовик"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 32790.4,
-      "t_end": 33172.3
-    },
-    {
-      "kind": "noise",
-      "label": "kids",
-      "t_start": 33172.3,
-      "t_end": 33247.8,
-      "note": "дети бегают и кричат снаружи"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 33247.8,
-      "t_end": 35213.3
-    },
-    {
-      "kind": "noise",
-      "label": "radio",
-      "t_start": 35213.3,
-      "t_end": 35593.8,
-      "note": "радио в вагончике: речь и музыка, но это не разговор"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 35593.8,
-      "t_end": 35862.6
-    },
-    {
-      "kind": "noise",
-      "label": "wind",
-      "t_start": 35862.6,
-      "t_end": 35895.6,
-      "note": "ветер, хлопает дверь"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 35895.6,
-      "t_end": 36854.9
+      "t_start": 23103.1,
+      "t_end": 23983.0
     },
     {
       "kind": "visit",
-      "label": "complaint_works_badly",
-      "t_start": 36854.94,
-      "t_end": 36971.13,
+      "label": "equipment_question",
+      "t_start": 23983.02,
+      "t_end": 24207.57,
       "visit_id": "burmaldeevka-2026-07-08-v04",
       "speakers": [
         "manager",
@@ -705,68 +390,339 @@
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 36971.1,
-      "t_end": 38187.8
+      "t_start": 24207.6,
+      "t_end": 24573.6
     },
     {
       "kind": "noise",
-      "label": "cow",
-      "t_start": 38187.8,
-      "t_end": 38215.2,
-      "note": "коровы с поля"
+      "label": "dog",
+      "t_start": 24573.6,
+      "t_end": 24583.8,
+      "note": "собака лает под вагончиком"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 38215.2,
-      "t_end": 38265.3
-    },
-    {
-      "kind": "noise",
-      "label": "chainsaw",
-      "t_start": 38265.3,
-      "t_end": 38718.6,
-      "note": "пила на соседнем участке"
-    },
-    {
-      "kind": "silence",
-      "label": "empty",
-      "t_start": 38718.6,
-      "t_end": 41214.3
+      "t_start": 24583.8,
+      "t_end": 27286.6
     },
     {
       "kind": "noise",
       "label": "kids",
-      "t_start": 41214.3,
-      "t_end": 41291.8,
+      "t_start": 27286.6,
+      "t_end": 27353.9,
       "note": "дети бегают и кричат снаружи"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 41291.8,
-      "t_end": 42708.2
+      "t_start": 27353.9,
+      "t_end": 28252.8
+    },
+    {
+      "kind": "visit",
+      "label": "complaint_works_badly",
+      "t_start": 28252.82,
+      "t_end": 28555.54,
+      "visit_id": "burmaldeevka-2026-07-08-v05",
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 28555.5,
+      "t_end": 29266.7
+    },
+    {
+      "kind": "visit",
+      "label": "small_talk",
+      "t_start": 29266.68,
+      "t_end": 29482.66,
+      "visit_id": "burmaldeevka-2026-07-08-v06",
+      "speakers": [
+        "bystander",
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 29482.7,
+      "t_end": 29772.4
+    },
+    {
+      "kind": "noise",
+      "label": "cow",
+      "t_start": 29772.4,
+      "t_end": 29825.7,
+      "note": "коровы с поля"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 29825.7,
+      "t_end": 31278.8
+    },
+    {
+      "kind": "noise",
+      "label": "kids",
+      "t_start": 31278.8,
+      "t_end": 31355.9,
+      "note": "дети бегают и кричат снаружи"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 31355.9,
+      "t_end": 31557.9
     },
     {
       "kind": "noise",
       "label": "road",
-      "t_start": 42708.2,
-      "t_end": 42729.6,
+      "t_start": 31557.9,
+      "t_end": 31565.6,
       "note": "машина проехала рядом, грузовик"
     },
     {
       "kind": "silence",
       "label": "empty",
-      "t_start": 42729.6,
+      "t_start": 31565.6,
+      "t_end": 32362.3
+    },
+    {
+      "kind": "noise",
+      "label": "road",
+      "t_start": 32362.3,
+      "t_end": 32387.0,
+      "note": "машина проехала рядом, грузовик"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 32387.0,
+      "t_end": 32440.1
+    },
+    {
+      "kind": "noise",
+      "label": "wind",
+      "t_start": 32440.1,
+      "t_end": 32467.3,
+      "note": "ветер, хлопает дверь"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 32467.3,
+      "t_end": 32683.1
+    },
+    {
+      "kind": "noise",
+      "label": "dog",
+      "t_start": 32683.1,
+      "t_end": 32710.9,
+      "note": "собака лает под вагончиком"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 32710.9,
+      "t_end": 33068.5
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 33068.5,
+      "t_end": 33562.1,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 33562.1,
+      "t_end": 33702.0
+    },
+    {
+      "kind": "manager_phone",
+      "label": "phone",
+      "t_start": 33702.0,
+      "t_end": 33744.6,
+      "note": "менеджер один, посетителя нет",
+      "text": "Да, я на месте. Четыре человека с утра было. Нет, терминалов не осталось, два штуки привези."
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 33744.6,
+      "t_end": 35640.4
+    },
+    {
+      "kind": "noise",
+      "label": "radio",
+      "t_start": 35640.4,
+      "t_end": 36193.9,
+      "note": "радио в вагончике: речь и музыка, но это не разговор"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 36193.9,
+      "t_end": 36338.2
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 36338.2,
+      "t_end": 36856.2,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 36856.2,
+      "t_end": 36956.1
+    },
+    {
+      "kind": "noise",
+      "label": "radio",
+      "t_start": 36956.1,
+      "t_end": 37167.4,
+      "note": "радио в вагончике: речь и музыка, но это не разговор"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 37167.4,
+      "t_end": 39054.5
+    },
+    {
+      "kind": "noise",
+      "label": "radio",
+      "t_start": 39054.5,
+      "t_end": 39499.7,
+      "note": "радио в вагончике: речь и музыка, но это не разговор"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 39499.7,
+      "t_end": 39506.9
+    },
+    {
+      "kind": "noise",
+      "label": "cow",
+      "t_start": 39506.9,
+      "t_end": 39556.7,
+      "note": "коровы с поля"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 39556.7,
+      "t_end": 39884.6
+    },
+    {
+      "kind": "noise",
+      "label": "kids",
+      "t_start": 39884.6,
+      "t_end": 39973.9,
+      "note": "дети бегают и кричат снаружи"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 39973.9,
+      "t_end": 40010.4
+    },
+    {
+      "kind": "noise",
+      "label": "wind",
+      "t_start": 40010.4,
+      "t_end": 40036.2,
+      "note": "ветер, хлопает дверь"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 40036.2,
+      "t_end": 40282.1
+    },
+    {
+      "kind": "noise",
+      "label": "road",
+      "t_start": 40282.1,
+      "t_end": 40294.2,
+      "note": "машина проехала рядом, грузовик"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 40294.2,
+      "t_end": 40700.4
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 40700.4,
+      "t_end": 40767.8,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 40767.8,
+      "t_end": 40898.5
+    },
+    {
+      "kind": "manager_phone",
+      "label": "phone",
+      "t_start": 40898.5,
+      "t_end": 40940.3,
+      "note": "менеджер один, посетителя нет",
+      "text": "Алё, это SkyNet, менеджер Тимур. Я по заявке звоню, вы интернет заказывали. Не отвечает."
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 40940.3,
+      "t_end": 41578.6
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 41578.6,
+      "t_end": 41837.1,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 41837.1,
+      "t_end": 42456.6
+    },
+    {
+      "kind": "noise",
+      "label": "wind",
+      "t_start": 42456.6,
+      "t_end": 42483.1,
+      "note": "ветер, хлопает дверь"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 42483.1,
       "t_end": 43200.0
     }
   ],
   "stats": {
-    "silence": 34300.7,
-    "noise": 7697.0,
-    "staff_talk": 214.1,
-    "manager_phone": 104.8,
-    "visit": 883.5,
-    "visit_share": 2.0
+    "silence": 34795.1,
+    "manager_phone": 158.5,
+    "noise": 6725.3,
+    "visit": 1331.2,
+    "staff_talk": 189.8,
+    "visit_share": 3.1
   }
 }
