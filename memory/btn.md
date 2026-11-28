@@ -59,3 +59,5 @@
 2026-11-29: DuckDNS завершён. skynet-signal-snt.duckdns.org -> 162.159.143.30; после TXT владения status/provider/SSL active. Анонимный HTTPS 200, панель и ресурсы доступны. Режим Sites public. Сертификатный TXT отдельно не понадобился. Ранее сделанный вывод о несовместимости DuckDNS/Sites неверен; старый what-if-finance.duckdns.org также работает в Sites через A. Токен в файлы не сохранялся.
 
 2026-11-29: пользователь запросил push всех изменений BTN и PR в main. Перед отправкой: 104 Python-теста с RUN_UI_TESTS=1, 13 Node/jsdom-тестов и изоляция прошли; merge-tree с origin/main a2b3995 без конфликтов. main продвинулся после основы BTN; тесты запускались на BTN. GitHub CLI portable получен из официального cli/cli с проверкой SHA256; авторизация через Git Credential Manager, токены не сохранены. PR описывает обучение, версионирование результатов, веб-панель, экспорт, публичный DuckDNS и ограничение живой проверки GigaChat.
+
+Отправка origin/BTN отклонена GitHub 403: текущий аккаунт Gosha20072708 имеет только чтение в eeioan/skynet-signal-snt. Создан его форк Gosha20072708/skynet-signal-snt; BTN отправляется туда, PR направлен в исходный main. origin не менялся.
