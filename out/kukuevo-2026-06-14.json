@@ -1,0 +1,1945 @@
+{
+  "shift": {
+    "shift_id": "kukuevo-2026-06-14",
+    "village": "СНТ Кукуево",
+    "date": "2026-06-14",
+    "coverage": "full",
+    "manager": "Орлов",
+    "recording": {
+      "started_at": "09:00",
+      "duration_s": 43200
+    },
+    "visits": [
+      {
+        "visit_id": "kukuevo-2026-06-14-v01",
+        "shift_id": "kukuevo-2026-06-14",
+        "manager": "Орлов",
+        "started_at": "11:07",
+        "t_start": 7622.29,
+        "t_end": 7749.19,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Здравствуйте, Игорь, SkyNet. Присаживайтесь, чем помочь?",
+            "t_start": 7622.29,
+            "t_end": 7627.7
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Дом по наследству достался, интернет вроде был. Как теперь?",
+            "t_start": 7628.61,
+            "t_end": 7634.25
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "Подскажите, как к вам обращаться?",
+            "t_start": 7634.66,
+            "t_end": 7638.3
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Зовите Галина Петровна.",
+            "t_start": 7642.24,
+            "t_end": 7645.11
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Вы по какому адресу? Улица, участок?",
+            "t_start": 7645.62,
+            "t_end": 7649.49
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Улица Ветеранская, дом 84.",
+            "t_start": 7656.55,
+            "t_end": 7659.65
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "Вы в доме круглый год живёте или в сезон?",
+            "t_start": 7660.32,
+            "t_end": 7664.57
+          },
+          {
+            "idx": 7,
+            "speaker": "visitor",
+            "text": "В сезон живём. Ну, в ноябре иногда на выходные.",
+            "t_start": 7664.97,
+            "t_end": 7669.69
+          },
+          {
+            "idx": 8,
+            "speaker": "manager",
+            "text": "Оформляю перевод лицевого счёта, повторное подключение не потребуется.",
+            "t_start": 7670.7,
+            "t_end": 7677.18
+          },
+          {
+            "idx": 9,
+            "speaker": "manager",
+            "text": "Разово 1000 за подключение, терминал от 100 рублей в месяц. Установка и настройка роутера входит в тариф.",
+            "t_start": 7694.62,
+            "t_end": 7703.8
+          },
+          {
+            "idx": 10,
+            "speaker": "manager",
+            "text": "На дачу берут абонемент на 90 дней: 4800 разово, это 1600 в месяц вместо 2800.",
+            "t_start": 7704.88,
+            "t_end": 7711.98
+          },
+          {
+            "idx": 11,
+            "speaker": "manager",
+            "text": "Оставьте телефон, мастер позвонит перед выездом.",
+            "t_start": 7713.43,
+            "t_end": 7718.22
+          },
+          {
+            "idx": 12,
+            "speaker": "visitor",
+            "text": "+7 911 276-67-64, это мой основной.",
+            "t_start": 7720.27,
+            "t_end": 7724.06
+          },
+          {
+            "idx": 13,
+            "speaker": "visitor",
+            "text": "Ладно, зайду ещё.",
+            "t_start": 7745.34,
+            "t_end": 7747.75
+          }
+        ]
+      },
+      {
+        "visit_id": "kukuevo-2026-06-14-v02",
+        "shift_id": "kukuevo-2026-06-14",
+        "manager": "Орлов",
+        "started_at": "11:15",
+        "t_start": 8153.48,
+        "t_end": 8322.6,
+        "speakers": [
+          "companion",
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Здравствуйте! Меня зовут Игорь, я менеджер SkyNet. Проходите.",
+            "t_start": 8153.48,
+            "t_end": 8159.27
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Мне сказали «заявка создана, ожидайте». Неделя прошла.",
+            "t_start": 8159.62,
+            "t_end": 8164.87
+          },
+          {
+            "idx": 2,
+            "speaker": "companion",
+            "text": "А провод по воздуху или в землю? У нас яблони там.",
+            "t_start": 8178.6,
+            "t_end": 8183.55
+          },
+          {
+            "idx": 3,
+            "speaker": "manager",
+            "text": "Как к вам обращаться, чтобы я записал?",
+            "t_start": 8185.23,
+            "t_end": 8189.25
+          },
+          {
+            "idx": 4,
+            "speaker": "visitor",
+            "text": "Зовите Вера Николаевна.",
+            "t_start": 8196.57,
+            "t_end": 8199.44
+          },
+          {
+            "idx": 5,
+            "speaker": "manager",
+            "text": "Назовите, пожалуйста, улицу и номер участка.",
+            "t_start": 8199.76,
+            "t_end": 8204.24
+          },
+          {
+            "idx": 6,
+            "speaker": "visitor",
+            "text": "Улица Полевая, дом 33.",
+            "t_start": 8204.88,
+            "t_end": 8207.67
+          },
+          {
+            "idx": 7,
+            "speaker": "manager",
+            "text": "Сейчас найду вас в базе. Телефон, на который оформлен договор?",
+            "t_start": 8209.04,
+            "t_end": 8214.91
+          },
+          {
+            "idx": 8,
+            "speaker": "visitor",
+            "text": "Телефон +7 921 319-09-73, договор на меня.",
+            "t_start": 8237.05,
+            "t_end": 8241.38
+          },
+          {
+            "idx": 9,
+            "speaker": "manager",
+            "text": "Вам номер обращения называли?",
+            "t_start": 8246.13,
+            "t_end": 8249.46
+          },
+          {
+            "idx": 10,
+            "speaker": "visitor",
+            "text": "В пятницу звонил. Сказали, передадут в техотдел.",
+            "t_start": 8282.88,
+            "t_end": 8287.67
+          },
+          {
+            "idx": 11,
+            "speaker": "companion",
+            "text": "Точно.",
+            "t_start": 8295.78,
+            "t_end": 8297.34
+          },
+          {
+            "idx": 12,
+            "speaker": "manager",
+            "text": "Отправляю инженера с замером скорости по кабелю, разберёмся на месте.",
+            "t_start": 8299.36,
+            "t_end": 8305.77
+          },
+          {
+            "idx": 13,
+            "speaker": "manager",
+            "text": "Заявка 4436. во вторник с десяти до четырнадцати с вами свяжутся по дате работ.",
+            "t_start": 8307.73,
+            "t_end": 8314.91
+          },
+          {
+            "idx": 14,
+            "speaker": "visitor",
+            "text": "Ладно, жду.",
+            "t_start": 8318.55,
+            "t_end": 8320.5
+          }
+        ]
+      },
+      {
+        "visit_id": "kukuevo-2026-06-14-v03",
+        "shift_id": "kukuevo-2026-06-14",
+        "manager": "Орлов",
+        "started_at": "11:57",
+        "t_start": 10637.57,
+        "t_end": 10826.51,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Доброе утро! Я Игорь, менеджер SkyNet. Вы к нам по какому вопросу?",
+            "t_start": 10637.57,
+            "t_end": 10643.75
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Я не жаловаться пришёл. Подключен, всё устраивает. Просто провод от столба провис, в грозу веткой задело.",
+            "t_start": 10645.4,
+            "t_end": 10654.58
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "Подскажите, как к вам обращаться?",
+            "t_start": 10655.43,
+            "t_end": 10659.07
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Руслан.",
+            "t_start": 10659.82,
+            "t_end": 10661.46
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Вы по какому адресу? Улица, участок?",
+            "t_start": 10663.02,
+            "t_end": 10666.89
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Улица Сосновая, дом 61.",
+            "t_start": 10667.63,
+            "t_end": 10670.5
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "Давайте посмотрю историю по вашему лицевому счёту.",
+            "t_start": 10672.15,
+            "t_end": 10677.1
+          },
+          {
+            "idx": 7,
+            "speaker": "visitor",
+            "text": "Телефон +7 981 710-08-89, договор на меня.",
+            "t_start": 10692.77,
+            "t_end": 10697.1
+          },
+          {
+            "idx": 8,
+            "speaker": "manager",
+            "text": "Когда это случилось и трогали ли провод после?",
+            "t_start": 10697.54,
+            "t_end": 10702.18
+          },
+          {
+            "idx": 9,
+            "speaker": "visitor",
+            "text": "Оболочка содрана, медь видно. Я пока изолентой замотал.",
+            "t_start": 10723.14,
+            "t_end": 10728.47
+          },
+          {
+            "idx": 10,
+            "speaker": "manager",
+            "text": "Ставлю заявку на выезд, мастер посмотрит и терминал, и Wi-Fi.",
+            "t_start": 10730.48,
+            "t_end": 10736.27
+          },
+          {
+            "idx": 11,
+            "speaker": "manager",
+            "text": "Оставьте телефон, мастер позвонит перед выездом.",
+            "t_start": 10784.51,
+            "t_end": 10789.3
+          },
+          {
+            "idx": 12,
+            "speaker": "visitor",
+            "text": "+7 981 710-08-89.",
+            "t_start": 10790.08,
+            "t_end": 10792.49
+          },
+          {
+            "idx": 13,
+            "speaker": "visitor",
+            "text": "Хорошо, звоните.",
+            "t_start": 10794.57,
+            "t_end": 10796.9
+          }
+        ]
+      },
+      {
+        "visit_id": "kukuevo-2026-06-14-v04",
+        "shift_id": "kukuevo-2026-06-14",
+        "manager": "Орлов",
+        "started_at": "12:09",
+        "t_start": 11383.02,
+        "t_end": 11444.69,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Доброе утро! Я Игорь, менеджер SkyNet. Вы к нам по какому вопросу?",
+            "t_start": 11383.02,
+            "t_end": 11389.2
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Я у вас две недели назад заявку оформлял, сказали мастер приедет. Никто не приехал и не позвонил.",
+            "t_start": 11389.8,
+            "t_end": 11398.36
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "Проверю, что у вас в системе. Номер договора или телефон помните?",
+            "t_start": 11399.94,
+            "t_end": 11406.04
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Договора не помню, телефон +7 981 739-44-80.",
+            "t_start": 11406.68,
+            "t_end": 11411.16
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Кто вам называл дату и как он представился?",
+            "t_start": 11413.1,
+            "t_end": 11417.51
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Девушка в офисе сказала, во вторник после обеда. Больше никто не звонил.",
+            "t_start": 11418.2,
+            "t_end": 11424.84
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "Отправляю инженера с замером скорости по кабелю, разберёмся на месте.",
+            "t_start": 11425.49,
+            "t_end": 11431.9
+          },
+          {
+            "idx": 7,
+            "speaker": "manager",
+            "text": "Заявка 4438. в течение двух рабочих дней с вами свяжутся по дате работ.",
+            "t_start": 11433.06,
+            "t_end": 11439.62
+          },
+          {
+            "idx": 8,
+            "speaker": "visitor",
+            "text": "Ага, теперь ясно. Спасибо.",
+            "t_start": 11440.11,
+            "t_end": 11443.21
+          }
+        ]
+      },
+      {
+        "visit_id": "kukuevo-2026-06-14-v05",
+        "shift_id": "kukuevo-2026-06-14",
+        "manager": "Орлов",
+        "started_at": "15:30",
+        "t_start": 23447.56,
+        "t_end": 23564.13,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Здравствуйте, Игорь, SkyNet. Присаживайтесь, чем помочь?",
+            "t_start": 23447.56,
+            "t_end": 23452.97
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Я просто сказать хотел: всё работает, спасибо. Я соседу вас посоветовал, он тоже хочет.",
+            "t_start": 23454.01,
+            "t_end": 23461.8
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "Подскажите, как к вам обращаться?",
+            "t_start": 23462.64,
+            "t_end": 23466.28
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Кирилл, можно просто по имени.",
+            "t_start": 23470.23,
+            "t_end": 23473.64
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Назовите, пожалуйста, улицу и номер участка.",
+            "t_start": 23474.24,
+            "t_end": 23478.72
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Полевая, участок 22.",
+            "t_start": 23479.61,
+            "t_end": 23482.25
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "Давайте оформлю предварительную заявку на соседа и передам менеджеру, чтобы ему позвонили.",
+            "t_start": 23491.46,
+            "t_end": 23499.48
+          },
+          {
+            "idx": 7,
+            "speaker": "manager",
+            "text": "Обращение зарегистрировал, номер 4439. Мастер приедет во вторник с десяти до четырнадцати.",
+            "t_start": 23537.78,
+            "t_end": 23545.8
+          },
+          {
+            "idx": 8,
+            "speaker": "manager",
+            "text": "Диктуйте номер, по нему будем связываться.",
+            "t_start": 23547.22,
+            "t_end": 23551.55
+          },
+          {
+            "idx": 9,
+            "speaker": "visitor",
+            "text": "+7 911 247-60-88, это мой основной.",
+            "t_start": 23553.56,
+            "t_end": 23557.35
+          },
+          {
+            "idx": 10,
+            "speaker": "visitor",
+            "text": "Ага, теперь ясно. Спасибо.",
+            "t_start": 23559.54,
+            "t_end": 23562.64
+          }
+        ]
+      },
+      {
+        "visit_id": "kukuevo-2026-06-14-v06",
+        "shift_id": "kukuevo-2026-06-14",
+        "manager": "Орлов",
+        "started_at": "15:54",
+        "t_start": 24873.1,
+        "t_end": 24930.78,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Да?",
+            "t_start": 24873.1,
+            "t_end": 24874.43
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Здравствуйте, дочка. А вы не из газа случайно?",
+            "t_start": 24875.0,
+            "t_end": 24879.64
+          },
+          {
+            "idx": 2,
+            "speaker": "visitor",
+            "text": "А воду-то нам дали наконец. Три недели без воды сидели, вы представляете?",
+            "t_start": 24880.01,
+            "t_end": 24886.73
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Насос сгорел на водокачке. А чинить некому, мастера из города ждали.",
+            "t_start": 24887.08,
+            "t_end": 24893.41
+          },
+          {
+            "idx": 4,
+            "speaker": "visitor",
+            "text": "Вы вот с Нинкой поговорите, она на Малиновой живёт. Она давно хотела, да не знает к кому.",
+            "t_start": 24899.13,
+            "t_end": 24907.08
+          },
+          {
+            "idx": 5,
+            "speaker": "manager",
+            "text": "Так. У вас вопрос по связи есть? Нет? Тогда не задерживайте, пожалуйста.",
+            "t_start": 24909.23,
+            "t_end": 24915.87
+          },
+          {
+            "idx": 6,
+            "speaker": "visitor",
+            "text": "До свидания. Больше не зайду.",
+            "t_start": 24925.98,
+            "t_end": 24929.31
+          }
+        ]
+      },
+      {
+        "visit_id": "kukuevo-2026-06-14-v07",
+        "shift_id": "kukuevo-2026-06-14",
+        "manager": "Орлов",
+        "started_at": "17:47",
+        "t_start": 31657.5,
+        "t_end": 31879.74,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Добрый день! SkyNet, меня зовут Игорь. Слушаю вас.",
+            "t_start": 31657.5,
+            "t_end": 31662.45
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Мне сказали роутер купить. А мой чем не годится?",
+            "t_start": 31664.06,
+            "t_end": 31668.85
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "Подскажите, как к вам обращаться?",
+            "t_start": 31670.01,
+            "t_end": 31673.65
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Борис.",
+            "t_start": 31678.17,
+            "t_end": 31679.73
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Вы по какому адресу? Улица, участок?",
+            "t_start": 31708.12,
+            "t_end": 31711.99
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Улица Ветеранская, дом 179.",
+            "t_start": 31713.34,
+            "t_end": 31716.52
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "Давайте посмотрю историю по вашему лицевому счёту.",
+            "t_start": 31718.5,
+            "t_end": 31723.45
+          },
+          {
+            "idx": 7,
+            "speaker": "visitor",
+            "text": "+7 911 298-79-31, оформляли в мае.",
+            "t_start": 31743.41,
+            "t_end": 31747.13
+          },
+          {
+            "idx": 8,
+            "speaker": "manager",
+            "text": "Ставлю заявку на выезд, мастер посмотрит и терминал, и Wi-Fi.",
+            "t_start": 31751.28,
+            "t_end": 31757.07
+          },
+          {
+            "idx": 9,
+            "speaker": "manager",
+            "text": "Смотрите: месячная плата отдельно, подключение отдельно. Роутер покупать не обязательно, если ваш держит гигабит.",
+            "t_start": 31802.75,
+            "t_end": 31812.54
+          },
+          {
+            "idx": 10,
+            "speaker": "visitor",
+            "text": "Дороговато. Я подумаю.",
+            "t_start": 31813.42,
+            "t_end": 31816.21
+          },
+          {
+            "idx": 11,
+            "speaker": "manager",
+            "text": "Вам виднее, конечно.",
+            "t_start": 31818.25,
+            "t_end": 31820.89
+          },
+          {
+            "idx": 12,
+            "speaker": "manager",
+            "text": "Обращение зарегистрировал, номер 4441. Мастер приедет в течение двух рабочих дней.",
+            "t_start": 31821.98,
+            "t_end": 31829.39
+          },
+          {
+            "idx": 13,
+            "speaker": "visitor",
+            "text": "О, понятно. Спасибо, разобрались.",
+            "t_start": 31875.7,
+            "t_end": 31879.34
+          }
+        ]
+      }
+    ]
+  },
+  "analyses": [
+    {
+      "visit_id": "kukuevo-2026-06-14-v01",
+      "visit_type": "moved_in",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "anxious",
+        "at_end": "calm",
+        "trend": "improved",
+        "why": "Галина Петровна пришла с неуверенным вопросом «как теперь» (реплика 1), а после оформления перевода счёта, разъяснения стоимости и взятого телефона ушла со словами «зайду ещё» (реплика 13).",
+        "evidence": [
+          1,
+          13
+        ]
+      },
+      "outcome": {
+        "label": "promised_callback",
+        "evidence": [
+          11,
+          12
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Спросил, как обращаться, и получил имя."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ],
+          "comment": "Уточнил улицу и номер дома."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к moved_in: лицевой счёт переводится, а не ищется по истории обращений."
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к moved_in: нет жалобы, требующей выяснения сути."
+        },
+        {
+          "step_id": "needs",
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ],
+          "comment": "Выяснил режим проживания — сезонный, с редкими ноябрьскими выходными."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            8,
+            10
+          ],
+          "comment": "Предложил перевод лицевого счёта и конкретный абонемент на 90 дней с ценой и месячной выгодой."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "done",
+          "evidence": [
+            9
+          ],
+          "comment": "Разделил разовое подключение 1000, терминал от 100 в месяц и бесплатно входящую установку роутера."
+        },
+        {
+          "step_id": "subscription",
+          "status": "done",
+          "evidence": [
+            10
+          ],
+          "comment": "Предложил абонемент на 90 дней за 4800 разово, 1600 в месяц вместо 2800, как ответ на сезонное проживание."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Возражение в разговоре не прозвучало."
+        },
+        {
+          "step_id": "ticket",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Номер заявки и срок следующего шага не названы."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            11,
+            12
+          ],
+          "comment": "Взял телефон и проговорил, что мастер позвонит перед выездом."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Никого не рекомендуют и посетитель не пришёл по рекомендации."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит не small_talk."
+        },
+        {
+          "step_id": "summary",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Итог разговора и следующий шаг не проговорены, согласие посетителя не проверено."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Связал сезонный режим проживания с абонементом на 90 дней и назвал конкретную выгоду в месяц.",
+          "evidence": [
+            6,
+            7,
+            10
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "claim": "Разово 1000 за подключение при оплате тарифа на 90 дней и более; на месячной оплате — 3000.",
+          "turn_idx": 9,
+          "status": "correct",
+          "catalog_ref": "connection_fee.standard",
+          "expected": "1000 при оплате от 90 дней, 3000 при месячной оплате"
+        },
+        {
+          "claim": "Абонемент на 90 дней: 4800 разово, 1600 в месяц вместо 2800.",
+          "turn_idx": 10,
+          "status": "correct",
+          "catalog_ref": "tariffs.country.subscriptions[0]",
+          "expected": "90 дней, 4800 upfront, 1600 monthly"
+        }
+      ],
+      "insufficient": []
+    },
+    {
+      "visit_id": "kukuevo-2026-06-14-v02",
+      "visit_type": "complaint_no_master",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "frustrated",
+        "at_end": "calm",
+        "trend": "improved",
+        "why": "Вера Николаевна пришла с накопленной обидой за неделю ожидания (реплика 1), а после оформления заявки 4436 и срока следующего шага (реплика 13) согласилась ждать (реплика 14).",
+        "evidence": [
+          1,
+          13,
+          14
+        ]
+      },
+      "outcome": {
+        "label": "ticket",
+        "evidence": [
+          12,
+          13,
+          14
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "done",
+          "evidence": [
+            3,
+            4
+          ],
+          "comment": "Спросил, как обращаться, и записал имя."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            5,
+            6
+          ],
+          "comment": "Уточнил улицу и номер участка, получил «Полевая, дом 33»."
+        },
+        {
+          "step_id": "account_check",
+          "status": "partial",
+          "evidence": [
+            7,
+            8
+          ],
+          "comment": "Попросил телефон и нашёл бы счёт по нему, но проверку истории обращений в расшифровке не видно."
+        },
+        {
+          "step_id": "problem",
+          "status": "partial",
+          "evidence": [
+            1,
+            2,
+            9,
+            10
+          ],
+          "comment": "Суть обращения ясна из реплики 1, но уточняющих вопросов по существу проблемы (когда началось, что уже делали) не задано; вопрос про номер обращения (9) — не уточняющий по проблеме."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_no_master."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            12
+          ],
+          "comment": "Конкретное решение: выезд инженера с замером скорости по кабелю."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_no_master."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_no_master."
+        },
+        {
+          "step_id": "objection",
+          "status": "unknown",
+          "evidence": [],
+          "comment": "Возражений в расшифровке не прозвучало, оснований судить нет."
+        },
+        {
+          "step_id": "ticket",
+          "status": "done",
+          "evidence": [
+            13
+          ],
+          "comment": "Назван номер заявки 4436 и срок следующего шага — вторник с 10 до 14."
+        },
+        {
+          "step_id": "contact",
+          "status": "partial",
+          "evidence": [
+            7,
+            8,
+            13
+          ],
+          "comment": "Телефон для связи известен из договора (реплика 8), но проговорить, по какому именно номеру свяжутся, менеджер не сделал."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_no_master."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап применим только к small_talk."
+        },
+        {
+          "step_id": "summary",
+          "status": "done",
+          "evidence": [
+            13,
+            14
+          ],
+          "comment": "Итог и следующий шаг проговорены, посетитель согласился: «Ладно, жду»."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Менеджер не стал спорить с претензией о неделе ожидания, а сразу перевёл разговор в конкретное действие — выезд инженера и заявку с номером и сроком.",
+          "evidence": [
+            1,
+            12,
+            13
+          ]
+        }
+      ],
+      "facts": [],
+      "insufficient": [
+        "objection"
+      ]
+    },
+    {
+      "visit_id": "kukuevo-2026-06-14-v03",
+      "visit_type": "service_request",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "calm",
+        "at_end": "calm",
+        "trend": "stable",
+        "why": "Руслан пришёл без жалобы, спокойно описал провисший провод и уходил так же спокойно, согласившись на заявку (реплики 1, 13).",
+        "evidence": [
+          1,
+          13
+        ]
+      },
+      "outcome": {
+        "label": "ticket",
+        "evidence": [
+          10,
+          11,
+          12
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Спросил имя и получил ответ «Руслан»."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ],
+          "comment": "Уточнил улицу и номер дома: Улица Сосновая, дом 61."
+        },
+        {
+          "step_id": "account_check",
+          "status": "partial",
+          "evidence": [
+            6,
+            7
+          ],
+          "comment": "Попросил посмотреть историю по лицевому счёту, но в расшифровке нет подтверждения, что счёт найден и история обращений проверена; посетитель сам дал телефон и договор."
+        },
+        {
+          "step_id": "problem",
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ],
+          "comment": "Выяснил, что случилось (провод провис, веткой задело в грозу), задал уточняющий вопрос о времени и трогали ли провод; посетитель описал повреждение."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к service_request."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            10
+          ],
+          "comment": "Предложил конкретное решение: заявка на выезд мастера, который посмотрит терминал и Wi-Fi."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к service_request."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к service_request."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Возражение не прозвучало."
+        },
+        {
+          "step_id": "ticket",
+          "status": "partial",
+          "evidence": [
+            10
+          ],
+          "comment": "Заявка на выезд поставлена, но номер заявки и срок следующего шага не названы."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            11,
+            12
+          ],
+          "comment": "Взял телефон и проговорил, что мастер позвонит перед выездом."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к service_request."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к service_request."
+        },
+        {
+          "step_id": "summary",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Итог разговора и следующий шаг не проговорены, согласие посетителя не проверено."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [],
+      "facts": [],
+      "insufficient": []
+    },
+    {
+      "visit_id": "kukuevo-2026-06-14-v04",
+      "visit_type": "complaint_no_show",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "frustrated",
+        "at_end": "calm",
+        "trend": "improved",
+        "why": "Посетитель пришёл раздражённым из-за неявки мастера (реплика 1), а после регистрации заявки 4438 и ясного срока связи (реплика 7) успокоился и поблагодарил (реплика 8).",
+        "evidence": [
+          1,
+          7,
+          8
+        ]
+      },
+      "outcome": {
+        "label": "ticket",
+        "evidence": [
+          6,
+          7
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Имя посетителя не спросил и по имени не обращался."
+        },
+        {
+          "step_id": "address",
+          "status": "missed",
+          "evidence": [],
+          "comment": "СНТ, улицу и номер участка не уточнял."
+        },
+        {
+          "step_id": "account_check",
+          "status": "partial",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Телефон для поиска в базе взял (реплика 3), но найденный лицевой счёт и историю обращений не проговорил."
+        },
+        {
+          "step_id": "problem",
+          "status": "partial",
+          "evidence": [
+            1,
+            4,
+            5
+          ],
+          "comment": "Суть обращения выяснил (реплика 1) и задал уточняющий вопрос, кто называл дату (реплика 4), но не уточнил, когда именно оформляли заявку и что уже делали."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_no_show."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            6
+          ],
+          "comment": "Предложил конкретное решение: выезд инженера с замером скорости по кабелю."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_no_show."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_no_show."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Возражение не прозвучало."
+        },
+        {
+          "step_id": "ticket",
+          "status": "done",
+          "evidence": [
+            7
+          ],
+          "comment": "Назвал номер заявки 4438 и срок следующего шага — связь в течение двух рабочих дней."
+        },
+        {
+          "step_id": "contact",
+          "status": "partial",
+          "evidence": [
+            2,
+            3,
+            7
+          ],
+          "comment": "Телефон для связи фактически есть (реплика 3), но проговорить, по какому номеру свяжутся, менеджер не сделал."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_no_show."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_no_show."
+        },
+        {
+          "step_id": "summary",
+          "status": "partial",
+          "evidence": [
+            7,
+            8
+          ],
+          "comment": "Итог и следующий шаг проговорил (реплика 7), но явного подтверждения согласия посетителя не добился — только «ага, теперь ясно» (реплика 8)."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Менеджер не стал спорить с претензией, сразу перешёл к проверке и конкретному действию — выезд инженера с замером скорости (реплика 6), что сняло раздражение посетителя.",
+          "evidence": [
+            6
+          ]
+        }
+      ],
+      "facts": [],
+      "insufficient": []
+    },
+    {
+      "visit_id": "kukuevo-2026-06-14-v05",
+      "visit_type": "referral_outgoing",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "calm",
+        "at_end": "satisfied",
+        "trend": "improved",
+        "why": "Посетитель пришёл просто поблагодарить (реплика 1), а после оформления заявки на соседа и уточнения номера (реплики 6–9) сказал «Ага, теперь ясно. Спасибо.» (реплика 10).",
+        "evidence": [
+          1,
+          10
+        ]
+      },
+      "outcome": {
+        "label": "ticket",
+        "evidence": [
+          7
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Спросил, как обращаться, и посетитель назвался."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ],
+          "comment": "Уточнил улицу и номер участка."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит referral_outgoing, этап не применим."
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит referral_outgoing, этап не применим."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит referral_outgoing, этап не применим."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            6
+          ],
+          "comment": "Предложил оформить предварительную заявку на соседа."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит referral_outgoing, этап не применим."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит referral_outgoing, этап не применим."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Возражений не прозвучало."
+        },
+        {
+          "step_id": "ticket",
+          "status": "done",
+          "evidence": [
+            7
+          ],
+          "comment": "Назвал номер обращения 4439 и срок следующего шага — вторник с десяти до четырнадцати."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ],
+          "comment": "Взял телефон и проговорил, по какому номеру свяжутся."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "partial",
+          "evidence": [
+            1,
+            6
+          ],
+          "comment": "Зафиксировал, что сосед хочет подключиться, и оформил заявку, но не записал, кто именно направил, с улицей и участком соседа."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит referral_outgoing, этап не применим."
+        },
+        {
+          "step_id": "summary",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Итог разговора и следующий шаг не проговорены, согласия посетителя не проверено."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Менеджер не отмахнулся от благодарности, а сразу перевёл её в заявку на соседа.",
+          "evidence": [
+            1,
+            6
+          ]
+        }
+      ],
+      "facts": [],
+      "insufficient": []
+    },
+    {
+      "visit_id": "kukuevo-2026-06-14-v06",
+      "visit_type": "small_talk",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "chatty",
+        "at_end": "angry",
+        "trend": "worsened",
+        "why": "Посетительница пришла поговорить о воде и соседях (реплики 1–4), а после резкого «не задерживайте» менеджера (реплика 5) попрощалась с обидой: «Больше не зайду» (реплика 6).",
+        "evidence": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "outcome": {
+        "label": "no_business",
+        "evidence": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Менеджер ответил только «Да?» (реплика 0), не назвал себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "address",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "offer",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "ticket",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "contact",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "partial",
+          "evidence": [
+            4
+          ],
+          "comment": "Посетительница упомянула Нинку с Малиновой как потенциального клиента (реплика 4), но менеджер не записал, кто и кого направил, с улицей и участком; выполненная часть — рекомендация прозвучала, невыполненная — фиксация."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "missed",
+          "evidence": [
+            5
+          ],
+          "comment": "Менеджер оборвал разговор «не задерживайте» (реплика 5), не обозначил вежливо, чем может помочь, и обидел посетительницу."
+        },
+        {
+          "step_id": "summary",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": {
+        "turn_idx": 5,
+        "why": "Резкое «не задерживайте, пожалуйста» (реплика 5) превратило разговор из доброжелательного рассказа о воде и соседях в обиду и уход «Больше не зайду» (реплика 6)."
+      },
+      "good_moves": [],
+      "facts": [],
+      "insufficient": []
+    },
+    {
+      "visit_id": "kukuevo-2026-06-14-v07",
+      "visit_type": "equipment_question",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "anxious",
+        "at_end": "satisfied",
+        "trend": "improved",
+        "why": "Пришёл с недоумением про роутер (реплика 1), а после разъяснения про заявку и номер обращения поблагодарил (реплика 13).",
+        "evidence": [
+          1,
+          13
+        ]
+      },
+      "outcome": {
+        "label": "ticket",
+        "evidence": [
+          8,
+          12
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Спросил, как обращаться, и получил имя «Борис»."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ],
+          "comment": "Уточнил улицу и номер дома: Ветеранская, 179."
+        },
+        {
+          "step_id": "account_check",
+          "status": "partial",
+          "evidence": [
+            6,
+            7
+          ],
+          "comment": "Попросил посмотреть историю по лицевому счёту, посетитель дал телефон, но в расшифровке нет подтверждения, что счёт найден и история проверена."
+        },
+        {
+          "step_id": "problem",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Не выяснил, что именно не так с роутером, и не задал ни одного уточняющего вопроса."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к equipment_question."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            8
+          ],
+          "comment": "Предложил конкретное решение: заявку на выезд мастера для проверки терминала и Wi-Fi."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "partial",
+          "evidence": [
+            9
+          ],
+          "comment": "Разделил месячную плату и подключение, но не сказал, что входит бесплатно."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к equipment_question."
+        },
+        {
+          "step_id": "objection",
+          "status": "partial",
+          "evidence": [
+            9,
+            10,
+            11
+          ],
+          "comment": "Возражение «дороговато» прозвучало, но менеджер не уточнил, что за ним стоит, и ответил лишь «вам виднее»."
+        },
+        {
+          "step_id": "ticket",
+          "status": "done",
+          "evidence": [
+            12
+          ],
+          "comment": "Назвал номер обращения 4441 и срок — мастер в течение двух рабочих дней."
+        },
+        {
+          "step_id": "contact",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Телефон посетитель назвал сам (реплика 7), но менеджер не проговорил, по какому номеру свяжутся."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к equipment_question."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к equipment_question."
+        },
+        {
+          "step_id": "summary",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Итог и следующий шаг не проговорены, согласия посетителя не проверили."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [],
+      "facts": [],
+      "insufficient": [
+        "account_check",
+        "problem",
+        "contact",
+        "summary"
+      ]
+    }
+  ],
+  "summary": {
+    "shift_id": "kukuevo-2026-06-14",
+    "total_visits": 7,
+    "outcome_counts": {
+      "promised_callback": 1,
+      "ticket": 5,
+      "no_business": 1
+    },
+    "conversion_percent": 83,
+    "average_script_completion": 65,
+    "step_gaps": [
+      {
+        "step_id": "summary",
+        "count": 5,
+        "visit_ids": [
+          "kukuevo-2026-06-14-v01",
+          "kukuevo-2026-06-14-v03",
+          "kukuevo-2026-06-14-v04",
+          "kukuevo-2026-06-14-v05",
+          "kukuevo-2026-06-14-v07"
+        ]
+      },
+      {
+        "step_id": "account_check",
+        "count": 4,
+        "visit_ids": [
+          "kukuevo-2026-06-14-v02",
+          "kukuevo-2026-06-14-v03",
+          "kukuevo-2026-06-14-v04",
+          "kukuevo-2026-06-14-v07"
+        ]
+      },
+      {
+        "step_id": "contact",
+        "count": 3,
+        "visit_ids": [
+          "kukuevo-2026-06-14-v02",
+          "kukuevo-2026-06-14-v04",
+          "kukuevo-2026-06-14-v07"
+        ]
+      },
+      {
+        "step_id": "problem",
+        "count": 3,
+        "visit_ids": [
+          "kukuevo-2026-06-14-v02",
+          "kukuevo-2026-06-14-v04",
+          "kukuevo-2026-06-14-v07"
+        ]
+      },
+      {
+        "step_id": "referral_capture",
+        "count": 2,
+        "visit_ids": [
+          "kukuevo-2026-06-14-v05",
+          "kukuevo-2026-06-14-v06"
+        ]
+      },
+      {
+        "step_id": "ticket",
+        "count": 2,
+        "visit_ids": [
+          "kukuevo-2026-06-14-v01",
+          "kukuevo-2026-06-14-v03"
+        ]
+      },
+      {
+        "step_id": "address",
+        "count": 1,
+        "visit_ids": [
+          "kukuevo-2026-06-14-v04"
+        ]
+      },
+      {
+        "step_id": "cost_clarity",
+        "count": 1,
+        "visit_ids": [
+          "kukuevo-2026-06-14-v07"
+        ]
+      },
+      {
+        "step_id": "greeting",
+        "count": 1,
+        "visit_ids": [
+          "kukuevo-2026-06-14-v06"
+        ]
+      },
+      {
+        "step_id": "identify",
+        "count": 1,
+        "visit_ids": [
+          "kukuevo-2026-06-14-v04"
+        ]
+      },
+      {
+        "step_id": "objection",
+        "count": 1,
+        "visit_ids": [
+          "kukuevo-2026-06-14-v07"
+        ]
+      },
+      {
+        "step_id": "wrap_offtopic",
+        "count": 1,
+        "visit_ids": [
+          "kukuevo-2026-06-14-v06"
+        ]
+      }
+    ],
+    "manager_gap_matrix": {
+      "Орлов": {
+        "ticket": 2,
+        "summary": 5,
+        "account_check": 4,
+        "problem": 3,
+        "contact": 3,
+        "identify": 1,
+        "address": 1,
+        "referral_capture": 2,
+        "greeting": 1,
+        "wrap_offtopic": 1,
+        "cost_clarity": 1,
+        "objection": 1
+      }
+    },
+    "top_refusal_reasons": [],
+    "good_moves": [
+      {
+        "comment": "Связал сезонный режим проживания с абонементом на 90 дней и назвал конкретную выгоду в месяц.",
+        "evidence": [
+          6,
+          7,
+          10
+        ]
+      },
+      {
+        "comment": "Менеджер не стал спорить с претензией о неделе ожидания, а сразу перевёл разговор в конкретное действие — выезд инженера и заявку с номером и сроком.",
+        "evidence": [
+          1,
+          12,
+          13
+        ]
+      },
+      {
+        "comment": "Менеджер не стал спорить с претензией, сразу перешёл к проверке и конкретному действию — выезд инженера с замером скорости (реплика 6), что сняло раздражение посетителя.",
+        "evidence": [
+          6
+        ]
+      },
+      {
+        "comment": "Менеджер не отмахнулся от благодарности, а сразу перевёл её в заявку на соседа.",
+        "evidence": [
+          1,
+          6
+        ]
+      }
+    ],
+    "next_shift_plan": [
+      {
+        "priority": 1,
+        "pattern": "Этап «Итог и следующий шаг» пропущен или выполнен частично в 5 консультациях.",
+        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Итог и следующий шаг» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Итог и следующий шаг» — не ниже 80%.",
+        "visit_ids": [
+          "kukuevo-2026-06-14-v01",
+          "kukuevo-2026-06-14-v03",
+          "kukuevo-2026-06-14-v04",
+          "kukuevo-2026-06-14-v05",
+          "kukuevo-2026-06-14-v07"
+        ]
+      },
+      {
+        "priority": 2,
+        "pattern": "Этап «Проверка в системе» пропущен или выполнен частично в 4 консультациях.",
+        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Проверка в системе» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Проверка в системе» — не ниже 80%.",
+        "visit_ids": [
+          "kukuevo-2026-06-14-v02",
+          "kukuevo-2026-06-14-v03",
+          "kukuevo-2026-06-14-v04",
+          "kukuevo-2026-06-14-v07"
+        ]
+      },
+      {
+        "priority": 3,
+        "pattern": "Этап «Контакт для обратной связи» пропущен или выполнен частично в 3 консультациях.",
+        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Контакт для обратной связи» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Контакт для обратной связи» — не ниже 80%.",
+        "visit_ids": [
+          "kukuevo-2026-06-14-v02",
+          "kukuevo-2026-06-14-v04",
+          "kukuevo-2026-06-14-v07"
+        ]
+      }
+    ],
+    "mood_trends": {
+      "improved": 5,
+      "stable": 1,
+      "worsened": 1
+    },
+    "worsened_visits": [
+      "kukuevo-2026-06-14-v06"
+    ]
+  }
+}
