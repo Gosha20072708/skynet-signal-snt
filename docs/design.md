@@ -132,13 +132,13 @@ evidence-индексы технически гарантируют, что ци
   "visit_id": "s1-v03",
   "outcome": {"label": "thinking", "evidence": [11]},
   "checklist": [
-    {"step_id": "equipment_cost", "status": "missed", "evidence": [], "comment": "Назвал общую сумму сразу, про рассрочку и своё оборудование не сказал"},
-    {"step_id": "seasonality", "status": "partial", "evidence": [4, 5], "comment": "Спросил про зиму, но сезонный тариф не предложил"}
+    {"step_id": "cost_clarity", "status": "missed", "evidence": [], "comment": "Назвал общую сумму сразу, про своё оборудование не сказал"},
+    {"step_id": "subscription", "status": "partial", "evidence": [4, 5], "comment": "Спросил про зиму, но абонемент не предложил"}
   ],
   "refusal_reasons": [{"code": "price_total", "evidence": [9, 11]}],
   "break_point": {"turn_idx": 9, "why": "После общей суммы посетитель перестал задавать вопросы"},
   "good_moves": [],
-  "facts": [{"claim": "Терминал стоит 4500", "turn_idx": 6, "status": "wrong", "catalog_ref": "equipment.ont_basic", "expected": "3900"}],
+  "facts": [{"claim": "Подключение 1000 рублей", "turn_idx": 6, "status": "wrong", "catalog_ref": "connection_fee.vyborgsky", "expected": "5000"}],
   "insufficient": ["address"]
 }
 ```
