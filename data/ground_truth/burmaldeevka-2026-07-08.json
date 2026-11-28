@@ -1,0 +1,91 @@
+{
+  "shift_id": "burmaldeevka-2026-07-08",
+  "cards": [
+    {
+      "visit_id": "burmaldeevka-2026-07-08-v01",
+      "shift_id": "burmaldeevka-2026-07-08",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-08",
+      "manager": "Мамедов",
+      "visitor_name": "Антон",
+      "visitor_age": 33,
+      "living": "year_round",
+      "visit_type": "complaint_no_show",
+      "street": "Садовая",
+      "plot": 132,
+      "phone": "+7 911 281-15-70",
+      "ticket_id": "4475",
+      "slot": "до конца недели",
+      "ref_name": "Нина Фёдоровна",
+      "ref_street": "Садовая",
+      "ref_plot": 76,
+      "planted_errors": [
+        {
+          "kind": "off_script_improvise",
+          "turn_idx": 4,
+          "truth": "Уход от скрипта в беседу при очереди в офисе"
+        }
+      ],
+      "summary_tail": "обращение 4475, мастер приедет до конца недели",
+      "expected_outcome": "ticket",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "missed",
+          "evidence": []
+        },
+        "address": {
+          "status": "missed",
+          "evidence": []
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "problem": {
+          "status": "missed",
+          "evidence": []
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            6
+          ]
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            7
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            10,
+            11
+          ]
+        }
+      },
+      "turns_count": 13
+    }
+  ]
+}

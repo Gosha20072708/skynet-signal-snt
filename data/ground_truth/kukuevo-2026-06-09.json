@@ -1,0 +1,180 @@
+{
+  "shift_id": "kukuevo-2026-06-09",
+  "cards": [
+    {
+      "visit_id": "kukuevo-2026-06-09-v01",
+      "shift_id": "kukuevo-2026-06-09",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-09",
+      "manager": "Зотова",
+      "visitor_name": "Дмитрий",
+      "visitor_age": 44,
+      "living": "year_round",
+      "visit_type": "complaint_no_show",
+      "street": "Малиновая",
+      "plot": 29,
+      "phone": "+7 921 352-49-54",
+      "ticket_id": "4405",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Татьяна",
+      "ref_street": "Ветеранская",
+      "ref_plot": 128,
+      "planted_errors": [],
+      "summary_tail": "обращение 4405, мастер приедет в течение двух рабочих дней",
+      "expected_outcome": "ticket",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            12,
+            13
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        }
+      },
+      "turns_count": 17
+    },
+    {
+      "visit_id": "kukuevo-2026-06-09-v02",
+      "shift_id": "kukuevo-2026-06-09",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-09",
+      "manager": "Зотова",
+      "visitor_name": "Валерий",
+      "visitor_age": 55,
+      "living": "season",
+      "visit_type": "complaint_no_show",
+      "street": "Полевая",
+      "plot": 61,
+      "phone": "+7 911 265-79-64",
+      "ticket_id": "4406",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Кирилл",
+      "ref_street": "Тихий проезд",
+      "ref_plot": 107,
+      "planted_errors": [],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "churn_risk",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "missed",
+          "evidence": []
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            12,
+            13
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        }
+      },
+      "turns_count": 17
+    }
+  ]
+}

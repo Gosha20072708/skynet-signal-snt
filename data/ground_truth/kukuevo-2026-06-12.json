@@ -1,0 +1,188 @@
+{
+  "shift_id": "kukuevo-2026-06-12",
+  "cards": [
+    {
+      "visit_id": "kukuevo-2026-06-12-v01",
+      "shift_id": "kukuevo-2026-06-12",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-12",
+      "manager": "Орлов",
+      "visitor_name": "Пётр Семёнович",
+      "visitor_age": 67,
+      "living": "year_round",
+      "visit_type": "complaint_no_show",
+      "street": "Малиновая",
+      "plot": 24,
+      "phone": "+7 921 389-46-87",
+      "ticket_id": "4415",
+      "slot": "в четверг после обеда",
+      "ref_name": "Руслан",
+      "ref_street": "Сосновая",
+      "ref_plot": 169,
+      "planted_errors": [],
+      "summary_tail": "обращение 4415, мастер приедет в четверг после обеда",
+      "expected_outcome": "ticket",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "summary": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 13
+    },
+    {
+      "visit_id": "kukuevo-2026-06-12-v02",
+      "shift_id": "kukuevo-2026-06-12",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-12",
+      "manager": "Орлов",
+      "visitor_name": "Кирилл",
+      "visitor_age": 31,
+      "living": "season",
+      "visit_type": "new_connection",
+      "street": "Сосновая",
+      "plot": 21,
+      "phone": "+7 981 735-75-84",
+      "ticket_id": "4416",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Татьяна",
+      "ref_street": "Ветеранская",
+      "ref_plot": 138,
+      "planted_errors": [],
+      "summary_tail": "заявка 4416, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей",
+      "expected_outcome": "application",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            9
+          ]
+        },
+        "subscription": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            16,
+            17
+          ]
+        }
+      },
+      "turns_count": 19
+    }
+  ]
+}

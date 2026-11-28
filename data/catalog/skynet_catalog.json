@@ -1,0 +1,101 @@
+{
+  "_meta": {
+    "source": "https://skynet.ru",
+    "pages": [
+      "https://skynet.ru/internet-v-chastnyj-dom/",
+      "https://skynet.ru/internet-v-chastnyj-dom/tarif-internet-country/",
+      "https://skynet.ru/internet-v-chastnyj-dom/tarif-internet-country-pro/",
+      "https://skynet.ru/internet/oborudovanie/"
+    ],
+    "retrieved_at": "2026-11-28",
+    "note": "Цены взяты с открытого сайта SkyNet. Всё остальное в датасете — учебные данные."
+  },
+
+  "tariffs": [
+    {
+      "id": "country",
+      "name": "Кантри",
+      "segment": "private_house",
+      "speed_mbit": 250,
+      "monthly_base": 2800,
+      "includes": [
+        "Интернет 250 Мбит/с",
+        "Цифровое ТВ, 22 федеральных канала",
+        "Установка и настройка Wi-Fi роутера",
+        "Круглосуточная техническая поддержка",
+        "Неограниченный объём трафика"
+      ],
+      "subscriptions": [
+        {"days": 90, "monthly": 1600, "upfront": 4800, "discount_pct": 42},
+        {"days": 180, "monthly": 1500, "upfront": 9000, "discount_pct": 47},
+        {"days": 365, "monthly": 1400, "upfront": 16800, "discount_pct": 50}
+      ]
+    },
+    {
+      "id": "country_pro",
+      "name": "Кантри Pro",
+      "segment": "private_house",
+      "speed_mbit": 600,
+      "monthly_base": 3800,
+      "includes": [
+        "Интернет 600 Мбит/с",
+        "Цифровое ТВ, 22 федеральных канала",
+        "Внешний IP-адрес",
+        "Установка и настройка Wi-Fi роутера",
+        "Круглосуточная техническая поддержка"
+      ],
+      "subscriptions": [
+        {"days": 90, "monthly": 2100, "upfront": 6300, "discount_pct": 44},
+        {"days": 180, "monthly": 2000, "upfront": 12000, "discount_pct": 47},
+        {"days": 365, "monthly": 1900, "upfront": 22800, "discount_pct": 50}
+      ],
+      "regional_exception": {
+        "area": "Выборгский район Ленинградской области",
+        "speed_mbit": 500,
+        "connection_fee": 5000
+      }
+    }
+  ],
+
+  "connection_fee": {
+    "standard": {"amount": 1000, "condition": "при оплате тарифа на 90 дней и более"},
+    "monthly": {"amount": 3000, "condition": "при оплате месячного тарифа"},
+    "vyborgsky": {"amount": 5000, "condition": "частный сектор Выборгского района Ленинградской области"}
+  },
+
+  "equipment": [
+    {"id": "ont_eltex_ntu1l", "name": "Абонентский терминал Eltex NTU-1L (GPON)", "price_monthly_from": 100, "note": "Нужен для подключения по оптике в частном секторе. Удалённая настройка оператором, в комплекте адаптер питания."},
+    {"id": "router_cudy_wr3000", "name": "Роутер Cudy WR3000, Wi-Fi 6", "price": 3500, "note": "4 гигабитных порта, двухдиапазонный 2,4 и 5 ГГц"},
+    {"id": "mesh_cudy_m3000", "name": "Mesh-система CUDY M3000 (1 шт.), Wi-Fi 6 AX3000", "price": 4500, "note": "Порт WAN 2,5 Гбит/с, большая площадь покрытия"},
+    {"id": "mesh_deco_m4", "name": "Mesh-роутеры TP-Link Deco M4 (3 шт.)", "price": 16000, "note": "Для коттеджей и домов в несколько уровней, реальная скорость 500–600 Мбит/с"},
+    {"id": "switch_cudy", "name": "Коммутатор Cudy", "price": 1200},
+    {"id": "powerline_tenda_ph6", "name": "PowerLine Tenda PH6", "price": 1750, "note": "До 1000 Мбит/с через электросеть"},
+    {"id": "powerline_tplink_av600", "name": "PowerLine TP-Link AV600", "price": 1750, "note": "До 600 Мбит/с через электросеть"}
+  ],
+
+  "tv_packages": [
+    {"id": "tv_media", "name": "Тариф «Медиа»", "price_monthly": 250, "note": "70 каналов, 26 HD, максимальная подписка ИВИ"},
+    {"id": "tv_basic", "name": "Пакет «Базовый»", "price_monthly": 150, "channels": 56},
+    {"id": "tv_kino", "name": "Пакет «Кино»", "price_monthly": 80, "channels": 9},
+    {"id": "tv_kids", "name": "Пакет «Детский»", "price_monthly": 100, "channels": 7},
+    {"id": "tv_wild", "name": "Пакет «Дикий»", "price_monthly": 99, "channels": 2},
+    {"id": "tv_cis", "name": "Пакет «СНГ»", "price_monthly": 100, "channels": 3},
+    {"id": "tv_stream_hd", "name": "Пакет «Стрим ТВ HD»", "price_monthly": 120, "channels": 9}
+  ],
+
+  "extra_services": [
+    {"id": "antivirus", "name": "Антивирусная защита", "price_monthly_from": 119},
+    {"id": "router_setup", "name": "Установка и настройка Wi-Fi роутера", "price": 0, "note": "Входит в тарифы Кантри и Кантри Pro"},
+    {"id": "wifi_zone", "name": "Организация Wi-Fi-зоны (несколько точек доступа, бесшовное покрытие)", "price": null, "note": "Расчёт индивидуальный, нужен выезд инженера"},
+    {"id": "lan", "name": "Организация проводной локальной сети", "price": null, "note": "Расчёт индивидуальный"}
+  ],
+
+  "facts_managers_get_wrong": [
+    {"id": "fee_vs_subscription", "truth": "Подключение стоит 1000 ₽ только при оплате тарифа от 90 дней; на месячной оплате — 3000 ₽", "why_matters": "Дачнику выгоднее абонемент: он экономит 2000 ₽ на подключении и до 1400 ₽ в месяц"},
+    {"id": "seasonal_via_subscription", "truth": "Отдельного «дачного» тарифа с заморозкой на зиму в каталоге нет: сезонность закрывается абонементом на 90 или 180 дней", "why_matters": "Главный вопрос дачника — «платить ли зимой за пустой дом». Уклончивый ответ здесь стоит заявки"},
+    {"id": "router_included", "truth": "Установка и настройка Wi-Fi роутера входит в тариф, но сам роутер и терминал — отдельные позиции", "why_matters": "Менеджеры называют общую сумму с роутером и теряют клиента на цене"},
+    {"id": "ont_is_rent", "truth": "Терминал Eltex NTU-1L идёт от 100 ₽/мес, а не разовой покупкой", "why_matters": "Названная «общая сумма покупки оборудования» завышает первый платёж"},
+    {"id": "vyborgsky", "truth": "В частном секторе Выборгского района ЛО подключение 5000 ₽, а скорость по Кантри Pro — 500 Мбит/с", "why_matters": "Обещание 1000 ₽ и 600 Мбит/с в этом районе — прямая дезинформация"},
+    {"id": "tv_included", "truth": "22 федеральных канала в цифровом качестве входят в Кантри и Кантри Pro бесплатно", "why_matters": "Менеджеры продают ТВ отдельно там, где оно уже включено"}
+  ]
+}

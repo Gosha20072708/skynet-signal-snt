@@ -1,0 +1,310 @@
+{
+  "shift_id": "duplino-2026-06-30",
+  "cards": [
+    {
+      "visit_id": "duplino-2026-06-30-v01",
+      "shift_id": "duplino-2026-06-30",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-30",
+      "manager": "Зотова",
+      "visitor_name": "Антон",
+      "visitor_age": 33,
+      "living": "season",
+      "visit_type": "new_connection",
+      "street": "Берёзовая",
+      "plot": 89,
+      "phone": "+7 921 382-34-42",
+      "ticket_id": "4458",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Сергей",
+      "ref_street": "Центральная",
+      "ref_plot": 125,
+      "planted_errors": [
+        {
+          "kind": "price_only_total",
+          "turn_idx": 7,
+          "truth": "Подключение 1000 ₽ при абонементе от 90 дней, роутер не обязателен, установка входит в тариф"
+        }
+      ],
+      "summary_tail": "заявка 4458, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей",
+      "expected_outcome": "application",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "needs": {
+          "status": "missed",
+          "evidence": []
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            6
+          ]
+        },
+        "cost_clarity": {
+          "status": "partial",
+          "evidence": [
+            7
+          ]
+        },
+        "subscription": {
+          "status": "missed",
+          "evidence": []
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            9
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            11,
+            12
+          ]
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            13,
+            14
+          ]
+        }
+      },
+      "turns_count": 16
+    },
+    {
+      "visit_id": "duplino-2026-06-30-v02",
+      "shift_id": "duplino-2026-06-30",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-30",
+      "manager": "Зотова",
+      "visitor_name": "Антон",
+      "visitor_age": 33,
+      "living": "season",
+      "visit_type": "billing_question",
+      "street": "Дачная",
+      "plot": 77,
+      "phone": "+7 911 232-33-82",
+      "ticket_id": "4459",
+      "slot": "в четверг после обеда",
+      "ref_name": "Борис",
+      "ref_street": "Центральная",
+      "ref_plot": 55,
+      "planted_errors": [
+        {
+          "kind": "price_only_total",
+          "turn_idx": 13,
+          "truth": "Подключение 1000 ₽ при абонементе от 90 дней, роутер не обязателен, установка входит в тариф"
+        }
+      ],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "churn_risk",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            10,
+            11
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "cost_clarity": {
+          "status": "partial",
+          "evidence": [
+            13
+          ]
+        },
+        "subscription": {
+          "status": "missed",
+          "evidence": []
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            15
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            16
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            17,
+            18
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            19,
+            20
+          ]
+        }
+      },
+      "turns_count": 22
+    },
+    {
+      "visit_id": "duplino-2026-06-30-v03",
+      "shift_id": "duplino-2026-06-30",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-30",
+      "manager": "Зотова",
+      "visitor_name": "Галина Петровна",
+      "visitor_age": 64,
+      "living": "season",
+      "visit_type": "complaint_works_badly",
+      "street": "Озёрная",
+      "plot": 50,
+      "phone": "+7 911 231-40-94",
+      "ticket_id": "4460",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Олег",
+      "ref_street": "Грибная",
+      "ref_plot": 109,
+      "planted_errors": [],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "churn_risk",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "missed",
+          "evidence": []
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            12,
+            13
+          ]
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        }
+      },
+      "turns_count": 17
+    }
+  ]
+}

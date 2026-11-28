@@ -1,0 +1,281 @@
+{
+  "shift_id": "kukuevo-2026-06-10",
+  "cards": [
+    {
+      "visit_id": "kukuevo-2026-06-10-v01",
+      "shift_id": "kukuevo-2026-06-10",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-10",
+      "manager": "Орлов",
+      "visitor_name": "Валерий",
+      "visitor_age": 55,
+      "living": "season",
+      "visit_type": "billing_question",
+      "street": "Тихий проезд",
+      "plot": 53,
+      "phone": "+7 911 255-67-33",
+      "ticket_id": "4407",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Борис",
+      "ref_street": "Малиновая",
+      "ref_plot": 65,
+      "planted_errors": [],
+      "summary_tail": "вопрос закрыли, обращение 4407 оставляю для истории",
+      "expected_outcome": "resolved_onsite",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "missed",
+          "evidence": []
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "subscription": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            15
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            16,
+            17
+          ]
+        }
+      },
+      "turns_count": 19
+    },
+    {
+      "visit_id": "kukuevo-2026-06-10-v02",
+      "shift_id": "kukuevo-2026-06-10",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-10",
+      "manager": "Орлов",
+      "visitor_name": "Кирилл",
+      "visitor_age": 31,
+      "living": "year_round",
+      "visit_type": "complaint_no_master",
+      "street": "Сосновая",
+      "plot": 126,
+      "phone": "+7 921 362-92-80",
+      "ticket_id": "4408",
+      "slot": "в четверг после обеда",
+      "ref_name": "Кирилл",
+      "ref_street": "Малиновая",
+      "ref_plot": 16,
+      "planted_errors": [],
+      "summary_tail": "обращение 4408, мастер приедет в четверг после обеда",
+      "expected_outcome": "ticket",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        }
+      },
+      "turns_count": 17
+    },
+    {
+      "visit_id": "kukuevo-2026-06-10-v03",
+      "shift_id": "kukuevo-2026-06-10",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-10",
+      "manager": "Орлов",
+      "visitor_name": "Марина",
+      "visitor_age": 45,
+      "living": "season",
+      "visit_type": "moved_in",
+      "street": "Малиновая",
+      "plot": 15,
+      "phone": "+7 911 206-29-12",
+      "ticket_id": "4409",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Светлана",
+      "ref_street": "Сосновая",
+      "ref_plot": 146,
+      "planted_errors": [],
+      "summary_tail": "предварительная заявка 4409, я наберу вас на этой неделе",
+      "expected_outcome": "promised_callback",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "missed",
+          "evidence": []
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            6
+          ]
+        },
+        "cost_clarity": {
+          "status": "missed",
+          "evidence": []
+        },
+        "subscription": {
+          "status": "done",
+          "evidence": [
+            7
+          ]
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            9,
+            10
+          ]
+        }
+      },
+      "turns_count": 12
+    }
+  ]
+}

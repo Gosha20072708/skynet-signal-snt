@@ -1,0 +1,101 @@
+{
+  "shift_id": "duplino-2026-06-27",
+  "cards": [
+    {
+      "visit_id": "duplino-2026-06-27-v01",
+      "shift_id": "duplino-2026-06-27",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-27",
+      "manager": "Мамедов",
+      "visitor_name": "Кирилл",
+      "visitor_age": 31,
+      "living": "year_round",
+      "visit_type": "complaint_no_master",
+      "street": "Берёзовая",
+      "plot": 138,
+      "phone": "+7 921 382-46-32",
+      "ticket_id": "4451",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Галина Петровна",
+      "ref_street": "Грибная",
+      "ref_plot": 136,
+      "planted_errors": [
+        {
+          "kind": "off_script_improvise",
+          "turn_idx": 6,
+          "truth": "Уход от скрипта в беседу при очереди в офисе"
+        },
+        {
+          "kind": "promise_unrealistic",
+          "turn_idx": 11,
+          "truth": "Регламентный срок — два рабочих дня, «завтра с утра» не гарантируется"
+        }
+      ],
+      "summary_tail": "вопрос закрыли, обращение 4451 оставляю для истории",
+      "expected_outcome": "resolved_onsite",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "missed",
+          "evidence": []
+        },
+        "account_check": {
+          "status": "missed",
+          "evidence": []
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            13,
+            14
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            15,
+            16
+          ]
+        }
+      },
+      "turns_count": 18
+    }
+  ]
+}

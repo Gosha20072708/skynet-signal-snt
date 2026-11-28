@@ -1,0 +1,285 @@
+{
+  "shift_id": "duplino-2026-06-28",
+  "cards": [
+    {
+      "visit_id": "duplino-2026-06-28-v01",
+      "shift_id": "duplino-2026-06-28",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-28",
+      "manager": "Зотова",
+      "visitor_name": "Вера Николаевна",
+      "visitor_age": 66,
+      "living": "season",
+      "visit_type": "billing_question",
+      "street": "Берёзовая",
+      "plot": 45,
+      "phone": "+7 981 706-68-42",
+      "ticket_id": "4452",
+      "slot": "до конца недели",
+      "ref_name": "Дмитрий",
+      "ref_street": "Берёзовая",
+      "ref_plot": 90,
+      "planted_errors": [
+        {
+          "kind": "price_only_total",
+          "turn_idx": 11,
+          "truth": "Подключение 1000 ₽ при абонементе от 90 дней, роутер не обязателен, установка входит в тариф"
+        }
+      ],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "churn_risk",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "missed",
+          "evidence": []
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "cost_clarity": {
+          "status": "partial",
+          "evidence": [
+            11
+          ]
+        },
+        "subscription": {
+          "status": "missed",
+          "evidence": []
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            14
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            15,
+            16
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            17,
+            18
+          ]
+        }
+      },
+      "turns_count": 20
+    },
+    {
+      "visit_id": "duplino-2026-06-28-v02",
+      "shift_id": "duplino-2026-06-28",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-28",
+      "manager": "Зотова",
+      "visitor_name": "Пётр Семёнович",
+      "visitor_age": 67,
+      "living": "year_round",
+      "visit_type": "complaint_works_badly",
+      "street": "Грибная",
+      "plot": 67,
+      "phone": "+7 921 306-07-01",
+      "ticket_id": "4453",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Сергей",
+      "ref_street": "Озёрная",
+      "ref_plot": 70,
+      "planted_errors": [],
+      "summary_tail": "обращение 4453, мастер приедет в течение двух рабочих дней",
+      "expected_outcome": "ticket",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "summary": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 17
+    },
+    {
+      "visit_id": "duplino-2026-06-28-v03",
+      "shift_id": "duplino-2026-06-28",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-28",
+      "manager": "Зотова",
+      "visitor_name": "Марина",
+      "visitor_age": 45,
+      "living": "year_round",
+      "visit_type": "referral_outgoing",
+      "street": "Центральная",
+      "plot": 76,
+      "phone": "+7 911 279-67-19",
+      "ticket_id": "4454",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Валерий",
+      "ref_street": "Озёрная",
+      "ref_plot": 83,
+      "planted_errors": [],
+      "summary_tail": "вопрос закрыли, обращение 4454 оставляю для истории",
+      "expected_outcome": "resolved_onsite",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "missed",
+          "evidence": []
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            4
+          ]
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            5
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "referral_capture": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            10,
+            11
+          ]
+        }
+      },
+      "turns_count": 13
+    }
+  ]
+}

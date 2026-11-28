@@ -1,0 +1,90 @@
+{
+  "shift_id": "kukuevo-2026-06-16",
+  "cards": [
+    {
+      "visit_id": "kukuevo-2026-06-16-v01",
+      "shift_id": "kukuevo-2026-06-16",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-16",
+      "manager": "Орлов",
+      "visitor_name": "Марина",
+      "visitor_age": 45,
+      "living": "year_round",
+      "visit_type": "complaint_no_master",
+      "street": "Ветеранская",
+      "plot": 76,
+      "phone": "+7 911 230-21-42",
+      "ticket_id": "4425",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Дмитрий",
+      "ref_street": "Тихий проезд",
+      "ref_plot": 157,
+      "planted_errors": [],
+      "summary_tail": "обращение 4425, мастер приедет в течение двух рабочих дней",
+      "expected_outcome": "ticket",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "missed",
+          "evidence": []
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            12,
+            13
+          ]
+        },
+        "summary": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 15
+    }
+  ]
+}

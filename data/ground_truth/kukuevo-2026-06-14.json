@@ -1,0 +1,171 @@
+{
+  "shift_id": "kukuevo-2026-06-14",
+  "cards": [
+    {
+      "visit_id": "kukuevo-2026-06-14-v01",
+      "shift_id": "kukuevo-2026-06-14",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-14",
+      "manager": "Орлов",
+      "visitor_name": "Сергей",
+      "visitor_age": 41,
+      "living": "season",
+      "visit_type": "complaint_works_badly",
+      "street": "Сосновая",
+      "plot": 84,
+      "phone": "+7 921 306-52-30",
+      "ticket_id": "4420",
+      "slot": "до конца недели",
+      "ref_name": "Михаил",
+      "ref_street": "Ветеранская",
+      "ref_plot": 165,
+      "planted_errors": [],
+      "summary_tail": "обращение 4420, мастер приедет до конца недели",
+      "expected_outcome": "ticket",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "missed",
+          "evidence": []
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "referral_capture": {
+          "status": "missed",
+          "evidence": []
+        },
+        "summary": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 13
+    },
+    {
+      "visit_id": "kukuevo-2026-06-14-v02",
+      "shift_id": "kukuevo-2026-06-14",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-14",
+      "manager": "Орлов",
+      "visitor_name": "Татьяна",
+      "visitor_age": 49,
+      "living": "season",
+      "visit_type": "complaint_no_show",
+      "street": "Полевая",
+      "plot": 116,
+      "phone": "+7 911 253-04-96",
+      "ticket_id": "4421",
+      "slot": "в четверг после обеда",
+      "ref_name": "Светлана",
+      "ref_street": "Тихий проезд",
+      "ref_plot": 116,
+      "planted_errors": [],
+      "summary_tail": "обращение 4421, мастер приедет в четверг после обеда",
+      "expected_outcome": "ticket",
+      "expected_steps": {
+        "greeting": {
+          "status": "missed",
+          "evidence": []
+        },
+        "identify": {
+          "status": "missed",
+          "evidence": []
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "summary": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 13
+    }
+  ]
+}

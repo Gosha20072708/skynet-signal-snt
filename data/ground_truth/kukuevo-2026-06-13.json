@@ -1,0 +1,275 @@
+{
+  "shift_id": "kukuevo-2026-06-13",
+  "cards": [
+    {
+      "visit_id": "kukuevo-2026-06-13-v01",
+      "shift_id": "kukuevo-2026-06-13",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-13",
+      "manager": "Зотова",
+      "visitor_name": "Кирилл",
+      "visitor_age": 31,
+      "living": "season",
+      "visit_type": "cancel_threat",
+      "street": "Сосновая",
+      "plot": 147,
+      "phone": "+7 921 306-19-88",
+      "ticket_id": "4417",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Марина",
+      "ref_street": "Малиновая",
+      "ref_plot": 116,
+      "planted_errors": [],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "churn_risk",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "missed",
+          "evidence": []
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "subscription": {
+          "status": "missed",
+          "evidence": []
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            16,
+            17
+          ]
+        }
+      },
+      "turns_count": 19
+    },
+    {
+      "visit_id": "kukuevo-2026-06-13-v02",
+      "shift_id": "kukuevo-2026-06-13",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-13",
+      "manager": "Зотова",
+      "visitor_name": "Марина",
+      "visitor_age": 45,
+      "living": "season",
+      "visit_type": "complaint_no_show",
+      "street": "Сосновая",
+      "plot": 27,
+      "phone": "+7 911 229-59-71",
+      "ticket_id": "4418",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Олег",
+      "ref_street": "Полевая",
+      "ref_plot": 160,
+      "planted_errors": [],
+      "summary_tail": "обращение 4418, мастер приедет в течение двух рабочих дней",
+      "expected_outcome": "ticket",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "missed",
+          "evidence": []
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            9
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            10,
+            11
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            12,
+            13
+          ]
+        }
+      },
+      "turns_count": 15
+    },
+    {
+      "visit_id": "kukuevo-2026-06-13-v03",
+      "shift_id": "kukuevo-2026-06-13",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-13",
+      "manager": "Зотова",
+      "visitor_name": "Татьяна",
+      "visitor_age": 49,
+      "living": "season",
+      "visit_type": "complaint_no_show",
+      "street": "Полевая",
+      "plot": 163,
+      "phone": "+7 921 352-50-13",
+      "ticket_id": "4419",
+      "slot": "в четверг после обеда",
+      "ref_name": "Зоя Ивановна",
+      "ref_street": "Тихий проезд",
+      "ref_plot": 45,
+      "planted_errors": [],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "churn_risk",
+      "expected_steps": {
+        "greeting": {
+          "status": "missed",
+          "evidence": []
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            16,
+            17
+          ]
+        }
+      },
+      "turns_count": 19
+    }
+  ]
+}

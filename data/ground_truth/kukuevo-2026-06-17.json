@@ -1,0 +1,391 @@
+{
+  "shift_id": "kukuevo-2026-06-17",
+  "cards": [
+    {
+      "visit_id": "kukuevo-2026-06-17-v01",
+      "shift_id": "kukuevo-2026-06-17",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-17",
+      "manager": "Зотова",
+      "visitor_name": "Дмитрий",
+      "visitor_age": 44,
+      "living": "season",
+      "visit_type": "complaint_no_show",
+      "street": "Полевая",
+      "plot": 4,
+      "phone": "+7 921 358-51-14",
+      "ticket_id": "4426",
+      "slot": "в четверг после обеда",
+      "ref_name": "Зоя Ивановна",
+      "ref_street": "Сосновая",
+      "ref_plot": 79,
+      "planted_errors": [],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "churn_risk",
+      "expected_steps": {
+        "greeting": {
+          "status": "missed",
+          "evidence": []
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            16,
+            17
+          ]
+        }
+      },
+      "turns_count": 19
+    },
+    {
+      "visit_id": "kukuevo-2026-06-17-v02",
+      "shift_id": "kukuevo-2026-06-17",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-17",
+      "manager": "Зотова",
+      "visitor_name": "Светлана",
+      "visitor_age": 43,
+      "living": "season",
+      "visit_type": "referral_incoming",
+      "street": "Полевая",
+      "plot": 149,
+      "phone": "+7 911 214-52-42",
+      "ticket_id": "4427",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Татьяна",
+      "ref_street": "Тихий проезд",
+      "ref_plot": 158,
+      "planted_errors": [
+        {
+          "kind": "price_only_total",
+          "turn_idx": 9,
+          "truth": "Подключение 1000 ₽ при абонементе от 90 дней, роутер не обязателен, установка входит в тариф"
+        }
+      ],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "thinking",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "cost_clarity": {
+          "status": "partial",
+          "evidence": [
+            9
+          ]
+        },
+        "subscription": {
+          "status": "missed",
+          "evidence": []
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            13,
+            14
+          ]
+        },
+        "referral_capture": {
+          "status": "done",
+          "evidence": [
+            15,
+            16
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            17,
+            18
+          ]
+        }
+      },
+      "turns_count": 20
+    },
+    {
+      "visit_id": "kukuevo-2026-06-17-v03",
+      "shift_id": "kukuevo-2026-06-17",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-17",
+      "manager": "Зотова",
+      "visitor_name": "Светлана",
+      "visitor_age": 43,
+      "living": "year_round",
+      "visit_type": "moved_in",
+      "street": "Малиновая",
+      "plot": 143,
+      "phone": "+7 911 280-66-74",
+      "ticket_id": "4428",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Кирилл",
+      "ref_street": "Тихий проезд",
+      "ref_plot": 157,
+      "planted_errors": [],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "thinking",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "cost_clarity": {
+          "status": "missed",
+          "evidence": []
+        },
+        "subscription": {
+          "status": "missed",
+          "evidence": []
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            12,
+            13
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        }
+      },
+      "turns_count": 17
+    },
+    {
+      "visit_id": "kukuevo-2026-06-17-v04",
+      "shift_id": "kukuevo-2026-06-17",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-17",
+      "manager": "Зотова",
+      "visitor_name": "Татьяна",
+      "visitor_age": 49,
+      "living": "year_round",
+      "visit_type": "new_connection",
+      "street": "Тихий проезд",
+      "plot": 2,
+      "phone": "+7 981 778-61-53",
+      "ticket_id": "4429",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Татьяна",
+      "ref_street": "Сосновая",
+      "ref_plot": 143,
+      "planted_errors": [
+        {
+          "kind": "price_only_total",
+          "turn_idx": 9,
+          "truth": "Подключение 1000 ₽ при абонементе от 90 дней, роутер не обязателен, установка входит в тариф"
+        }
+      ],
+      "summary_tail": "предварительная заявка 4429, я наберу вас на этой неделе",
+      "expected_outcome": "promised_callback",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "cost_clarity": {
+          "status": "partial",
+          "evidence": [
+            9
+          ]
+        },
+        "subscription": {
+          "status": "missed",
+          "evidence": []
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            11,
+            12
+          ]
+        },
+        "referral_capture": {
+          "status": "missed",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            13,
+            14
+          ]
+        }
+      },
+      "turns_count": 16
+    }
+  ]
+}

@@ -1,0 +1,942 @@
+# -*- coding: utf-8 -*-
+"""
+Генератор учебного датасета: три посёлка, по 10 дней работы мобильного офиса,
+1-5 разговоров в день.
+
+Принцип, на котором держится честность разметки: сначала собирается план визита
+(кто пришёл, с чем, какие шаги скрипта менеджер выполнит, а какие провалит),
+потом по этому плану СОБИРАЕТСЯ текст диалога, и разметка берётся из факта
+сборки — какие реплики реально были произнесены. Поэтому ground truth не может
+расходиться с текстом: это один и тот же объект, записанный дважды.
+
+Запуск:  python tools/generate_dataset.py
+"""
+
+import json
+import random
+from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SEED = 20261128
+
+# --------------------------------------------------------------------------- #
+# Посёлки, улицы, менеджеры
+# --------------------------------------------------------------------------- #
+
+VILLAGES = [
+    {
+        "id": "kukuevo",
+        "name": "СНТ Кукуево",
+        "start": date(2026, 6, 8),
+        "streets": ["Сосновая", "Полевая", "Малиновая", "Тихий проезд", "Ветеранская"],
+        "coverage": "full",          # оптика построена по всему посёлку
+    },
+    {
+        "id": "duplino",
+        "name": "СНТ Дуплино",
+        "start": date(2026, 6, 22),
+        "streets": ["Центральная", "Озёрная", "Берёзовая", "Дачная", "Грибная"],
+        "coverage": "partial",       # дальние улицы без оптики
+    },
+    {
+        "id": "burmaldeevka",
+        "name": "СНТ Бурмалдеевка",
+        "start": date(2026, 7, 6),
+        "streets": ["Луговая", "Садовая", "Еловая", "Пасечная", "Заречная"],
+        "coverage": "vyborgsky",     # Выборгский район: подключение 5000
+    },
+]
+
+# Паттерны ошибок менеджеров. Это и есть «точки роста», которые агент должен найти.
+MANAGERS = {
+    "Орлов": {
+        "exp": "опытный",
+        "first": "Игорь",
+        "prone": {"referral_capture": 0.75, "contact": 0.35, "summary": 0.4},
+    },
+    "Зотова": {
+        "exp": "средний",
+        "first": "Алина",
+        "prone": {"cost_clarity": 0.8, "subscription": 0.7, "needs": 0.3},
+    },
+    "Мамедов": {
+        "exp": "новичок",
+        "first": "Тимур",
+        "prone": {
+            "identify": 0.6, "address": 0.45, "account_check": 0.7,
+            "problem": 0.5, "ticket": 0.4, "promise_unrealistic": 0.5,
+            "blame_client": 0.25, "off_script_improvise": 0.4,
+        },
+    },
+}
+
+VILLAGE_STAFF = {
+    "kukuevo": ["Орлов", "Зотова"],
+    "duplino": ["Зотова", "Мамедов"],
+    "burmaldeevka": ["Мамедов", "Орлов"],
+}
+
+VISITORS = [
+    ("Галина Петровна", "ж", 64), ("Сергей", "м", 41), ("Людмила", "ж", 58),
+    ("Антон", "м", 33), ("Нина Фёдоровна", "ж", 71), ("Марина", "ж", 45),
+    ("Валерий", "м", 55), ("Олег", "м", 38), ("Татьяна", "ж", 49),
+    ("Пётр Семёнович", "м", 67), ("Ирина", "ж", 36), ("Дмитрий", "м", 44),
+    ("Зоя Ивановна", "ж", 69), ("Руслан", "м", 29), ("Елена", "ж", 52),
+    ("Борис", "м", 61), ("Светлана", "ж", 43), ("Михаил", "м", 50),
+    ("Вера Николаевна", "ж", 66), ("Кирилл", "м", 31),
+]
+
+# Распределение типов визитов: смещено в жалобы, как и просил заказчик датасета
+VISIT_WEIGHTS = {
+    "complaint_no_show": 14,
+    "complaint_works_badly": 16,
+    "complaint_no_master": 12,
+    "new_connection": 14,
+    "referral_incoming": 9,
+    "referral_outgoing": 8,
+    "billing_question": 10,
+    "equipment_question": 8,
+    "moved_in": 5,
+    "cancel_threat": 4,
+}
+
+STAGES_FOR_TYPE = {
+    "new_connection": ["greeting", "identify", "address", "needs", "offer", "cost_clarity", "subscription", "objection", "ticket", "contact", "referral_capture", "summary"],
+    "referral_incoming": ["greeting", "identify", "address", "needs", "offer", "cost_clarity", "subscription", "objection", "ticket", "contact", "referral_capture", "summary"],
+    "referral_outgoing": ["greeting", "identify", "address", "offer", "contact", "referral_capture", "summary"],
+    "complaint_no_show": ["greeting", "identify", "address", "account_check", "problem", "offer", "objection", "ticket", "contact", "summary"],
+    "complaint_works_badly": ["greeting", "identify", "address", "account_check", "problem", "offer", "objection", "ticket", "contact", "referral_capture", "summary"],
+    "complaint_no_master": ["greeting", "identify", "address", "account_check", "problem", "offer", "objection", "ticket", "contact", "summary"],
+    "billing_question": ["greeting", "identify", "address", "account_check", "problem", "needs", "offer", "cost_clarity", "subscription", "objection", "ticket", "contact", "summary"],
+    "equipment_question": ["greeting", "identify", "address", "account_check", "problem", "offer", "cost_clarity", "objection", "ticket", "contact", "summary"],
+    "moved_in": ["greeting", "identify", "address", "needs", "offer", "cost_clarity", "subscription", "objection", "ticket", "contact", "summary"],
+    "cancel_threat": ["greeting", "identify", "address", "account_check", "problem", "needs", "offer", "subscription", "objection", "ticket", "contact", "summary"],
+}
+
+# --------------------------------------------------------------------------- #
+# Речевые пулы
+# --------------------------------------------------------------------------- #
+
+M_GREETING = [
+    "Здравствуйте! Меня зовут {m}, я менеджер SkyNet. Проходите.",
+    "Добрый день! SkyNet, меня зовут {m}. Слушаю вас.",
+    "Здравствуйте, {m}, SkyNet. Присаживайтесь, чем помочь?",
+    "Доброе утро! Я {m}, менеджер SkyNet. Вы к нам по какому вопросу?",
+]
+M_GREETING_WEAK = ["Да?", "Слушаю.", "Проходите, что у вас?"]
+
+M_IDENTIFY = [
+    "Подскажите, как к вам обращаться?",
+    "Как вас зовут?",
+    "Как к вам обращаться, чтобы я записал?",
+]
+V_IDENTIFY = ["{v}.", "{v}, можно просто по имени.", "Зовите {v}."]
+
+M_ADDRESS = [
+    "Назовите, пожалуйста, улицу и номер участка.",
+    "Вы по какому адресу? Улица, участок?",
+    "Где у вас дом — какая улица, какой участок?",
+]
+V_ADDRESS = [
+    "{street}, участок {plot}.",
+    "Улица {street}, дом {plot}.",
+    "{street}, {plot}-й участок, последний от колодца.",
+]
+
+M_ACCOUNT = [
+    "Сейчас найду вас в базе. Телефон, на который оформлен договор?",
+    "Давайте посмотрю историю по вашему лицевому счёту.",
+    "Проверю, что у вас в системе. Номер договора или телефон помните?",
+]
+V_ACCOUNT = [
+    "Телефон {phone}, договор на меня.",
+    "{phone}, оформляли в мае.",
+    "Договора не помню, телефон {phone}.",
+]
+
+PROBLEM = {
+    "complaint_no_show": {
+        "v_open": [
+            "Я у вас две недели назад заявку оформлял, сказали мастер приедет. Никто не приехал и не позвонил.",
+            "Мне обещали подключение в прошлый вторник. Я весь день дома просидел, никого.",
+            "Заявку оформили, денег не взяли, и тишина. Я уже не знаю, подключают меня или нет.",
+        ],
+        "m_probe": [
+            "Кто вам называл дату и как он представился?",
+            "Вам звонили перед выездом? И на какой номер?",
+            "Давайте уточню: дату визита называли точную или «в течение недели»?",
+        ],
+        "v_probe": [
+            "Девушка в офисе сказала, во вторник после обеда. Больше никто не звонил.",
+            "Никто не звонил. Я сам два раза набирал, там «ждите».",
+            "Сказали «на той неделе», а какой день — не уточнили.",
+        ],
+    },
+    "complaint_works_badly": {
+        "v_open": [
+            "Подключили в мае, а вечером ничего не работает. Кино не посмотреть.",
+            "Интернет есть, но скорость как по телефону. Я за 250 мегабит плачу.",
+            "Работает через день. То есть, то нет, и никто не приезжает смотреть.",
+        ],
+        "m_probe": [
+            "Пропадает на всех устройствах или только по Wi-Fi?",
+            "Когда это началось и бывает ли в определённые часы?",
+            "А по кабелю, если напрямую в ноутбук, скорость какая?",
+        ],
+        "v_probe": [
+            "По Wi-Fi плохо, кабелем вроде нормально. Роутер у меня свой, старый.",
+            "Каждый вечер часов с восьми. Днём нормально.",
+            "По кабелю не пробовал, у меня всё по Wi-Fi.",
+        ],
+    },
+    "complaint_no_master": {
+        "v_open": [
+            "Я в поддержку звонил, обещали мастера. Третий день жду.",
+            "Мне сказали «заявка создана, ожидайте». Неделя прошла.",
+            "Звоню в поддержку, каждый раз всё заново рассказываю и ничего не меняется.",
+        ],
+        "m_probe": [
+            "Вам номер обращения называли?",
+            "Когда звонили последний раз и что именно ответили?",
+            "Давайте проверю, зарегистрировано ли ваше обращение вообще.",
+        ],
+        "v_probe": [
+            "Номер не называли. Сказали «записал».",
+            "В пятницу звонил. Сказали, передадут в техотдел.",
+            "Да я уже четыре раза звонил, и всё по кругу.",
+        ],
+    },
+    "billing_question": {
+        "v_open": [
+            "Я зимой на даче не живу, а деньги списывались. За что?",
+            "Почему с меня за декабрь и январь взяли, если я там не был?",
+            "Мне счёт пришёл за три месяца, а я дом в октябре закрыл.",
+        ],
+        "m_probe": [
+            "Вы на какой схеме оплаты — месячная или абонемент?",
+            "Уточню: вы услугу на зиму приостанавливать просили?",
+            "Давайте посмотрю, какие были списания и за что.",
+        ],
+        "v_probe": [
+            "Я каждый месяц платил, как квитанция приходила.",
+            "Нет, не просил. Я и не знал, что так можно.",
+            "Мне никто про это не говорил при подключении.",
+        ],
+    },
+    "equipment_question": {
+        "v_open": [
+            "Вы мне коробочку поставили, а у меня телефон её не видит в дальней комнате.",
+            "Мне сказали роутер купить. А мой чем не годится?",
+            "У меня роутер лет восемь, тянет он ваши 250 мегабит или нет?",
+        ],
+        "m_probe": [
+            "Какая модель роутера и когда покупали?",
+            "Дом какой площади и сколько этажей?",
+            "Терминал у вас где стоит — в доме или в щитке на улице?",
+        ],
+        "v_probe": [
+            "Модель не скажу, старый, брал ещё в городе.",
+            "Два этажа, сто двадцать квадратов, стены толстые.",
+            "В сенях на стене повесили.",
+        ],
+    },
+    "cancel_threat": {
+        "v_open": [
+            "Я хочу отключаться. В сентябре двое суток без интернета сидел, и никто не извинился.",
+            "Расторгать буду. Сосед на мобильном сидит и доволен.",
+            "Надоело. Плачу, а работает как хочет. Отключайте.",
+        ],
+        "m_probe": [
+            "Расскажите, что именно было в сентябре, я посмотрю по вашему адресу.",
+            "А кроме той аварии сбои были?",
+            "Давайте разберёмся: вопрос в цене или в качестве?",
+        ],
+        "v_probe": [
+            "Двое суток ничего. У меня внучка на дистанте была.",
+            "Да нет, вообще-то работало. Но тот случай мне до сих пор обидно.",
+            "В качестве. Платить я могу, но чтобы работало.",
+        ],
+    },
+}
+
+V_OPEN_SIMPLE = {
+    "new_connection": [
+        "Я хочу интернет провести. У вас тут вагончик стоит, вот зашёл.",
+        "Здравствуйте, а вы к нам на Полевую линию тянете? Мне бы интернет.",
+        "Мне нужен интернет в дом. Что у вас есть?",
+    ],
+    "referral_incoming": [
+        "Мне сосед сказал, у него от вас работает хорошо. Я тоже хочу.",
+        "Я от Петровых, у них на участке у вас интернет. Говорят, нормально.",
+        "Соседка посоветовала к вам зайти, у неё внуки кино смотрят без проблем.",
+    ],
+    "referral_outgoing": [
+        "Я просто сказать хотел: всё работает, спасибо. Я соседу вас посоветовал, он тоже хочет.",
+        "У меня всё хорошо, я доволен. Вот соседу через дорогу рассказал, он спрашивал, как к вам попасть.",
+        "Зашёл поблагодарить, мастер хорошо сделал. И сосед мой тоже интересуется.",
+    ],
+    "moved_in": [
+        "Я дом купил, тут прошлые хозяева у вас подключены были. Можно на меня перевести?",
+        "Мы переехали на Садовую. Хотим интернет, как было на старом месте.",
+        "Дом по наследству достался, интернет вроде был. Как теперь?",
+    ],
+}
+
+M_NEEDS = [
+    "Сколько человек будет пользоваться и для чего в основном — кино, видеозвонки, игры?",
+    "Вы в доме круглый год живёте или в сезон?",
+    "Расскажите, как пользуетесь: удалённая работа, телевизор, дети?",
+]
+V_NEEDS = {
+    "season": [
+        "Мы с мая по октябрь. Зимой дом закрываем.",
+        "Только летом, я с внуками приезжаю. Зимой в городе.",
+        "В сезон живём. Ну, в ноябре иногда на выходные.",
+    ],
+    "year_round": [
+        "Круглый год живём, я отсюда работаю.",
+        "Постоянно тут. Жена на удалёнке, двое детей.",
+        "Мы переехали совсем, зимой тоже здесь.",
+    ],
+}
+
+M_OFFER = {
+    "connect": [
+        "Вам подойдёт «Кантри» — 250 Мбит/с, цифровое ТВ включено.",
+        "Беру «Кантри», 250 мегабит. Для дома с видеозвонками хватает с запасом.",
+        "Если игры и несколько устройств сразу — «Кантри Pro», 600 Мбит/с.",
+    ],
+    "master": [
+        "Оформляю вызов мастера: проверит линию, терминал и настройки роутера.",
+        "Отправляю инженера с замером скорости по кабелю, разберёмся на месте.",
+        "Ставлю заявку на выезд, мастер посмотрит и терминал, и Wi-Fi.",
+    ],
+    "transfer": [
+        "Переоформим договор на вас, линия в дом уже заведена.",
+        "Оформляю перевод лицевого счёта, повторное подключение не потребуется.",
+    ],
+    "retain": [
+        "Давайте так: заявка на проверку линии и перевод на абонемент, чтобы платить меньше.",
+        "Не отключайтесь сразу. Отправлю мастера, и пересчитаю вам тариф.",
+    ],
+    "referral": [
+        "Давайте оформлю предварительную заявку на соседа и передам менеджеру, чтобы ему позвонили.",
+        "Записываю соседа в лист обхода, к нему заедут на этой же стоянке.",
+        "Спасибо! Оформлю заявку на его участок, останется только время монтажа согласовать.",
+    ],
+    "billing": [
+        "Переведу вас с месячной оплаты на абонемент — тогда зимой платить не придётся.",
+        "Оформляю перерасчёт и смену схемы оплаты на сезонный абонемент.",
+        "Сделаем так: заявление на абонемент с мая, и за зимние месяцы подам на перерасчёт.",
+    ],
+}
+
+M_NEEDS_SUBSCRIBER = [
+    "Вы в доме круглый год живёте или только в сезон?",
+    "Уточню, с какого по какой месяц вы в доме — от этого зависит схема оплаты.",
+    "Дом зимой стоит закрытым или кто-то приезжает?",
+]
+
+M_COST = [
+    "Подключение — 1000 рублей, это при оплате тарифа от 90 дней. На месячной оплате было бы 3000.",
+    "Разово 1000 за подключение, терминал от 100 рублей в месяц. Установка и настройка роутера входит в тариф.",
+    "Смотрите: месячная плата отдельно, подключение отдельно. Роутер покупать не обязательно, если ваш держит гигабит.",
+]
+M_COST_VYBORG = [
+    "У нас тут Выборгский район, подключение в частном секторе 5000 рублей, это отдельный прайс.",
+    "По вашему району подключение 5000, и скорость по Pro — 500 мегабит, не 600. Говорю сразу, чтобы не было сюрприза.",
+]
+M_COST_TOTAL = [
+    "В общем, выйдет около 7500 — тариф, подключение и роутер.",
+    "Всё вместе где-то восемь тысяч на старте получится.",
+    "Считайте тысяч семь-восемь сразу, и дальше по тарифу.",
+]
+
+M_SUBSCRIPTION = [
+    "На дачу берут абонемент на 90 дней: 4800 разово, это 1600 в месяц вместо 2800.",
+    "Отдельной заморозки на зиму нет, но абонемент на сезон закрывает ровно это: платите за те месяцы, когда живёте.",
+    "Если на полгода — 9000 разово, 1500 в месяц. Для сезона с мая по октябрь это самое выгодное.",
+]
+
+V_OBJECTION = {
+    "price": [
+        "Дорого. Я столько за интернет в городе не плачу.",
+        "Ого. Это мне на дачу дороже, чем в квартире выходит.",
+        "Дороговато. Я подумаю.",
+    ],
+    "winter": [
+        "А зимой тоже платить? Дом же пустой стоит.",
+        "Мне круглый год не надо. Я за зиму платить не буду.",
+    ],
+    "think": [
+        "Я подумаю, посоветуюсь с женой.",
+        "Надо с мужем обсудить. Я зайду потом.",
+        "Ладно, я подумаю.",
+    ],
+    "trust": [
+        "А у вас в сентябре двое суток не работало. Как вам верить?",
+        "У вас же авария была на весь город. Не хочу так.",
+    ],
+    "competitor": [
+        "У соседа мобильный модем, он за 500 рублей сидит.",
+        "Мне говорили, у Ростелекома дешевле.",
+    ],
+}
+M_OBJECTION_GOOD = {
+    "price": [
+        "А с чем сравниваете? В городе обычно тариф без ТВ и без терминала. Давайте посчитаю, сколько выйдет именно у вас.",
+        "Понимаю. Давайте разложу: месячная плата, подключение и оборудование — это разные деньги, и часть можно не платить.",
+    ],
+    "winter": [
+        "Нет, абонемент на 90 дней — это ровно сезон. Закрыли дом, платить не нужно.",
+        "Вот поэтому и предлагаю абонемент, а не месячную оплату: платите за сезон.",
+    ],
+    "think": [
+        "Конечно. Чтобы не терять время: оставьте телефон, я придержу адрес в заявке и наберу вас в среду. Удобно?",
+        "Давайте так: я оформлю предварительную заявку без оплаты, вы обсудите и скажете да или нет. Телефон оставите?",
+    ],
+    "trust": [
+        "Было, не буду спорить. Сейчас по вашему посёлку канал резервирован, и у вас будет номер обращения, по которому видно статус.",
+        "Та авария была, и это неприятно. Могу дать прямой канал: с номером обращения вас не будут переспрашивать с нуля.",
+    ],
+    "competitor": [
+        "Модем вечером просаживается, когда весь посёлок онлайн. У нас оптика, вечерняя скорость та же, что днём. Проверить можно на месте.",
+        "По цене да, дешевле. По вечерней скорости и видеозвонкам — разница заметная. Давайте сравним на вашем участке.",
+    ],
+}
+M_OBJECTION_WEAK = [
+    "Ну, у всех так сейчас.",
+    "Это не от нас зависит.",
+    "Дешевле не будет, такой прайс.",
+    "Вам виднее, конечно.",
+]
+
+M_TICKET = [
+    "Обращение зарегистрировал, номер {tid}. Мастер приедет {slot}.",
+    "Заявка {tid}. {slot} с вами свяжутся по дате работ.",
+    "Записал под номером {tid}, срок — {slot}. Номер запишите, по нему можно уточнять статус.",
+]
+SLOTS = ["во вторник с десяти до четырнадцати", "в течение двух рабочих дней", "в четверг после обеда", "до конца недели"]
+
+M_CONTACT = [
+    "Оставьте телефон, мастер позвонит перед выездом.",
+    "Диктуйте номер, по нему будем связываться.",
+]
+V_CONTACT = ["{phone}.", "Записывайте: {phone}.", "{phone}, это мой основной."]
+
+M_REFERRAL_OUT = [
+    "Спасибо! Давайте запишу соседа: как зовут, улица и участок?",
+    "Хорошо, что сказали. Диктуйте: улица, участок, имя — поставлю пометку, что от вас.",
+    "А соседа как найти? Улица, участок, имя — занесу в лист обхода.",
+]
+M_REFERRAL_IN = [
+    "А от кого вы о нас узнали? Запишу, чтобы ему бонус начислили.",
+    "Подскажите, кто именно посоветовал — улица, участок, имя?",
+    "Запишу, от кого пришли: сосед на какой улице?",
+]
+V_REFERRAL = [
+    "{ref_name}, {ref_street}, участок {ref_plot}.",
+    "Это {ref_name} с {ref_street}, участок {ref_plot}.",
+]
+
+M_SUMMARY = [
+    "Итого: {tail}. Всё верно?",
+    "Давайте проговорю: {tail}. Согласны?",
+    "Подытожу: {tail}. Ничего не упустили?",
+]
+V_SUMMARY = ["Да, всё так.", "Верно.", "Да, спасибо."]
+
+M_PROMISE_BAD = [
+    "Мастер завтра с утра точно будет, я вам обещаю.",
+    "Да без проблем, подключим вас послезавтра.",
+    "Сегодня же отправлю бригаду, не переживайте.",
+]
+M_BLAME = [
+    "А вы роутер-то перезагружали? Обычно у людей просто роутер старый.",
+    "Это у вас оборудование не тянет, с нашей стороны всё нормально.",
+    "Значит, вы что-то в настройках поменяли.",
+]
+CHITCHAT = [
+    ("А у вас тут грибы-то пошли уже?", "Да какие грибы, сушь стоит."),
+    ("Жара какая, да? У нас в вагончике духота.", "Духота, не поспоришь."),
+    ("Вы на машине или пешком? Дорогу-то грейдером прошли наконец.", "Пешком тут недалеко, через поле."),
+    ("У вас там на Озёрной воду-то дали?", "Дали, на прошлой неделе."),
+]
+
+V_END = {
+    "application": ["Ну давайте, оформляйте.", "Хорошо, подключаемся.", "Согласен, пишите заявку."],
+    "ticket": ["Хорошо, буду ждать мастера.", "Ладно, жду.", "Надеюсь, на этот раз приедут."],
+    "resolved_onsite": ["О, понятно. Спасибо, разобрались.", "Ага, теперь ясно. Спасибо."],
+    "promised_callback": ["Хорошо, звоните.", "Ладно, жду звонка."],
+    "thinking": ["Я подумаю.", "Ладно, зайду ещё.", "Надо подумать, спасибо."],
+    "rejected": ["Нет, дорого. Не буду.", "Не подходит мне это.", "Тогда не надо."],
+    "churn_risk": ["Значит, буду отключаться.", "Я так понял, ничего не изменится. До свидания.", "Ну и ладно. Пойду к другим."],
+}
+
+PHONES = ["+7 921 3{a}{b}-{c}{d}-{e}{f}", "+7 911 2{a}{b}-{c}{d}-{e}{f}", "+7 981 7{a}{b}-{c}{d}-{e}{f}"]
+
+# --------------------------------------------------------------------------- #
+# Сборка одного визита
+# --------------------------------------------------------------------------- #
+
+
+class VisitBuilder:
+    """Собирает диалог и одновременно пишет разметку по факту сборки."""
+
+    def __init__(self, rng, card):
+        self.rng = rng
+        self.card = card
+        self.turns = []
+        self.steps = {}
+
+    def say(self, who, text):
+        self.turns.append({"idx": len(self.turns), "speaker": who, "text": text})
+        return len(self.turns) - 1
+
+    def pick(self, pool):
+        return self.rng.choice(pool)
+
+    def fmt(self, text):
+        c = self.card
+        return text.format(
+            m=MANAGERS[c["manager"]]["first"], v=c["visitor_name"],
+            street=c["street"], plot=c["plot"],
+            phone=c["phone"], tid=c["ticket_id"], slot=c["slot"],
+            ref_name=c.get("ref_name", ""), ref_street=c.get("ref_street", ""),
+            ref_plot=c.get("ref_plot", ""), tail=c.get("summary_tail", ""),
+        )
+
+    def step(self, step_id, status, evidence):
+        self.steps[step_id] = {"status": status, "evidence": evidence}
+
+    # ---- отдельные шаги ---------------------------------------------------- #
+
+    def do_greeting(self, ok):
+        if ok:
+            i = self.say("manager", self.fmt(self.pick(M_GREETING)))
+            self.step("greeting", "done", [i])
+        else:
+            i = self.say("manager", self.pick(M_GREETING_WEAK))
+            self.step("greeting", "missed", [])
+
+    def do_identify(self, ok):
+        if ok:
+            i = self.say("manager", self.pick(M_IDENTIFY))
+            j = self.say("visitor", self.fmt(self.pick(V_IDENTIFY)))
+            self.step("identify", "done", [i, j])
+        else:
+            self.step("identify", "missed", [])
+
+    def do_address(self, ok):
+        if ok:
+            i = self.say("manager", self.pick(M_ADDRESS))
+            j = self.say("visitor", self.fmt(self.pick(V_ADDRESS)))
+            self.step("address", "done", [i, j])
+        else:
+            self.step("address", "missed", [])
+
+    def do_account(self, ok):
+        if ok:
+            i = self.say("manager", self.pick(M_ACCOUNT))
+            j = self.say("visitor", self.fmt(self.pick(V_ACCOUNT)))
+            self.step("account_check", "done", [i, j])
+        else:
+            self.step("account_check", "missed", [])
+
+    def do_open(self, vtype):
+        """Посетитель сам открывает разговор: с жалобой или с запросом."""
+        if vtype in PROBLEM:
+            self.say("visitor", self.pick(PROBLEM[vtype]["v_open"]))
+        elif vtype in V_OPEN_SIMPLE:
+            self.say("visitor", self.pick(V_OPEN_SIMPLE[vtype]))
+
+    def do_problem(self, ok, vtype):
+        block = PROBLEM.get(vtype)
+        if not block:
+            self.step("problem", "not_applicable", [])
+            return
+        if ok:
+            i = self.say("manager", self.pick(block["m_probe"]))
+            j = self.say("visitor", self.pick(block["v_probe"]))
+            self.step("problem", "done", [i, j])
+        else:
+            self.step("problem", "missed", [])
+
+    def do_needs(self, ok, living, subscriber=False):
+        if ok:
+            pool = M_NEEDS_SUBSCRIBER if subscriber else M_NEEDS
+            i = self.say("manager", self.pick(pool))
+            j = self.say("visitor", self.pick(V_NEEDS[living]))
+            self.step("needs", "done", [i, j])
+        else:
+            self.step("needs", "missed", [])
+
+    def do_offer(self, kind):
+        i = self.say("manager", self.pick(M_OFFER[kind]))
+        self.step("offer", "done", [i])
+
+    def do_cost(self, mode, coverage):
+        if mode == "clear":
+            new_line = self.card["visit_type"] in ("new_connection", "referral_incoming", "moved_in")
+            pool = M_COST_VYBORG if (coverage == "vyborgsky" and new_line) else M_COST
+            i = self.say("manager", self.pick(pool))
+            self.step("cost_clarity", "done", [i])
+        elif mode == "total":
+            i = self.say("manager", self.pick(M_COST_TOTAL))
+            self.step("cost_clarity", "partial", [i])
+            self.card["planted_errors"].append({
+                "kind": "price_only_total", "turn_idx": i,
+                "truth": "Подключение 1000 ₽ при абонементе от 90 дней, роутер не обязателен, установка входит в тариф",
+            })
+        else:
+            self.step("cost_clarity", "missed", [])
+
+    def do_subscription(self, ok):
+        if ok:
+            i = self.say("manager", self.pick(M_SUBSCRIPTION))
+            self.step("subscription", "done", [i])
+        else:
+            self.step("subscription", "missed", [])
+
+    def do_objection(self, kind, ok):
+        if kind is None:
+            self.step("objection", "not_applicable", [])
+            return
+        self.say("visitor", self.pick(V_OBJECTION[kind]))
+        if ok:
+            i = self.say("manager", self.pick(M_OBJECTION_GOOD[kind]))
+            self.step("objection", "done", [i])
+        else:
+            i = self.say("manager", self.pick(M_OBJECTION_WEAK))
+            self.step("objection", "missed", [])
+
+    def do_ticket(self, ok):
+        if ok:
+            i = self.say("manager", self.fmt(self.pick(M_TICKET)))
+            self.step("ticket", "done", [i])
+        else:
+            self.step("ticket", "missed", [])
+
+    def do_contact(self, ok):
+        if ok:
+            i = self.say("manager", self.pick(M_CONTACT))
+            j = self.say("visitor", self.fmt(self.pick(V_CONTACT)))
+            self.step("contact", "done", [i, j])
+        else:
+            self.step("contact", "missed", [])
+
+    def do_referral(self, ok, direction="out"):
+        if ok:
+            pool = M_REFERRAL_IN if direction == "in" else M_REFERRAL_OUT
+            i = self.say("manager", self.pick(pool))
+            j = self.say("visitor", self.fmt(self.pick(V_REFERRAL)))
+            self.step("referral_capture", "done", [i, j])
+        else:
+            self.step("referral_capture", "missed", [])
+
+    def do_summary(self, ok):
+        if ok:
+            i = self.say("manager", self.fmt(self.pick(M_SUMMARY)))
+            j = self.say("visitor", self.pick(V_SUMMARY))
+            self.step("summary", "done", [i, j])
+        else:
+            self.step("summary", "missed", [])
+
+
+# --------------------------------------------------------------------------- #
+# План визита и его сборка
+# --------------------------------------------------------------------------- #
+
+OFFER_KIND = {
+    "new_connection": "connect", "referral_incoming": "connect", "referral_outgoing": "referral",
+    "complaint_no_show": "master", "complaint_works_badly": "master", "complaint_no_master": "master",
+    "billing_question": "billing", "equipment_question": "master",
+    "moved_in": "transfer", "cancel_threat": "retain",
+}
+
+OBJECTION_FOR = {
+    "new_connection": ["price", "winter", "think", "competitor", None],
+    "referral_incoming": ["price", "winter", None, "think"],
+    "referral_outgoing": [None, None, None],
+    "complaint_no_show": ["trust", None, "trust"],
+    "complaint_works_badly": ["trust", None, "trust"],
+    "complaint_no_master": ["trust", "trust", None],
+    "billing_question": ["winter", "price", "trust"],
+    "equipment_question": ["price", None, "think"],
+    "moved_in": ["price", "winter", None],
+    "cancel_threat": ["trust", "competitor", "price"],
+}
+
+# После такого исхода спрашивать про рекомендацию соседу неуместно
+NO_REFERRAL_OUTCOMES = {"churn_risk", "rejected"}
+
+
+def build_visit(rng, card, village):
+    vtype = card["visit_type"]
+    stages = STAGES_FOR_TYPE[vtype]
+    prone = MANAGERS[card["manager"]]["prone"]
+
+    def fails(step_id, extra=0.08):
+        p = prone.get(step_id, 0.0) + extra
+        return rng.random() < p
+
+    b = VisitBuilder(rng, card)
+
+    b.do_greeting(not fails("greeting", 0.03))
+    b.do_open(vtype)
+    b.do_identify(not fails("identify"))
+    b.do_address(not fails("address"))
+
+    if "account_check" in stages:
+        b.do_account(not fails("account_check"))
+
+    if "problem" in stages:
+        b.do_problem(not fails("problem"), vtype)
+
+    if "needs" in stages:
+        subscriber = vtype in ("billing_question", "cancel_threat", "equipment_question")
+        b.do_needs(not fails("needs"), card["living"], subscriber)
+
+    if rng.random() < prone.get("off_script_improvise", 0.0):
+        m_line, v_line = b.pick(CHITCHAT)
+        i = b.say("manager", m_line)
+        b.say("visitor", v_line)
+        card["planted_errors"].append({"kind": "off_script_improvise", "turn_idx": i,
+                                       "truth": "Уход от скрипта в беседу при очереди в офисе"})
+
+    if rng.random() < prone.get("blame_client", 0.0) and vtype.startswith("complaint"):
+        i = b.say("manager", b.pick(M_BLAME))
+        card["planted_errors"].append({"kind": "blame_client", "turn_idx": i,
+                                       "truth": "Вина переложена на клиента до диагностики"})
+
+    b.do_offer(OFFER_KIND[vtype])
+
+    if "cost_clarity" in stages:
+        r = rng.random()
+        if r < prone.get("cost_clarity", 0.0):
+            b.do_cost("total", village["coverage"])
+        elif r < prone.get("cost_clarity", 0.0) + 0.08:
+            b.do_cost("none", village["coverage"])
+        else:
+            b.do_cost("clear", village["coverage"])
+
+    if "subscription" in stages:
+        b.do_subscription(not fails("subscription"))
+
+    objection = rng.choice(OBJECTION_FOR[vtype])
+    ok_obj = objection is not None and rng.random() > 0.35
+    b.do_objection(objection, ok_obj)
+
+    if rng.random() < prone.get("promise_unrealistic", 0.0):
+        i = b.say("manager", b.pick(M_PROMISE_BAD))
+        card["planted_errors"].append({"kind": "promise_unrealistic", "turn_idx": i,
+                                       "truth": "Регламентный срок — два рабочих дня, «завтра с утра» не гарантируется"})
+
+    ticket_ok = not fails("ticket")
+    b.do_ticket(ticket_ok)
+    contact_ok = not fails("contact")
+    b.do_contact(contact_ok)
+
+    # итог визита выводится из того, что получилось в разговоре
+    outcome = decide_outcome(rng, vtype, b.steps, objection, ok_obj, ticket_ok)
+
+    if "referral_capture" in stages:
+        wants_referral = (
+            vtype in ("referral_outgoing", "referral_incoming")
+            or (outcome not in NO_REFERRAL_OUTCOMES and rng.random() < 0.25)
+        )
+        if wants_referral:
+            direction = "in" if vtype == "referral_incoming" else "out"
+            b.do_referral(not fails("referral_capture", 0.05), direction)
+        else:
+            b.step("referral_capture", "not_applicable", [])
+
+    card["summary_tail"] = summary_tail(vtype, outcome, card)
+    b.do_summary(not fails("summary"))
+    b.say("visitor", b.pick(V_END[outcome]))
+
+    return b, outcome
+
+
+def decide_outcome(rng, vtype, steps, objection, ok_obj, ticket_ok):
+    def st(k):
+        return steps.get(k, {}).get("status", "not_applicable")
+
+    cost_bad = st("cost_clarity") in ("partial", "missed")
+    sub_bad = st("subscription") == "missed"
+
+    if vtype in ("new_connection", "referral_incoming", "moved_in"):
+        if objection == "price" and not ok_obj and cost_bad:
+            return rng.choice(["thinking", "rejected", "thinking"])
+        if objection == "winter" and sub_bad:
+            return rng.choice(["thinking", "rejected"])
+        if objection == "think" and not ok_obj:
+            return "thinking"
+        if not ticket_ok:
+            return rng.choice(["promised_callback", "thinking"])
+        return rng.choice(["application", "application", "promised_callback"])
+
+    if vtype == "referral_outgoing":
+        return "resolved_onsite" if ticket_ok else "promised_callback"
+
+    if vtype in ("complaint_no_show", "complaint_works_badly", "complaint_no_master"):
+        if not ticket_ok:
+            return "churn_risk"
+        if objection == "trust" and not ok_obj:
+            return rng.choice(["ticket", "churn_risk"])
+        return rng.choice(["ticket", "ticket", "resolved_onsite"])
+
+    if vtype == "billing_question":
+        if sub_bad:
+            return rng.choice(["thinking", "churn_risk"])
+        if objection and not ok_obj:
+            return rng.choice(["thinking", "churn_risk", "resolved_onsite"])
+        return rng.choice(["resolved_onsite", "resolved_onsite", "application"])
+
+    if vtype == "equipment_question":
+        if cost_bad:
+            return rng.choice(["thinking", "ticket"])
+        return rng.choice(["ticket", "resolved_onsite", "application"])
+
+    if vtype == "cancel_threat":
+        if not ticket_ok or (objection and not ok_obj):
+            return "churn_risk"
+        return rng.choice(["ticket", "resolved_onsite"])
+
+    return "thinking"
+
+
+def summary_tail(vtype, outcome, card):
+    if outcome == "application":
+        return "заявка {t}, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей".format(t=card["ticket_id"])
+    if outcome == "ticket":
+        return "обращение {t}, мастер приедет {s}".format(t=card["ticket_id"], s=card["slot"])
+    if outcome == "resolved_onsite":
+        return "вопрос закрыли, обращение {t} оставляю для истории".format(t=card["ticket_id"])
+    if outcome == "promised_callback":
+        return "предварительная заявка {t}, я наберу вас на этой неделе".format(t=card["ticket_id"])
+    return "пока ничего не оформляем, адрес я записал"
+
+
+# --------------------------------------------------------------------------- #
+# Главный проход
+# --------------------------------------------------------------------------- #
+
+
+def weighted_type(rng):
+    items = list(VISIT_WEIGHTS.items())
+    total = sum(w for _, w in items)
+    x = rng.uniform(0, total)
+    acc = 0
+    for k, w in items:
+        acc += w
+        if x <= acc:
+            return k
+    return items[-1][0]
+
+
+def make_phone(rng):
+    t = rng.choice(PHONES)
+    return t.format(**{k: rng.randint(0, 9) for k in "abcdef"})
+
+
+def main():
+    rng = random.Random(SEED)
+    shifts_dir = ROOT / "data" / "shifts"
+    gt_dir = ROOT / "data" / "ground_truth"
+    shifts_dir.mkdir(parents=True, exist_ok=True)
+    gt_dir.mkdir(parents=True, exist_ok=True)
+
+    ticket_seq = 4400
+    stats = {"visits": 0, "days": 0, "by_type": {}, "by_outcome": {}, "by_manager": {}}
+    index = []
+
+    for village in VILLAGES:
+        for day in range(10):
+            d = village["start"] + timedelta(days=day)
+            staff = VILLAGE_STAFF[village["id"]]
+            manager = staff[day % len(staff)]
+            n_visits = rng.randint(1, 5)
+            shift_id = "{v}-{d}".format(v=village["id"], d=d.isoformat())
+
+            visits, cards = [], []
+            hour = 10
+            for k in range(n_visits):
+                ticket_seq += 1
+                name, _, age = rng.choice(VISITORS)
+                vtype = weighted_type(rng)
+                if vtype == "billing_question":
+                    living = "season"   # жалоба на зимние списания бывает только у сезонных
+                else:
+                    living = "season" if rng.random() < 0.65 else "year_round"
+                ref_name, _, _ = rng.choice(VISITORS)
+                card = {
+                    "visit_id": "{s}-v{k:02d}".format(s=shift_id, k=k + 1),
+                    "shift_id": shift_id,
+                    "village": village["name"],
+                    "date": d.isoformat(),
+                    "manager": manager,
+                    "visitor_name": name,
+                    "visitor_age": age,
+                    "living": living,
+                    "visit_type": vtype,
+                    "street": rng.choice(village["streets"]),
+                    "plot": rng.randint(1, 180),
+                    "phone": make_phone(rng),
+                    "ticket_id": str(ticket_seq),
+                    "slot": rng.choice(SLOTS),
+                    "ref_name": ref_name,
+                    "ref_street": rng.choice(village["streets"]),
+                    "ref_plot": rng.randint(1, 180),
+                    "planted_errors": [],
+                }
+                b, outcome = build_visit(rng, card, village)
+
+                visits.append({
+                    "visit_id": card["visit_id"],
+                    "shift_id": shift_id,
+                    "manager": manager,
+                    "started_at": "{h:02d}:{m:02d}".format(h=hour, m=rng.choice([5, 15, 25, 40, 50])),
+                    "turns": b.turns,
+                })
+                hour = min(hour + rng.randint(1, 2), 18)
+
+                card["expected_outcome"] = outcome
+                card["expected_steps"] = b.steps
+                card["turns_count"] = len(b.turns)
+                cards.append(card)
+
+                stats["visits"] += 1
+                stats["by_type"][vtype] = stats["by_type"].get(vtype, 0) + 1
+                stats["by_outcome"][outcome] = stats["by_outcome"].get(outcome, 0) + 1
+                stats["by_manager"][manager] = stats["by_manager"].get(manager, 0) + 1
+
+            shift = {
+                "shift_id": shift_id,
+                "village": village["name"],
+                "date": d.isoformat(),
+                "coverage": village["coverage"],
+                "manager": manager,
+                "visits": visits,
+            }
+            (shifts_dir / (shift_id + ".json")).write_text(
+                json.dumps(shift, ensure_ascii=False, indent=2), encoding="utf-8")
+            (gt_dir / (shift_id + ".json")).write_text(
+                json.dumps({"shift_id": shift_id, "cards": cards}, ensure_ascii=False, indent=2),
+                encoding="utf-8")
+            stats["days"] += 1
+            index.append({"shift_id": shift_id, "village": village["name"], "date": d.isoformat(),
+                          "manager": manager, "visits": len(visits)})
+
+    (ROOT / "data" / "index.json").write_text(
+        json.dumps({"shifts": index, "stats": stats}, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print("смен:", stats["days"], "визитов:", stats["visits"])
+    print("по типам:", json.dumps(stats["by_type"], ensure_ascii=False))
+    print("по итогам:", json.dumps(stats["by_outcome"], ensure_ascii=False))
+    print("по менеджерам:", json.dumps(stats["by_manager"], ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,243 @@
+{
+  "shifts": [
+    {
+      "shift_id": "kukuevo-2026-06-08",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-08",
+      "manager": "Орлов",
+      "visits": 4
+    },
+    {
+      "shift_id": "kukuevo-2026-06-09",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-09",
+      "manager": "Зотова",
+      "visits": 2
+    },
+    {
+      "shift_id": "kukuevo-2026-06-10",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-10",
+      "manager": "Орлов",
+      "visits": 3
+    },
+    {
+      "shift_id": "kukuevo-2026-06-11",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-11",
+      "manager": "Зотова",
+      "visits": 5
+    },
+    {
+      "shift_id": "kukuevo-2026-06-12",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-12",
+      "manager": "Орлов",
+      "visits": 2
+    },
+    {
+      "shift_id": "kukuevo-2026-06-13",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-13",
+      "manager": "Зотова",
+      "visits": 3
+    },
+    {
+      "shift_id": "kukuevo-2026-06-14",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-14",
+      "manager": "Орлов",
+      "visits": 2
+    },
+    {
+      "shift_id": "kukuevo-2026-06-15",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-15",
+      "manager": "Зотова",
+      "visits": 3
+    },
+    {
+      "shift_id": "kukuevo-2026-06-16",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-16",
+      "manager": "Орлов",
+      "visits": 1
+    },
+    {
+      "shift_id": "kukuevo-2026-06-17",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-17",
+      "manager": "Зотова",
+      "visits": 4
+    },
+    {
+      "shift_id": "duplino-2026-06-22",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-22",
+      "manager": "Зотова",
+      "visits": 5
+    },
+    {
+      "shift_id": "duplino-2026-06-23",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-23",
+      "manager": "Мамедов",
+      "visits": 2
+    },
+    {
+      "shift_id": "duplino-2026-06-24",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-24",
+      "manager": "Зотова",
+      "visits": 5
+    },
+    {
+      "shift_id": "duplino-2026-06-25",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-25",
+      "manager": "Мамедов",
+      "visits": 5
+    },
+    {
+      "shift_id": "duplino-2026-06-26",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-26",
+      "manager": "Зотова",
+      "visits": 4
+    },
+    {
+      "shift_id": "duplino-2026-06-27",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-27",
+      "manager": "Мамедов",
+      "visits": 1
+    },
+    {
+      "shift_id": "duplino-2026-06-28",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-28",
+      "manager": "Зотова",
+      "visits": 3
+    },
+    {
+      "shift_id": "duplino-2026-06-29",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-29",
+      "manager": "Мамедов",
+      "visits": 3
+    },
+    {
+      "shift_id": "duplino-2026-06-30",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-30",
+      "manager": "Зотова",
+      "visits": 3
+    },
+    {
+      "shift_id": "duplino-2026-07-01",
+      "village": "СНТ Дуплино",
+      "date": "2026-07-01",
+      "manager": "Мамедов",
+      "visits": 5
+    },
+    {
+      "shift_id": "burmaldeevka-2026-07-06",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-06",
+      "manager": "Мамедов",
+      "visits": 4
+    },
+    {
+      "shift_id": "burmaldeevka-2026-07-07",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-07",
+      "manager": "Орлов",
+      "visits": 5
+    },
+    {
+      "shift_id": "burmaldeevka-2026-07-08",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-08",
+      "manager": "Мамедов",
+      "visits": 1
+    },
+    {
+      "shift_id": "burmaldeevka-2026-07-09",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-09",
+      "manager": "Орлов",
+      "visits": 4
+    },
+    {
+      "shift_id": "burmaldeevka-2026-07-10",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-10",
+      "manager": "Мамедов",
+      "visits": 3
+    },
+    {
+      "shift_id": "burmaldeevka-2026-07-11",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-11",
+      "manager": "Орлов",
+      "visits": 4
+    },
+    {
+      "shift_id": "burmaldeevka-2026-07-12",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-12",
+      "manager": "Мамедов",
+      "visits": 4
+    },
+    {
+      "shift_id": "burmaldeevka-2026-07-13",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-13",
+      "manager": "Орлов",
+      "visits": 1
+    },
+    {
+      "shift_id": "burmaldeevka-2026-07-14",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-14",
+      "manager": "Мамедов",
+      "visits": 5
+    },
+    {
+      "shift_id": "burmaldeevka-2026-07-15",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-15",
+      "manager": "Орлов",
+      "visits": 2
+    }
+  ],
+  "stats": {
+    "visits": 98,
+    "days": 30,
+    "by_type": {
+      "billing_question": 13,
+      "complaint_no_master": 15,
+      "complaint_no_show": 13,
+      "moved_in": 5,
+      "complaint_works_badly": 19,
+      "referral_incoming": 5,
+      "new_connection": 10,
+      "cancel_threat": 5,
+      "referral_outgoing": 8,
+      "equipment_question": 5
+    },
+    "by_outcome": {
+      "resolved_onsite": 22,
+      "churn_risk": 24,
+      "ticket": 31,
+      "promised_callback": 11,
+      "thinking": 5,
+      "application": 5
+    },
+    "by_manager": {
+      "Орлов": 28,
+      "Зотова": 37,
+      "Мамедов": 33
+    }
+  }
+}

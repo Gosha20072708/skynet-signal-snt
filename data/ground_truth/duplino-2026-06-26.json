@@ -1,0 +1,365 @@
+{
+  "shift_id": "duplino-2026-06-26",
+  "cards": [
+    {
+      "visit_id": "duplino-2026-06-26-v01",
+      "shift_id": "duplino-2026-06-26",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-26",
+      "manager": "Зотова",
+      "visitor_name": "Зоя Ивановна",
+      "visitor_age": 69,
+      "living": "year_round",
+      "visit_type": "complaint_works_badly",
+      "street": "Берёзовая",
+      "plot": 73,
+      "phone": "+7 921 393-40-09",
+      "ticket_id": "4447",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Михаил",
+      "ref_street": "Дачная",
+      "ref_plot": 21,
+      "planted_errors": [],
+      "summary_tail": "обращение 4447, мастер приедет во вторник с десяти до четырнадцати",
+      "expected_outcome": "ticket",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            12,
+            13
+          ]
+        },
+        "referral_capture": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            16,
+            17
+          ]
+        }
+      },
+      "turns_count": 19
+    },
+    {
+      "visit_id": "duplino-2026-06-26-v02",
+      "shift_id": "duplino-2026-06-26",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-26",
+      "manager": "Зотова",
+      "visitor_name": "Олег",
+      "visitor_age": 38,
+      "living": "season",
+      "visit_type": "complaint_no_show",
+      "street": "Озёрная",
+      "plot": 32,
+      "phone": "+7 921 376-84-42",
+      "ticket_id": "4448",
+      "slot": "в четверг после обеда",
+      "ref_name": "Вера Николаевна",
+      "ref_street": "Центральная",
+      "ref_plot": 117,
+      "planted_errors": [],
+      "summary_tail": "обращение 4448, мастер приедет в четверг после обеда",
+      "expected_outcome": "ticket",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "missed",
+          "evidence": []
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            12,
+            13
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        }
+      },
+      "turns_count": 17
+    },
+    {
+      "visit_id": "duplino-2026-06-26-v03",
+      "shift_id": "duplino-2026-06-26",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-26",
+      "manager": "Зотова",
+      "visitor_name": "Елена",
+      "visitor_age": 52,
+      "living": "season",
+      "visit_type": "referral_outgoing",
+      "street": "Дачная",
+      "plot": 139,
+      "phone": "+7 981 785-05-77",
+      "ticket_id": "4449",
+      "slot": "до конца недели",
+      "ref_name": "Кирилл",
+      "ref_street": "Центральная",
+      "ref_plot": 89,
+      "planted_errors": [],
+      "summary_tail": "вопрос закрыли, обращение 4449 оставляю для истории",
+      "expected_outcome": "resolved_onsite",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            6
+          ]
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            7
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "referral_capture": {
+          "status": "done",
+          "evidence": [
+            10,
+            11
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            12,
+            13
+          ]
+        }
+      },
+      "turns_count": 15
+    },
+    {
+      "visit_id": "duplino-2026-06-26-v04",
+      "shift_id": "duplino-2026-06-26",
+      "village": "СНТ Дуплино",
+      "date": "2026-06-26",
+      "manager": "Зотова",
+      "visitor_name": "Руслан",
+      "visitor_age": 29,
+      "living": "season",
+      "visit_type": "cancel_threat",
+      "street": "Озёрная",
+      "plot": 147,
+      "phone": "+7 911 242-71-20",
+      "ticket_id": "4450",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Олег",
+      "ref_street": "Берёзовая",
+      "ref_plot": 2,
+      "planted_errors": [],
+      "summary_tail": "обращение 4450, мастер приедет во вторник с десяти до четырнадцати",
+      "expected_outcome": "ticket",
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "missed",
+          "evidence": []
+        },
+        "needs": {
+          "status": "missed",
+          "evidence": []
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "subscription": {
+          "status": "missed",
+          "evidence": []
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            12,
+            13
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        }
+      },
+      "turns_count": 17
+    }
+  ]
+}
