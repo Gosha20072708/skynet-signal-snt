@@ -1,0 +1,21 @@
+{
+  "shift_id": "duplino-2026-07-10",
+  "swapped_speakers": {},
+  "unclear": {
+    "duplino-2026-07-10-v04": [
+      7
+    ]
+  },
+  "ghost_visits": [
+    {
+      "visit_id": "duplino-2026-07-10-x01",
+      "what": "staff_talk",
+      "expected_outcome": "not_a_visit"
+    },
+    {
+      "visit_id": "duplino-2026-07-10-x02",
+      "what": "staff_talk",
+      "expected_outcome": "not_a_visit"
+    }
+  ]
+}

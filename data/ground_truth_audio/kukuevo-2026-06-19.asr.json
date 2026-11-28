@@ -1,0 +1,38 @@
+{
+  "shift_id": "kukuevo-2026-06-19",
+  "swapped_speakers": {
+    "kukuevo-2026-06-19-v06": [
+      3
+    ],
+    "kukuevo-2026-06-19-v09": [
+      13
+    ],
+    "kukuevo-2026-06-19-v10": [
+      1
+    ]
+  },
+  "unclear": {
+    "kukuevo-2026-06-19-v01": [
+      6
+    ],
+    "kukuevo-2026-06-19-v02": [
+      10
+    ],
+    "kukuevo-2026-06-19-v03": [
+      6
+    ],
+    "kukuevo-2026-06-19-v07": [
+      15
+    ],
+    "kukuevo-2026-06-19-v08": [
+      6
+    ]
+  },
+  "ghost_visits": [
+    {
+      "visit_id": "kukuevo-2026-06-19-x01",
+      "what": "radio",
+      "expected_outcome": "not_a_visit"
+    }
+  ]
+}

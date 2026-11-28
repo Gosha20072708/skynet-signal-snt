@@ -1,0 +1,303 @@
+{
+  "shift_id": "burmaldeevka-2026-07-27",
+  "cards": [
+    {
+      "visit_id": "burmaldeevka-2026-07-27-v01",
+      "shift_id": "burmaldeevka-2026-07-27",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-27",
+      "manager": "Орлов",
+      "visitor_name": "Кирилл",
+      "visitor_age": 31,
+      "living": "year_round",
+      "visit_type": "small_talk",
+      "street": "Еловая",
+      "plot": 86,
+      "phone": "+7 921 362-65-62",
+      "ticket_id": "4725",
+      "slot": "до конца недели",
+      "ref_name": "Ирина",
+      "ref_street": "Заречная",
+      "ref_plot": 135,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "smalltalk_style": "polite_exit",
+      "topic": "вода",
+      "had_referral_hint": false,
+      "summary_tail": "",
+      "expected_outcome": "no_business",
+      "bucket": "noise",
+      "weekday": 0,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "wrap_offtopic": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        }
+      },
+      "turns_count": 9,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-27-v02",
+      "shift_id": "burmaldeevka-2026-07-27",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-27",
+      "manager": "Орлов",
+      "visitor_name": "Людмила",
+      "visitor_age": 58,
+      "living": "season",
+      "visit_type": "billing_question",
+      "street": "Луговая",
+      "plot": 91,
+      "phone": "+7 981 748-30-38",
+      "ticket_id": "4726",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Валерий",
+      "ref_street": "Луговая",
+      "ref_plot": 145,
+      "companion_role": null,
+      "queue_waiting": true,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "summary_tail": "вопрос закрыли, обращение 4726 оставляю для истории",
+      "expected_outcome": "resolved_onsite",
+      "bucket": "handled",
+      "weekday": 0,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            10,
+            11
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "subscription": {
+          "status": "done",
+          "evidence": [
+            14
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            16
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            17
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            18,
+            19
+          ]
+        }
+      },
+      "turns_count": 21,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-27-v03",
+      "shift_id": "burmaldeevka-2026-07-27",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-27",
+      "manager": "Орлов",
+      "visitor_name": "Валерий",
+      "visitor_age": 55,
+      "living": "year_round",
+      "visit_type": "small_talk",
+      "street": "Еловая",
+      "plot": 91,
+      "phone": "+7 981 730-16-69",
+      "ticket_id": "4727",
+      "slot": "до конца недели",
+      "ref_name": "Зоя Ивановна",
+      "ref_street": "Пасечная",
+      "ref_plot": 121,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [
+        {
+          "kind": "referral_hint_lost",
+          "turn_idx": 6,
+          "truth": "В реплике назван сосед, готовый подключиться, — улица и участок не записаны"
+        }
+      ],
+      "smalltalk_style": "polite_exit",
+      "topic": "клубника",
+      "had_referral_hint": true,
+      "summary_tail": "",
+      "expected_outcome": "no_business",
+      "bucket": "noise",
+      "weekday": 0,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "wrap_offtopic": {
+          "status": "done",
+          "evidence": [
+            7
+          ]
+        },
+        "referral_capture": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 8,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-27-v04",
+      "shift_id": "burmaldeevka-2026-07-27",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-27",
+      "manager": "Орлов",
+      "visitor_name": "Дмитрий",
+      "visitor_age": 44,
+      "living": "season",
+      "visit_type": "small_talk",
+      "street": "Садовая",
+      "plot": 40,
+      "phone": "+7 911 263-42-38",
+      "ticket_id": "4728",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Кирилл",
+      "ref_street": "Луговая",
+      "ref_plot": 70,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "smalltalk_style": "engaged",
+      "topic": "цены",
+      "had_referral_hint": false,
+      "summary_tail": "",
+      "expected_outcome": "promised_callback",
+      "bucket": "undersold",
+      "weekday": 0,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            13,
+            14
+          ]
+        },
+        "wrap_offtopic": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        }
+      },
+      "turns_count": 15,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    }
+  ]
+}

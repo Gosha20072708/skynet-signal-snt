@@ -2,14 +2,17 @@
   "shift_id": "duplino-2026-06-25",
   "swapped_speakers": {
     "duplino-2026-06-25-v01": [
-      3
+      19
+    ],
+    "duplino-2026-06-25-v02": [
+      1
     ]
   },
   "unclear": {},
   "ghost_visits": [
     {
       "visit_id": "duplino-2026-06-25-x01",
-      "what": "radio",
+      "what": "manager_phone",
       "expected_outcome": "not_a_visit"
     }
   ]

@@ -1,0 +1,717 @@
+{
+  "shift_id": "kukuevo-2026-06-18",
+  "cards": [
+    {
+      "visit_id": "kukuevo-2026-06-18-v01",
+      "shift_id": "kukuevo-2026-06-18",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-18",
+      "manager": "Орлов",
+      "visitor_name": "Зоя Ивановна",
+      "visitor_age": 69,
+      "living": "year_round",
+      "visit_type": "new_connection",
+      "street": "Сосновая",
+      "plot": 57,
+      "phone": "+7 981 795-23-21",
+      "ticket_id": "4456",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Людмила",
+      "ref_street": "Полевая",
+      "ref_plot": 84,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "summary_tail": "заявка 4456, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей",
+      "expected_outcome": "application",
+      "deal": {
+        "tariff": "country",
+        "subscription_days": 365,
+        "monthly": 1400,
+        "addons": [],
+        "upfront": 1000
+      },
+      "bucket": "sold",
+      "weekday": 3,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            9
+          ]
+        },
+        "subscription": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        }
+      },
+      "turns_count": 17,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "kukuevo-2026-06-18-v02",
+      "shift_id": "kukuevo-2026-06-18",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-18",
+      "manager": "Орлов",
+      "visitor_name": "Марина",
+      "visitor_age": 45,
+      "living": "year_round",
+      "visit_type": "small_talk",
+      "street": "Малиновая",
+      "plot": 104,
+      "phone": "+7 981 778-61-40",
+      "ticket_id": "4457",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Кирилл",
+      "ref_street": "Тихий проезд",
+      "ref_plot": 95,
+      "companion_role": null,
+      "queue_waiting": true,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "smalltalk_style": "engaged",
+      "topic": "цены",
+      "had_referral_hint": false,
+      "summary_tail": "",
+      "expected_outcome": "thinking",
+      "bucket": "undersold",
+      "weekday": 3,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "wrap_offtopic": {
+          "status": "done",
+          "evidence": [
+            9
+          ]
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        }
+      },
+      "turns_count": 12,
+      "speakers": [
+        "bystander",
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "kukuevo-2026-06-18-v03",
+      "shift_id": "kukuevo-2026-06-18",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-18",
+      "manager": "Орлов",
+      "visitor_name": "Дмитрий",
+      "visitor_age": 44,
+      "living": "season",
+      "visit_type": "referral_incoming",
+      "street": "Полевая",
+      "plot": 146,
+      "phone": "+7 911 242-62-52",
+      "ticket_id": "4458",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Ирина",
+      "ref_street": "Тихий проезд",
+      "ref_plot": 127,
+      "companion_role": "соседка",
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "summary_tail": "заявка 4458, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей",
+      "expected_outcome": "application",
+      "deal": {
+        "tariff": "country_pro",
+        "subscription_days": 365,
+        "monthly": 1900,
+        "addons": [],
+        "upfront": 1000
+      },
+      "bucket": "sold",
+      "weekday": 3,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            9
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "subscription": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            14
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "referral_capture": {
+          "status": "done",
+          "evidence": [
+            15,
+            16
+          ]
+        },
+        "summary": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 18,
+      "speakers": [
+        "companion",
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "kukuevo-2026-06-18-v04",
+      "shift_id": "kukuevo-2026-06-18",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-18",
+      "manager": "Орлов",
+      "visitor_name": "Борис",
+      "visitor_age": 61,
+      "living": "season",
+      "visit_type": "billing_question",
+      "street": "Малиновая",
+      "plot": 179,
+      "phone": "+7 921 314-48-98",
+      "ticket_id": "4459",
+      "slot": "в четверг после обеда",
+      "ref_name": "Валерий",
+      "ref_street": "Малиновая",
+      "ref_plot": 119,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "thinking",
+      "bucket": "undersold",
+      "weekday": 3,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "missed",
+          "evidence": []
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "subscription": {
+          "status": "missed",
+          "evidence": []
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            14
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            15,
+            16
+          ]
+        },
+        "summary": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 18,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "kukuevo-2026-06-18-v05",
+      "shift_id": "kukuevo-2026-06-18",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-18",
+      "manager": "Орлов",
+      "visitor_name": "Елена",
+      "visitor_age": 52,
+      "living": "year_round",
+      "visit_type": "new_connection",
+      "street": "Ветеранская",
+      "plot": 98,
+      "phone": "+7 981 773-72-44",
+      "ticket_id": "4460",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Михаил",
+      "ref_street": "Малиновая",
+      "ref_plot": 103,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "thinking",
+      "bucket": "failed",
+      "weekday": 3,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "missed",
+          "evidence": []
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            6
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            7
+          ]
+        },
+        "subscription": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "missed",
+          "evidence": []
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "summary": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 12,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "kukuevo-2026-06-18-v06",
+      "shift_id": "kukuevo-2026-06-18",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-18",
+      "manager": "Орлов",
+      "visitor_name": "Марина",
+      "visitor_age": 45,
+      "living": "season",
+      "visit_type": "new_connection",
+      "street": "Малиновая",
+      "plot": 106,
+      "phone": "+7 981 740-78-98",
+      "ticket_id": "4461",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Марина",
+      "ref_street": "Полевая",
+      "ref_plot": 146,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "thinking",
+      "bucket": "failed",
+      "weekday": 3,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            9
+          ]
+        },
+        "subscription": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "ticket": {
+          "status": "missed",
+          "evidence": []
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "summary": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 14,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "kukuevo-2026-06-18-v07",
+      "shift_id": "kukuevo-2026-06-18",
+      "village": "СНТ Кукуево",
+      "date": "2026-06-18",
+      "manager": "Орлов",
+      "visitor_name": "Антон",
+      "visitor_age": 33,
+      "living": "season",
+      "visit_type": "referral_incoming",
+      "street": "Сосновая",
+      "plot": 50,
+      "phone": "+7 911 267-66-87",
+      "ticket_id": "4462",
+      "slot": "до конца недели",
+      "ref_name": "Людмила",
+      "ref_street": "Малиновая",
+      "ref_plot": 3,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "summary_tail": "заявка 4462, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей",
+      "expected_outcome": "application",
+      "deal": {
+        "tariff": "country_pro",
+        "subscription_days": 180,
+        "monthly": 2052,
+        "addons": [],
+        "upfront": 1000
+      },
+      "bucket": "undersold",
+      "weekday": 3,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            9
+          ]
+        },
+        "subscription": {
+          "status": "missed",
+          "evidence": []
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "referral_capture": {
+          "status": "missed",
+          "evidence": []
+        },
+        "summary": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 14,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    }
+  ]
+}

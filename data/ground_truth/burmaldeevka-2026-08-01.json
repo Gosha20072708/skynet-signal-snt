@@ -1,0 +1,823 @@
+{
+  "shift_id": "burmaldeevka-2026-08-01",
+  "cards": [
+    {
+      "visit_id": "burmaldeevka-2026-08-01-v01",
+      "shift_id": "burmaldeevka-2026-08-01",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-08-01",
+      "manager": "Мамедов",
+      "visitor_name": "Дмитрий",
+      "visitor_age": 44,
+      "living": "season",
+      "visit_type": "complaint_no_master",
+      "street": "Луговая",
+      "plot": 17,
+      "phone": "+7 981 711-48-61",
+      "ticket_id": "4750",
+      "slot": "до конца недели",
+      "ref_name": "Пётр Семёнович",
+      "ref_street": "Заречная",
+      "ref_plot": 59,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "summary_tail": "обращение 4750, мастер приедет до конца недели",
+      "expected_outcome": "ticket",
+      "bucket": "handled",
+      "weekday": 5,
+      "weekend": true,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "missed",
+          "evidence": []
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "account_check": {
+          "status": "missed",
+          "evidence": []
+        },
+        "problem": {
+          "status": "missed",
+          "evidence": []
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            4
+          ]
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            5
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        }
+      },
+      "turns_count": 11,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-08-01-v02",
+      "shift_id": "burmaldeevka-2026-08-01",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-08-01",
+      "manager": "Мамедов",
+      "visitor_name": "Людмила",
+      "visitor_age": 58,
+      "living": "season",
+      "visit_type": "equipment_question",
+      "street": "Луговая",
+      "plot": 154,
+      "phone": "+7 921 303-17-52",
+      "ticket_id": "4751",
+      "slot": "в четверг после обеда",
+      "ref_name": "Пётр Семёнович",
+      "ref_street": "Луговая",
+      "ref_plot": 153,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [
+        {
+          "kind": "off_script_improvise",
+          "turn_idx": 6,
+          "truth": "Менеджер сам завёл беседу не по делу на 4 реплик при очереди"
+        },
+        {
+          "kind": "promise_unrealistic",
+          "turn_idx": 13,
+          "truth": "Регламентный срок — два рабочих дня, «завтра с утра» не гарантируется"
+        }
+      ],
+      "summary_tail": "обращение 4751, мастер приедет в четверг после обеда",
+      "expected_outcome": "ticket",
+      "bucket": "failed",
+      "weekday": 5,
+      "weekend": true,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "missed",
+          "evidence": []
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "account_check": {
+          "status": "missed",
+          "evidence": []
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "cost_clarity": {
+          "status": "missed",
+          "evidence": []
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "missed",
+          "evidence": []
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            16,
+            17
+          ]
+        }
+      },
+      "turns_count": 19,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-08-01-v03",
+      "shift_id": "burmaldeevka-2026-08-01",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-08-01",
+      "manager": "Мамедов",
+      "visitor_name": "Пётр Семёнович",
+      "visitor_age": 67,
+      "living": "year_round",
+      "visit_type": "small_talk",
+      "street": "Садовая",
+      "plot": 162,
+      "phone": "+7 981 700-15-05",
+      "ticket_id": "4752",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Антон",
+      "ref_street": "Пасечная",
+      "ref_plot": 48,
+      "companion_role": "дочь",
+      "queue_waiting": true,
+      "closing": "девяти вечера",
+      "planted_errors": [
+        {
+          "kind": "rude_brushoff",
+          "turn_idx": 4,
+          "truth": "Отшил посетителя: в СНТ это разносится по посёлку быстрее рекламы"
+        },
+        {
+          "kind": "referral_hint_lost",
+          "turn_idx": 3,
+          "truth": "В реплике назван сосед, готовый подключиться, — улица и участок не записаны"
+        }
+      ],
+      "smalltalk_style": "brushoff",
+      "topic": "собака",
+      "had_referral_hint": true,
+      "summary_tail": "",
+      "expected_outcome": "churn_risk",
+      "bucket": "handled",
+      "weekday": 5,
+      "weekend": true,
+      "expected_steps": {
+        "greeting": {
+          "status": "missed",
+          "evidence": []
+        },
+        "wrap_offtopic": {
+          "status": "missed",
+          "evidence": []
+        },
+        "referral_capture": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 6,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-08-01-v04",
+      "shift_id": "burmaldeevka-2026-08-01",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-08-01",
+      "manager": "Мамедов",
+      "visitor_name": "Людмила",
+      "visitor_age": 58,
+      "living": "year_round",
+      "visit_type": "complaint_no_show",
+      "street": "Пасечная",
+      "plot": 172,
+      "phone": "+7 911 257-65-77",
+      "ticket_id": "4753",
+      "slot": "до конца недели",
+      "ref_name": "Руслан",
+      "ref_street": "Заречная",
+      "ref_plot": 177,
+      "companion_role": null,
+      "queue_waiting": true,
+      "closing": "девяти вечера",
+      "planted_errors": [
+        {
+          "kind": "off_script_improvise",
+          "turn_idx": 4,
+          "truth": "Менеджер сам завёл беседу не по делу на 8 реплик при очереди"
+        }
+      ],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "churn_risk",
+      "bucket": "failed",
+      "weekday": 5,
+      "weekend": true,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "missed",
+          "evidence": []
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "account_check": {
+          "status": "missed",
+          "evidence": []
+        },
+        "problem": {
+          "status": "missed",
+          "evidence": []
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            15
+          ]
+        },
+        "ticket": {
+          "status": "missed",
+          "evidence": []
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            16,
+            17
+          ]
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            18,
+            19
+          ]
+        }
+      },
+      "turns_count": 21,
+      "speakers": [
+        "bystander",
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-08-01-v05",
+      "shift_id": "burmaldeevka-2026-08-01",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-08-01",
+      "manager": "Мамедов",
+      "visitor_name": "Валерий",
+      "visitor_age": 55,
+      "living": "season",
+      "visit_type": "new_connection",
+      "street": "Заречная",
+      "plot": 76,
+      "phone": "+7 981 710-65-68",
+      "ticket_id": "4754",
+      "slot": "в течение двух рабочих дней",
+      "ref_name": "Зоя Ивановна",
+      "ref_street": "Пасечная",
+      "ref_plot": 165,
+      "companion_role": "муж",
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [
+        {
+          "kind": "off_script_improvise",
+          "turn_idx": 6,
+          "truth": "Менеджер сам завёл беседу не по делу на 6 реплик при очереди"
+        },
+        {
+          "kind": "promise_unrealistic",
+          "turn_idx": 15,
+          "truth": "Регламентный срок — два рабочих дня, «завтра с утра» не гарантируется"
+        }
+      ],
+      "summary_tail": "заявка 4754, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей",
+      "expected_outcome": "application",
+      "deal": {
+        "tariff": "country",
+        "subscription_days": 180,
+        "monthly": 1512,
+        "addons": [],
+        "upfront": 5000
+      },
+      "bucket": "sold",
+      "weekday": 5,
+      "weekend": true,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "missed",
+          "evidence": []
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "subscription": {
+          "status": "done",
+          "evidence": [
+            14
+          ]
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            16
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            17,
+            18
+          ]
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            19,
+            20
+          ]
+        }
+      },
+      "turns_count": 22,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-08-01-v06",
+      "shift_id": "burmaldeevka-2026-08-01",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-08-01",
+      "manager": "Мамедов",
+      "visitor_name": "Светлана",
+      "visitor_age": 43,
+      "living": "season",
+      "visit_type": "complaint_works_badly",
+      "street": "Луговая",
+      "plot": 11,
+      "phone": "+7 921 398-46-77",
+      "ticket_id": "4755",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Кирилл",
+      "ref_street": "Садовая",
+      "ref_plot": 98,
+      "companion_role": "дочь",
+      "queue_waiting": true,
+      "closing": "девяти вечера",
+      "planted_errors": [
+        {
+          "kind": "off_script_improvise",
+          "turn_idx": 2,
+          "truth": "Менеджер сам завёл беседу не по делу на 4 реплик при очереди"
+        },
+        {
+          "kind": "promise_unrealistic",
+          "turn_idx": 12,
+          "truth": "Регламентный срок — два рабочих дня, «завтра с утра» не гарантируется"
+        },
+        {
+          "kind": "ticket_not_routable",
+          "turn_idx": 13,
+          "truth": "Номер заявки назван, но адрес не уточнён и абонент не найден в базе"
+        }
+      ],
+      "summary_tail": "пока ничего не оформляем, адрес я записал",
+      "expected_outcome": "churn_risk",
+      "bucket": "failed",
+      "weekday": 5,
+      "weekend": true,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "missed",
+          "evidence": []
+        },
+        "address": {
+          "status": "missed",
+          "evidence": []
+        },
+        "account_check": {
+          "status": "missed",
+          "evidence": []
+        },
+        "problem": {
+          "status": "missed",
+          "evidence": []
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "contact": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            16,
+            17
+          ]
+        }
+      },
+      "turns_count": 19,
+      "speakers": [
+        "bystander",
+        "companion",
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-08-01-v07",
+      "shift_id": "burmaldeevka-2026-08-01",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-08-01",
+      "manager": "Мамедов",
+      "visitor_name": "Ирина",
+      "visitor_age": 36,
+      "living": "season",
+      "visit_type": "small_talk",
+      "street": "Садовая",
+      "plot": 51,
+      "phone": "+7 921 314-28-16",
+      "ticket_id": "4756",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Антон",
+      "ref_street": "Еловая",
+      "ref_plot": 94,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [
+        {
+          "kind": "upsell_pressure",
+          "turn_idx": 10,
+          "truth": "Навязывал услугу после двух отказов"
+        }
+      ],
+      "smalltalk_style": "engaged",
+      "topic": "сосед",
+      "had_referral_hint": false,
+      "summary_tail": "",
+      "expected_outcome": "no_business",
+      "bucket": "oversold",
+      "weekday": 5,
+      "weekend": true,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "wrap_offtopic": {
+          "status": "partial",
+          "evidence": [
+            8
+          ]
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        }
+      },
+      "turns_count": 12,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-08-01-v08",
+      "shift_id": "burmaldeevka-2026-08-01",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-08-01",
+      "manager": "Мамедов",
+      "visitor_name": "Сергей",
+      "visitor_age": 41,
+      "living": "season",
+      "visit_type": "complaint_works_badly",
+      "street": "Садовая",
+      "plot": 92,
+      "phone": "+7 911 244-68-03",
+      "ticket_id": "4757",
+      "slot": "до конца недели",
+      "ref_name": "Светлана",
+      "ref_street": "Пасечная",
+      "ref_plot": 11,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [
+        {
+          "kind": "off_script_improvise",
+          "turn_idx": 8,
+          "truth": "Менеджер сам завёл беседу не по делу на 4 реплик при очереди"
+        },
+        {
+          "kind": "promise_unrealistic",
+          "turn_idx": 15,
+          "truth": "Регламентный срок — два рабочих дня, «завтра с утра» не гарантируется"
+        }
+      ],
+      "summary_tail": "обращение 4757, мастер приедет до конца недели",
+      "expected_outcome": "ticket",
+      "bucket": "handled",
+      "weekday": 5,
+      "weekend": true,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "missed",
+          "evidence": []
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            14
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            16
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "referral_capture": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            17,
+            18
+          ]
+        }
+      },
+      "turns_count": 20,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-08-01-v09",
+      "shift_id": "burmaldeevka-2026-08-01",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-08-01",
+      "manager": "Мамедов",
+      "visitor_name": "Олег",
+      "visitor_age": 38,
+      "living": "season",
+      "visit_type": "small_talk",
+      "street": "Луговая",
+      "plot": 144,
+      "phone": "+7 921 341-96-44",
+      "ticket_id": "4758",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Кирилл",
+      "ref_street": "Пасечная",
+      "ref_plot": 1,
+      "companion_role": "сосед",
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [
+        {
+          "kind": "referral_hint_lost",
+          "turn_idx": 8,
+          "truth": "В реплике назван сосед, готовый подключиться, — улица и участок не записаны"
+        }
+      ],
+      "smalltalk_style": "polite_exit",
+      "topic": "телевизор",
+      "had_referral_hint": true,
+      "summary_tail": "",
+      "expected_outcome": "no_business",
+      "bucket": "noise",
+      "weekday": 5,
+      "weekend": true,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "wrap_offtopic": {
+          "status": "done",
+          "evidence": [
+            9
+          ]
+        },
+        "referral_capture": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 10,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    }
+  ]
+}

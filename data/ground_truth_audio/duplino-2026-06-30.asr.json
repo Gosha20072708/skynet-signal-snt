@@ -1,14 +1,12 @@
 {
   "shift_id": "duplino-2026-06-30",
   "swapped_speakers": {
+    "duplino-2026-06-30-v01": [
+      2,
+      9
+    ],
     "duplino-2026-06-30-v02": [
-      0
-    ],
-    "duplino-2026-06-30-v03": [
-      5
-    ],
-    "duplino-2026-06-30-v04": [
-      13
+      19
     ]
   },
   "unclear": {},

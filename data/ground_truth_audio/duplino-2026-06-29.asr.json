@@ -1,24 +1,29 @@
 {
   "shift_id": "duplino-2026-06-29",
   "swapped_speakers": {
-    "duplino-2026-06-29-v03": [
-      0
-    ],
-    "duplino-2026-06-29-v05": [
-      9
+    "duplino-2026-06-29-v04": [
+      2
     ]
   },
   "unclear": {
-    "duplino-2026-06-29-v01": [
+    "duplino-2026-06-29-v03": [
       12
     ],
+    "duplino-2026-06-29-v04": [
+      6
+    ],
     "duplino-2026-06-29-v05": [
-      1
+      6
     ]
   },
   "ghost_visits": [
     {
       "visit_id": "duplino-2026-06-29-x01",
+      "what": "radio",
+      "expected_outcome": "not_a_visit"
+    },
+    {
+      "visit_id": "duplino-2026-06-29-x02",
       "what": "staff_talk",
       "expected_outcome": "not_a_visit"
     }

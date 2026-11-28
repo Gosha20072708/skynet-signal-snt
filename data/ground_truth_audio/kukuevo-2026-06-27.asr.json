@@ -1,0 +1,37 @@
+{
+  "shift_id": "kukuevo-2026-06-27",
+  "swapped_speakers": {
+    "kukuevo-2026-06-27-v01": [
+      9
+    ],
+    "kukuevo-2026-06-27-v02": [
+      18
+    ],
+    "kukuevo-2026-06-27-v03": [
+      17
+    ],
+    "kukuevo-2026-06-27-v04": [
+      9
+    ],
+    "kukuevo-2026-06-27-v05": [
+      2
+    ]
+  },
+  "unclear": {
+    "kukuevo-2026-06-27-v04": [
+      7
+    ]
+  },
+  "ghost_visits": [
+    {
+      "visit_id": "kukuevo-2026-06-27-x01",
+      "what": "manager_phone",
+      "expected_outcome": "not_a_visit"
+    },
+    {
+      "visit_id": "kukuevo-2026-06-27-x02",
+      "what": "staff_talk",
+      "expected_outcome": "not_a_visit"
+    }
+  ]
+}

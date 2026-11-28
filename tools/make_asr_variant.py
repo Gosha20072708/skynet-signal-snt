@@ -116,6 +116,10 @@ def garble(rng, text, hard=False):
         out = out.replace(",", "").replace(" —", "")
     if rng.random() < 0.2:
         out = out.replace("?", "").replace("!", ".")
+    # Короткую реплику вроде «Угу.» выбрасывание слов может съесть целиком.
+    # Пустых реплик в расшифровке не бывает: распознаватель отдаёт хоть что-то.
+    if not out.strip():
+        out = "[неразборчиво]"
     if rng.random() < (0.05 if hard else 0.03) and len(out) > 40:
         cut = rng.randrange(len(out) // 2, len(out))
         out = out[:cut].rstrip() + " [неразборчиво]"

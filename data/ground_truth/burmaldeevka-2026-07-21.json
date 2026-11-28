@@ -1,0 +1,450 @@
+{
+  "shift_id": "burmaldeevka-2026-07-21",
+  "cards": [
+    {
+      "visit_id": "burmaldeevka-2026-07-21-v01",
+      "shift_id": "burmaldeevka-2026-07-21",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-21",
+      "manager": "Орлов",
+      "visitor_name": "Руслан",
+      "visitor_age": 29,
+      "living": "season",
+      "visit_type": "referral_incoming",
+      "street": "Заречная",
+      "plot": 84,
+      "phone": "+7 981 764-62-32",
+      "ticket_id": "4689",
+      "slot": "в четверг после обеда",
+      "ref_name": "Антон",
+      "ref_street": "Садовая",
+      "ref_plot": 11,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "summary_tail": "заявка 4689, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей",
+      "expected_outcome": "application",
+      "deal": {
+        "tariff": "country",
+        "subscription_days": 90,
+        "monthly": 1596,
+        "addons": [
+          "static_ip"
+        ],
+        "upfront": 5000
+      },
+      "bucket": "sold",
+      "weekday": 1,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            9
+          ]
+        },
+        "subscription": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "objection": {
+          "status": "not_applicable",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            11
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "referral_capture": {
+          "status": "missed",
+          "evidence": []
+        },
+        "summary": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 13,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-21-v02",
+      "shift_id": "burmaldeevka-2026-07-21",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-21",
+      "manager": "Орлов",
+      "visitor_name": "Кирилл",
+      "visitor_age": 31,
+      "living": "season",
+      "visit_type": "complaint_no_master",
+      "street": "Садовая",
+      "plot": 19,
+      "phone": "+7 911 298-84-08",
+      "ticket_id": "4690",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Руслан",
+      "ref_street": "Пасечная",
+      "ref_plot": 151,
+      "companion_role": null,
+      "queue_waiting": true,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "summary_tail": "вопрос закрыли, обращение 4690 оставляю для истории",
+      "expected_outcome": "resolved_onsite",
+      "bucket": "handled",
+      "weekday": 1,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            12
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "summary": {
+          "status": "missed",
+          "evidence": []
+        }
+      },
+      "turns_count": 15,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-21-v03",
+      "shift_id": "burmaldeevka-2026-07-21",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-21",
+      "manager": "Орлов",
+      "visitor_name": "Нина Фёдоровна",
+      "visitor_age": 71,
+      "living": "season",
+      "visit_type": "referral_incoming",
+      "street": "Садовая",
+      "plot": 52,
+      "phone": "+7 911 210-06-09",
+      "ticket_id": "4691",
+      "slot": "в четверг после обеда",
+      "ref_name": "Борис",
+      "ref_street": "Садовая",
+      "ref_plot": 57,
+      "companion_role": null,
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "summary_tail": "заявка 4691, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей",
+      "expected_outcome": "application",
+      "deal": {
+        "tariff": "country",
+        "subscription_days": 90,
+        "monthly": 1596,
+        "addons": [
+          "powerline"
+        ],
+        "upfront": 6750
+      },
+      "bucket": "sold",
+      "weekday": 1,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            8
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            9
+          ]
+        },
+        "subscription": {
+          "status": "done",
+          "evidence": [
+            10
+          ]
+        },
+        "objection": {
+          "status": "missed",
+          "evidence": []
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "referral_capture": {
+          "status": "missed",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ]
+        }
+      },
+      "turns_count": 17,
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-21-v04",
+      "shift_id": "burmaldeevka-2026-07-21",
+      "village": "СНТ Бурмалдеевка",
+      "date": "2026-07-21",
+      "manager": "Орлов",
+      "visitor_name": "Михаил",
+      "visitor_age": 50,
+      "living": "season",
+      "visit_type": "billing_question",
+      "street": "Пасечная",
+      "plot": 125,
+      "phone": "+7 981 790-83-48",
+      "ticket_id": "4692",
+      "slot": "во вторник с десяти до четырнадцати",
+      "ref_name": "Марина",
+      "ref_street": "Заречная",
+      "ref_plot": 118,
+      "companion_role": "соседка",
+      "queue_waiting": false,
+      "closing": "девяти вечера",
+      "planted_errors": [],
+      "summary_tail": "заявка 4692, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей",
+      "expected_outcome": "application",
+      "deal": {
+        "tariff": "country_pro",
+        "subscription_days": 90,
+        "monthly": 2166,
+        "addons": [],
+        "upfront": 5000
+      },
+      "bucket": "sold",
+      "weekday": 1,
+      "weekend": false,
+      "expected_steps": {
+        "greeting": {
+          "status": "done",
+          "evidence": [
+            0
+          ]
+        },
+        "identify": {
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ]
+        },
+        "address": {
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ]
+        },
+        "account_check": {
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ]
+        },
+        "problem": {
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ]
+        },
+        "needs": {
+          "status": "done",
+          "evidence": [
+            10,
+            11
+          ]
+        },
+        "offer": {
+          "status": "done",
+          "evidence": [
+            13
+          ]
+        },
+        "cost_clarity": {
+          "status": "done",
+          "evidence": [
+            14
+          ]
+        },
+        "subscription": {
+          "status": "done",
+          "evidence": [
+            15
+          ]
+        },
+        "objection": {
+          "status": "done",
+          "evidence": [
+            18
+          ]
+        },
+        "ticket": {
+          "status": "done",
+          "evidence": [
+            19
+          ]
+        },
+        "contact": {
+          "status": "missed",
+          "evidence": []
+        },
+        "summary": {
+          "status": "done",
+          "evidence": [
+            20,
+            21
+          ]
+        }
+      },
+      "turns_count": 23,
+      "speakers": [
+        "companion",
+        "manager",
+        "visitor"
+      ]
+    }
+  ]
+}

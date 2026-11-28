@@ -1,0 +1,29 @@
+{
+  "shift_id": "burmaldeevka-2026-07-20",
+  "swapped_speakers": {
+    "burmaldeevka-2026-07-20-v01": [
+      11
+    ],
+    "burmaldeevka-2026-07-20-v03": [
+      5,
+      13
+    ]
+  },
+  "unclear": {
+    "burmaldeevka-2026-07-20-v01": [
+      8
+    ]
+  },
+  "ghost_visits": [
+    {
+      "visit_id": "burmaldeevka-2026-07-20-x01",
+      "what": "radio",
+      "expected_outcome": "not_a_visit"
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-20-x02",
+      "what": "staff_talk",
+      "expected_outcome": "not_a_visit"
+    }
+  ]
+}

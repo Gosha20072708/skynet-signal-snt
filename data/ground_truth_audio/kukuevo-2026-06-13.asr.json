@@ -1,39 +1,27 @@
 {
   "shift_id": "kukuevo-2026-06-13",
   "swapped_speakers": {
-    "kukuevo-2026-06-13-v01": [
-      17
-    ],
-    "kukuevo-2026-06-13-v02": [
-      1,
-      9
+    "kukuevo-2026-06-13-v03": [
+      14
     ],
     "kukuevo-2026-06-13-v04": [
-      4
+      11
+    ],
+    "kukuevo-2026-06-13-v06": [
+      12
+    ],
+    "kukuevo-2026-06-13-v07": [
+      8,
+      12
     ]
   },
   "unclear": {
-    "kukuevo-2026-06-13-v01": [
-      0,
-      8
+    "kukuevo-2026-06-13-v07": [
+      2
     ],
-    "kukuevo-2026-06-13-v02": [
-      6
-    ],
-    "kukuevo-2026-06-13-v04": [
-      14
+    "kukuevo-2026-06-13-v08": [
+      0
     ]
   },
-  "ghost_visits": [
-    {
-      "visit_id": "kukuevo-2026-06-13-x01",
-      "what": "staff_talk",
-      "expected_outcome": "not_a_visit"
-    },
-    {
-      "visit_id": "kukuevo-2026-06-13-x02",
-      "what": "manager_phone",
-      "expected_outcome": "not_a_visit"
-    }
-  ]
+  "ghost_visits": []
 }

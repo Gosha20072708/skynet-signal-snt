@@ -1,0 +1,40 @@
+{
+  "shift_id": "burmaldeevka-2026-07-31",
+  "swapped_speakers": {
+    "burmaldeevka-2026-07-31-v01": [
+      13
+    ],
+    "burmaldeevka-2026-07-31-v02": [
+      2
+    ],
+    "burmaldeevka-2026-07-31-v03": [
+      9
+    ],
+    "burmaldeevka-2026-07-31-v04": [
+      16
+    ]
+  },
+  "unclear": {
+    "burmaldeevka-2026-07-31-v02": [
+      6
+    ],
+    "burmaldeevka-2026-07-31-v03": [
+      6
+    ],
+    "burmaldeevka-2026-07-31-v04": [
+      0
+    ]
+  },
+  "ghost_visits": [
+    {
+      "visit_id": "burmaldeevka-2026-07-31-x01",
+      "what": "manager_phone",
+      "expected_outcome": "not_a_visit"
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-31-x02",
+      "what": "staff_talk",
+      "expected_outcome": "not_a_visit"
+    }
+  ]
+}

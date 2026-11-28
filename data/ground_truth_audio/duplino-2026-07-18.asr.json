@@ -1,0 +1,51 @@
+{
+  "shift_id": "duplino-2026-07-18",
+  "swapped_speakers": {
+    "duplino-2026-07-18-v01": [
+      8
+    ],
+    "duplino-2026-07-18-v03": [
+      12,
+      13
+    ],
+    "duplino-2026-07-18-v04": [
+      0
+    ],
+    "duplino-2026-07-18-v05": [
+      2,
+      10
+    ],
+    "duplino-2026-07-18-v06": [
+      20
+    ],
+    "duplino-2026-07-18-v07": [
+      2
+    ],
+    "duplino-2026-07-18-v08": [
+      5
+    ],
+    "duplino-2026-07-18-v11": [
+      8,
+      9,
+      16
+    ]
+  },
+  "unclear": {
+    "duplino-2026-07-18-v07": [
+      0
+    ],
+    "duplino-2026-07-18-v10": [
+      0
+    ],
+    "duplino-2026-07-18-v12": [
+      8
+    ]
+  },
+  "ghost_visits": [
+    {
+      "visit_id": "duplino-2026-07-18-x01",
+      "what": "radio",
+      "expected_outcome": "not_a_visit"
+    }
+  ]
+}

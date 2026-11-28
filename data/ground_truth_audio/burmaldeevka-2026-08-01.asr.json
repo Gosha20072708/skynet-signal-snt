@@ -1,0 +1,47 @@
+{
+  "shift_id": "burmaldeevka-2026-08-01",
+  "swapped_speakers": {
+    "burmaldeevka-2026-08-01-v01": [
+      8
+    ],
+    "burmaldeevka-2026-08-01-v04": [
+      16
+    ],
+    "burmaldeevka-2026-08-01-v05": [
+      1
+    ],
+    "burmaldeevka-2026-08-01-v06": [
+      9
+    ],
+    "burmaldeevka-2026-08-01-v07": [
+      10
+    ],
+    "burmaldeevka-2026-08-01-v08": [
+      7,
+      12
+    ],
+    "burmaldeevka-2026-08-01-v09": [
+      8
+    ]
+  },
+  "unclear": {
+    "burmaldeevka-2026-08-01-v03": [
+      0
+    ],
+    "burmaldeevka-2026-08-01-v06": [
+      8
+    ]
+  },
+  "ghost_visits": [
+    {
+      "visit_id": "burmaldeevka-2026-08-01-x01",
+      "what": "staff_talk",
+      "expected_outcome": "not_a_visit"
+    },
+    {
+      "visit_id": "burmaldeevka-2026-08-01-x02",
+      "what": "radio",
+      "expected_outcome": "not_a_visit"
+    }
+  ]
+}

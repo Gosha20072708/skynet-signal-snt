@@ -33,29 +33,81 @@ SHIFT_SECONDS = SHIFT_HOURS * 3600
 # Посёлки, улицы, менеджеры
 # --------------------------------------------------------------------------- #
 
+# Посёлки с характером. Это не декорация: от профиля зависит, кто приходит,
+# что покупают и как работают менеджеры. Смысл в том, чтобы сводка за месяц
+# показывала разную картину там, где посуточная выглядит похоже.
 VILLAGES = [
     {
         "id": "kukuevo",
         "name": "СНТ Кукуево",
         "start": date(2026, 6, 8),
+        "days": 21,
         "streets": ["Сосновая", "Полевая", "Малиновая", "Тихий проезд", "Ветеранская"],
-        "coverage": "full",          # оптика построена по всему посёлку
+        "coverage": "full",
+        "profile": {
+            "character": "денежный",
+            "base_visits": 5,
+            "wealth": "high",
+            # Покупают охотно и дорого, жалоб мало
+            "weights": {
+                "new_connection": 24, "referral_incoming": 14, "referral_outgoing": 10,
+                "moved_in": 9, "equipment_question": 8, "billing_question": 6,
+                "service_request": 9, "complaint_works_badly": 7,
+                "complaint_no_show": 6, "complaint_no_master": 5, "cancel_threat": 2,
+            },
+            "smalltalk_per_day": (0, 2),
+            # Менеджеры тут расслаблены: деньги идут сами, и на хвостах они халтурят
+            "staff_bias": {"ticket": 0.25, "summary": 0.2, "subscription": 0.25,
+                           "contact": 0.15, "cost_clarity": 0.15},
+        },
     },
     {
         "id": "duplino",
         "name": "СНТ Дуплино",
-        "start": date(2026, 6, 22),
+        "start": date(2026, 6, 29),
+        "days": 21,
         "streets": ["Центральная", "Озёрная", "Берёзовая", "Дачная", "Грибная"],
-        "coverage": "partial",       # дальние улицы без оптики
+        "coverage": "partial",
+        "profile": {
+            "character": "жалобный",
+            "base_visits": 4,
+            "wealth": "low",
+            # Заходят поговорить и пожаловаться, покупает редко кто
+            "weights": {
+                "complaint_works_badly": 20, "complaint_no_master": 16,
+                "complaint_no_show": 14, "billing_question": 12, "cancel_threat": 8,
+                "service_request": 12, "equipment_question": 6,
+                "new_connection": 6, "referral_incoming": 3, "referral_outgoing": 2,
+                "moved_in": 1,
+            },
+            "smalltalk_per_day": (1, 4),
+            # Зато чинят безупречно: заявки регистрируют и сроки называют
+            "staff_bias": {"ticket": -0.35, "problem": -0.2, "account_check": -0.25,
+                           "contact": -0.15},
+        },
     },
     {
         "id": "burmaldeevka",
         "name": "СНТ Бурмалдеевка",
-        "start": date(2026, 7, 6),
+        "start": date(2026, 7, 20),
+        "days": 21,
         "streets": ["Луговая", "Садовая", "Еловая", "Пасечная", "Заречная"],
-        "coverage": "vyborgsky",     # Выборгский район: подключение 5000
+        "coverage": "vyborgsky",
+        "profile": {
+            "character": "ровный",
+            "base_visits": 4,
+            "wealth": "mid",
+            "weights": None,          # общее распределение
+            "smalltalk_per_day": (0, 3),
+            # Ровный посёлок: между расхлябанным Кукуевом и дотошным Дуплином
+            "staff_bias": {"ticket": -0.14, "summary": -0.08},
+        },
     },
 ]
+
+# Будни и выходные. По понедельникам посёлок пустой: горожане уехали в город,
+# местные на работе. Наплыв — утро субботы и воскресенья.
+WEEKDAY_FACTOR = {0: 0.45, 1: 0.75, 2: 0.9, 3: 0.9, 4: 1.15, 5: 1.7, 6: 1.5}
 
 # Паттерны ошибок менеджеров. Это и есть «точки роста», которые агент должен найти.
 MANAGERS = {
@@ -893,9 +945,13 @@ def build_visit(rng, card, village):
     stages = STAGES_FOR_TYPE[vtype]
     prone = MANAGERS[card["manager"]]["prone"]
 
+    bias = village["profile"].get("staff_bias", {})
+
     def fails(step_id, extra=0.08):
-        p = prone.get(step_id, 0.0) + extra
-        return rng.random() < p
+        # Характер посёлка сдвигает аккуратность: там, где деньги идут сами,
+        # менеджеры халтурят на хвостах; там, где одни жалобы, — чинят чётко.
+        p = prone.get(step_id, 0.0) + extra + bias.get(step_id, 0.0)
+        return rng.random() < max(0.0, min(p, 0.95))
 
     b = VisitBuilder(rng, card)
 
@@ -1097,8 +1153,8 @@ def summary_tail(vtype, outcome, card):
 # --------------------------------------------------------------------------- #
 
 
-def weighted_type(rng):
-    items = list(VISIT_WEIGHTS.items())
+def weighted_type(rng, weights=None):
+    items = list((weights or VISIT_WEIGHTS).items())
     total = sum(w for _, w in items)
     x = rng.uniform(0, total)
     acc = 0
@@ -1155,10 +1211,18 @@ ARRIVAL_WINDOWS = [
 ]
 
 
-def pick_arrival(rng):
+WEEKEND_WINDOWS = [
+    (3600, 10800, 0.55),    # 10:00-12:00, утро выходного
+    (10800, 21600, 0.20),
+    (21600, 37800, 0.25),
+]
+
+
+def pick_arrival(rng, weekend=False):
+    windows = WEEKEND_WINDOWS if weekend else ARRIVAL_WINDOWS
     x = rng.random()
     acc = 0.0
-    for lo, hi, w in ARRIVAL_WINDOWS:
+    for lo, hi, w in windows:
         acc += w
         if x <= acc:
             return rng.uniform(lo, hi)
@@ -1258,6 +1322,83 @@ def build_timeline(rng, shift_id, manager, visit_spans):
     }
 
 
+TARIFF_BY_WEALTH = {
+    "high": [("country_pro", 3800, 0.65), ("country", 2800, 0.35)],
+    "mid": [("country", 2800, 0.7), ("country_pro", 3800, 0.3)],
+    "low": [("country", 2800, 0.9), ("country_pro", 3800, 0.1)],
+}
+ADDONS_BY_WEALTH = {"high": 0.55, "mid": 0.3, "low": 0.12}
+ADDONS = [("tv_basic", 300), ("mesh_deco", 16000), ("router_cudy", 3500),
+          ("powerline", 1750), ("static_ip", 150)]
+
+
+def make_deal(rng, village, card):
+    """Что реально продали. Нужно, чтобы месячная сводка показывала выручку,
+    а не только проценты выполнения скрипта."""
+    wealth = village["profile"]["wealth"]
+    x = rng.random()
+    acc = 0.0
+    tariff, monthly = TARIFF_BY_WEALTH[wealth][-1][0], TARIFF_BY_WEALTH[wealth][-1][1]
+    for name, price, w in TARIFF_BY_WEALTH[wealth]:
+        acc += w
+        if x <= acc:
+            tariff, monthly = name, price
+            break
+    days = rng.choice([90, 90, 180, 365] if wealth == "high" else [90, 90, 180])
+    discount = {90: 0.57, 180: 0.54, 365: 0.5}[days]
+    addons = []
+    if rng.random() < ADDONS_BY_WEALTH[wealth]:
+        addons = [rng.choice(ADDONS)]
+        if wealth == "high" and rng.random() < 0.3:
+            addons.append(rng.choice(ADDONS))
+    upfront = {"full": 1000, "partial": 1000, "vyborgsky": 5000}[village["coverage"]]
+    return {
+        "tariff": tariff,
+        "subscription_days": days,
+        "monthly": round(monthly * discount),
+        "addons": [a for a, _ in addons],
+        "upfront": upfront + sum(p for _, p in addons if p > 1000),
+    }
+
+
+BUCKET_LABELS = {
+    "sold": "продано",
+    "handled": "обращение отработано",
+    "failed": "обращение проёбано",
+    "undersold": "не дожали",
+    "oversold": "переизбыток, навязали",
+    "noise": "шум, заходили поговорить",
+    "clean": "идеальный визит",
+}
+
+
+def classify_visit(card, outcome, steps):
+    """Корзина визита — то, чем руководитель меряет смену и месяц.
+
+    Считается по тем же данным, что видит агент, чтобы его сводку можно было
+    сравнить с разметкой один в один.
+    """
+    kinds = {e["kind"] for e in card["planted_errors"]}
+    gaps = [k for k, v in steps.items() if v["status"] in ("missed", "partial")]
+    # Обращение потеряно: заявку не оформили или оформили так, что по ней
+    # некуда ехать. Это вина менеджера, а не тяжёлый характер посетителя.
+    lost = steps.get("ticket", {}).get("status") == "missed" or "ticket_not_routable" in kinds
+
+    if outcome in ("no_business", "not_a_visit"):
+        return "oversold" if "upsell_pressure" in kinds else "noise"
+    if "upsell_pressure" in kinds:
+        return "oversold"
+    if lost:
+        return "failed"
+    if outcome == "application":
+        return "undersold" if "subscription" in gaps else "sold"
+    if outcome in ("thinking", "promised_callback", "rejected"):
+        return "undersold"
+    if not gaps and not kinds:
+        return "clean"
+    return "handled"
+
+
 def make_card(rng, village, d, shift_id, manager, vtype, ticket_id):
     name, _, age = rng.choice(VISITORS)
     if vtype == "billing_question":
@@ -1306,20 +1447,30 @@ def main():
     ticket_seq = 4400
     stats = {"visits": 0, "days": 0, "by_type": {}, "by_outcome": {}, "by_manager": {},
              "turns": 0, "with_companion": 0, "smalltalk_styles": {},
+             "by_village": {}, "by_weekday": {}, "buckets": {},
              "recorded_hours": 0, "speech_hours": 0.0}
     index = []
 
     for village in VILLAGES:
-        for day in range(10):
+        prof = village["profile"]
+        for day in range(village["days"]):
             d = village["start"] + timedelta(days=day)
             staff = VILLAGE_STAFF[village["id"]]
             manager = staff[day % len(staff)]
             shift_id = "{v}-{d}".format(v=village["id"], d=d.isoformat())
+            weekend = d.weekday() >= 5
 
-            # За смену приходят и по делу, и просто поговорить
-            plan = [weighted_type(rng) for _ in range(rng.randint(1, 5))]
-            plan += ["small_talk"] * rng.randint(0, 3)
-            arrivals = sorted(pick_arrival(rng) for _ in plan)
+            # Сколько людей зайдёт: характер посёлка умножается на день недели
+            base = prof["base_visits"] * WEEKDAY_FACTOR[d.weekday()]
+            n_business = max(1, int(round(rng.uniform(base * 0.6, base * 1.4))))
+            lo, hi = prof["smalltalk_per_day"]
+            n_small = rng.randint(lo, hi)
+            if weekend:
+                n_small += rng.randint(0, 1)
+
+            plan = [weighted_type(rng, prof["weights"]) for _ in range(n_business)]
+            plan += ["small_talk"] * n_small
+            arrivals = sorted(pick_arrival(rng, weekend) for _ in plan)
             rng.shuffle(plan)
 
             visits, cards, spans = [], [], []
@@ -1351,6 +1502,11 @@ def main():
                               "visit_id": card["visit_id"], "speakers": speakers})
 
                 card["expected_outcome"] = outcome
+                if outcome == "application":
+                    card["deal"] = make_deal(rng, village, card)
+                card["bucket"] = classify_visit(card, outcome, b.steps)
+                card["weekday"] = d.weekday()
+                card["weekend"] = weekend
                 card["expected_steps"] = b.steps
                 card["turns_count"] = len(b.turns)
                 card["speakers"] = speakers
@@ -1363,6 +1519,21 @@ def main():
                 stats["by_manager"][manager] = stats["by_manager"].get(manager, 0) + 1
                 if card.get("companion_role"):
                     stats["with_companion"] += 1
+                vstat = stats["by_village"].setdefault(village["name"], {
+                    "character": village["profile"]["character"], "visits": 0,
+                    "buckets": {}, "revenue_monthly": 0, "revenue_upfront": 0,
+                    "tickets_open": 0})
+                vstat["visits"] += 1
+                vstat["buckets"][card["bucket"]] = vstat["buckets"].get(card["bucket"], 0) + 1
+                stats["buckets"][card["bucket"]] = stats["buckets"].get(card["bucket"], 0) + 1
+                wd = stats["by_weekday"].setdefault(str(d.weekday()), {"visits": 0, "sold": 0})
+                wd["visits"] += 1
+                if card.get("deal"):
+                    wd["sold"] += 1
+                    vstat["revenue_monthly"] += card["deal"]["monthly"]
+                    vstat["revenue_upfront"] += card["deal"]["upfront"]
+                if card["bucket"] == "failed":
+                    vstat["tickets_open"] += 1
                 if "smalltalk_style" in card:
                     s = card["smalltalk_style"]
                     stats["smalltalk_styles"][s] = stats["smalltalk_styles"].get(s, 0) + 1
