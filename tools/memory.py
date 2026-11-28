@@ -80,8 +80,11 @@ def ensure_worktree():
     current = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     if current == BRANCH:
         return ROOT, False
-    listed = git("worktree", "list").stdout
-    if str(WORKTREE) not in listed:
+    # git печатает пути через прямой слэш даже на Windows, сравниваем нормализованно
+    listed = [Path(line.split(" ", 1)[1]).resolve()
+              for line in git("worktree", "list", "--porcelain").stdout.splitlines()
+              if line.startswith("worktree ")]
+    if WORKTREE.resolve() not in listed:
         if WORKTREE.exists() and any(WORKTREE.iterdir()):
             raise SystemExit("Папка %s занята, а рабочего дерева в ней нет." % WORKTREE)
         git("worktree", "add", "-q", str(WORKTREE), BRANCH)
