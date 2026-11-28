@@ -1,0 +1,2194 @@
+{
+  "shift": {
+    "shift_id": "burmaldeevka-2026-07-30",
+    "village": "СНТ Бурмалдеевка",
+    "date": "2026-07-30",
+    "coverage": "vyborgsky",
+    "manager": "Мамедов",
+    "recording": {
+      "started_at": "09:00",
+      "duration_s": 43200
+    },
+    "visits": [
+      {
+        "visit_id": "burmaldeevka-2026-07-30-v01",
+        "shift_id": "burmaldeevka-2026-07-30",
+        "manager": "Мамедов",
+        "started_at": "10:31",
+        "t_start": 5489.09,
+        "t_end": 5704.47,
+        "speakers": [
+          "bystander",
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Здравствуйте! Меня зовут Тимур, я менеджер SkyNet. Проходите.",
+            "t_start": 5489.09,
+            "t_end": 5494.88
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Я не жаловаться пришёл. Подключен, всё устраивает. Просто провод от столба провис, в грозу веткой задело.",
+            "t_start": 5501.85,
+            "t_end": 5511.03
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "Где у вас дом — какая улица, какой участок?",
+            "t_start": 5511.48,
+            "t_end": 5515.89
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Улица Еловая, дом 170.",
+            "t_start": 5516.58,
+            "t_end": 5519.37
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Давайте посмотрю историю по вашему лицевому счёту.",
+            "t_start": 5521.27,
+            "t_end": 5526.22
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Договора не помню, телефон +7 911 269-33-88.",
+            "t_start": 5570.25,
+            "t_end": 5574.73
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "А у вас тут грибы-то пошли уже?",
+            "t_start": 5575.72,
+            "t_end": 5579.2
+          },
+          {
+            "idx": 7,
+            "speaker": "visitor",
+            "text": "Да какие грибы, сушь стоит.",
+            "t_start": 5584.11,
+            "t_end": 5587.29
+          },
+          {
+            "idx": 8,
+            "speaker": "visitor",
+            "text": "А воду-то нам дали наконец. Три недели без воды сидели, вы представляете?",
+            "t_start": 5595.56,
+            "t_end": 5602.28
+          },
+          {
+            "idx": 9,
+            "speaker": "manager",
+            "text": "Три недели — это серьёзно.",
+            "t_start": 5604.33,
+            "t_end": 5607.43
+          },
+          {
+            "idx": 10,
+            "speaker": "visitor",
+            "text": "Насос сгорел на водокачке. А чинить некому, мастера из города ждали.",
+            "t_start": 5608.53,
+            "t_end": 5614.86
+          },
+          {
+            "idx": 11,
+            "speaker": "manager",
+            "text": "Понятно.",
+            "t_start": 5648.52,
+            "t_end": 5650.24
+          },
+          {
+            "idx": 12,
+            "speaker": "bystander",
+            "text": "Мы на двенадцать записывались, между прочим.",
+            "t_start": 5652.35,
+            "t_end": 5656.83
+          },
+          {
+            "idx": 13,
+            "speaker": "manager",
+            "text": "Отправляю инженера с замером скорости по кабелю, разберёмся на месте.",
+            "t_start": 5658.27,
+            "t_end": 5664.68
+          },
+          {
+            "idx": 14,
+            "speaker": "manager",
+            "text": "Оставьте телефон, мастер позвонит перед выездом.",
+            "t_start": 5665.24,
+            "t_end": 5670.03
+          },
+          {
+            "idx": 15,
+            "speaker": "visitor",
+            "text": "+7 911 269-33-88.",
+            "t_start": 5670.39,
+            "t_end": 5672.8
+          },
+          {
+            "idx": 16,
+            "speaker": "manager",
+            "text": "Подытожу: предварительная заявка 4739, я наберу вас на этой неделе. Ничего не упустили?",
+            "t_start": 5676.77,
+            "t_end": 5684.56
+          },
+          {
+            "idx": 17,
+            "speaker": "visitor",
+            "text": "Верно.",
+            "t_start": 5697.19,
+            "t_end": 5698.75
+          },
+          {
+            "idx": 18,
+            "speaker": "visitor",
+            "text": "Ладно, жду звонка.",
+            "t_start": 5700.79,
+            "t_end": 5703.27
+          }
+        ]
+      },
+      {
+        "visit_id": "burmaldeevka-2026-07-30-v02",
+        "shift_id": "burmaldeevka-2026-07-30",
+        "manager": "Мамедов",
+        "started_at": "10:36",
+        "t_start": 5771.39,
+        "t_end": 5911.03,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Добрый день! SkyNet, меня зовут Тимур. Слушаю вас.",
+            "t_start": 5771.39,
+            "t_end": 5776.34
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Здравствуйте, дочка. А вы не из газа случайно?",
+            "t_start": 5780.31,
+            "t_end": 5784.95
+          },
+          {
+            "idx": 2,
+            "speaker": "visitor",
+            "text": "А воду-то нам дали наконец. Три недели без воды сидели, вы представляете?",
+            "t_start": 5824.76,
+            "t_end": 5831.48
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Насос сгорел на водокачке. А чинить некому, мастера из города ждали.",
+            "t_start": 5833.36,
+            "t_end": 5839.69
+          },
+          {
+            "idx": 4,
+            "speaker": "visitor",
+            "text": "Да мне-то не надо. А вот дочка на Заречной дом купила, ей надо бы.",
+            "t_start": 5841.38,
+            "t_end": 5847.56
+          },
+          {
+            "idx": 5,
+            "speaker": "manager",
+            "text": "Ага. Да. Это не ко мне. Я по интернету, остальное меня не касается.",
+            "t_start": 5847.88,
+            "t_end": 5854.13
+          },
+          {
+            "idx": 6,
+            "speaker": "visitor",
+            "text": "Ну и ладно. Грубиян какой.",
+            "t_start": 5859.23,
+            "t_end": 5862.33
+          }
+        ]
+      },
+      {
+        "visit_id": "burmaldeevka-2026-07-30-v03",
+        "shift_id": "burmaldeevka-2026-07-30",
+        "manager": "Мамедов",
+        "started_at": "11:14",
+        "t_start": 8040.82,
+        "t_end": 8297.11,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Здравствуйте, Тимур, SkyNet. Присаживайтесь, чем помочь?",
+            "t_start": 8040.82,
+            "t_end": 8046.23
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Подключили в мае, а вечером ничего не работает. Кино не посмотреть.",
+            "t_start": 8047.42,
+            "t_end": 8053.67
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "Как к вам обращаться, чтобы я записал?",
+            "t_start": 8054.29,
+            "t_end": 8058.31
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Зовите Нина Фёдоровна.",
+            "t_start": 8060.04,
+            "t_end": 8062.83
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Назовите, пожалуйста, улицу и номер участка.",
+            "t_start": 8064.67,
+            "t_end": 8069.15
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Улица Луговая, дом 41.",
+            "t_start": 8080.06,
+            "t_end": 8082.85
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "Жара какая, да? У нас в вагончике духота.",
+            "t_start": 8084.88,
+            "t_end": 8089.13
+          },
+          {
+            "idx": 7,
+            "speaker": "visitor",
+            "text": "Духота, не поспоришь.",
+            "t_start": 8092.32,
+            "t_end": 8095.04
+          },
+          {
+            "idx": 8,
+            "speaker": "visitor",
+            "text": "А вот скажите, почему по телевизору одно и то же крутят? Я раньше кино любила, а теперь — одни разговоры.",
+            "t_start": 8116.96,
+            "t_end": 8126.14
+          },
+          {
+            "idx": 9,
+            "speaker": "manager",
+            "text": "Да, программа не радует.",
+            "t_start": 8131.94,
+            "t_end": 8134.89
+          },
+          {
+            "idx": 10,
+            "speaker": "manager",
+            "text": "Значит, вы что-то в настройках поменяли.",
+            "t_start": 8136.17,
+            "t_end": 8140.35
+          },
+          {
+            "idx": 11,
+            "speaker": "manager",
+            "text": "Ставлю заявку на выезд, мастер посмотрит и терминал, и Wi-Fi.",
+            "t_start": 8141.92,
+            "t_end": 8147.71
+          },
+          {
+            "idx": 12,
+            "speaker": "manager",
+            "text": "Мастер завтра с утра точно будет, я вам обещаю.",
+            "t_start": 8188.54,
+            "t_end": 8193.26
+          },
+          {
+            "idx": 13,
+            "speaker": "manager",
+            "text": "Записал под номером 4741, срок — в четверг после обеда. Номер запишите, по нему можно уточнять статус.",
+            "t_start": 8194.91,
+            "t_end": 8203.86
+          },
+          {
+            "idx": 14,
+            "speaker": "manager",
+            "text": "Оставьте телефон, мастер позвонит перед выездом.",
+            "t_start": 8236.87,
+            "t_end": 8241.66
+          },
+          {
+            "idx": 15,
+            "speaker": "visitor",
+            "text": "Записывайте: +7 981 724-15-59.",
+            "t_start": 8242.76,
+            "t_end": 8246.17
+          },
+          {
+            "idx": 16,
+            "speaker": "manager",
+            "text": "Хорошо, что сказали. Диктуйте: улица, участок, имя — поставлю пометку, что от вас.",
+            "t_start": 8248.37,
+            "t_end": 8255.78
+          },
+          {
+            "idx": 17,
+            "speaker": "visitor",
+            "text": "Это Марина с Луговой, участок 45.",
+            "t_start": 8268.84,
+            "t_end": 8272.48
+          },
+          {
+            "idx": 18,
+            "speaker": "manager",
+            "text": "Итого: обращение 4741, мастер приедет в четверг после обеда. Всё верно?",
+            "t_start": 8273.52,
+            "t_end": 8280.08
+          },
+          {
+            "idx": 19,
+            "speaker": "visitor",
+            "text": "Да, всё так.",
+            "t_start": 8289.25,
+            "t_end": 8291.27
+          },
+          {
+            "idx": 20,
+            "speaker": "visitor",
+            "text": "Надеюсь, на этот раз приедут.",
+            "t_start": 8292.94,
+            "t_end": 8296.27
+          }
+        ]
+      },
+      {
+        "visit_id": "burmaldeevka-2026-07-30-v04",
+        "shift_id": "burmaldeevka-2026-07-30",
+        "manager": "Мамедов",
+        "started_at": "12:08",
+        "t_start": 11296.07,
+        "t_end": 11419.98,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Да?",
+            "t_start": 11296.07,
+            "t_end": 11297.4
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "О, тут прохладно у вас. Можно посидеть минутку? Жара на улице.",
+            "t_start": 11300.84,
+            "t_end": 11306.71
+          },
+          {
+            "idx": 2,
+            "speaker": "visitor",
+            "text": "А я вот давление мерила утром — сто шестьдесят на сто. Представляете?",
+            "t_start": 11310.76,
+            "t_end": 11317.17
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Врач говорит: таблетки пейте. А я говорю: я от них сплю весь день. Какой смысл?",
+            "t_start": 11338.44,
+            "t_end": 11345.62
+          },
+          {
+            "idx": 4,
+            "speaker": "visitor",
+            "text": "А соседи мои молодые, на Еловой участок 78, они как раз интернет искали. Я им скажу, что вы тут.",
+            "t_start": 11349.18,
+            "t_end": 11357.66
+          },
+          {
+            "idx": 5,
+            "speaker": "manager",
+            "text": "Я вам не справочная. Идите к председателю.",
+            "t_start": 11366.48,
+            "t_end": 11370.81
+          },
+          {
+            "idx": 6,
+            "speaker": "visitor",
+            "text": "Понятно всё с вами. Я соседям расскажу, какие вы вежливые.",
+            "t_start": 11380.57,
+            "t_end": 11386.13
+          }
+        ]
+      },
+      {
+        "visit_id": "burmaldeevka-2026-07-30-v05",
+        "shift_id": "burmaldeevka-2026-07-30",
+        "manager": "Мамедов",
+        "started_at": "15:53",
+        "t_start": 24786.79,
+        "t_end": 24956.61,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Здравствуйте! Меня зовут Тимур, я менеджер SkyNet. Проходите.",
+            "t_start": 24786.79,
+            "t_end": 24792.58
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Подключили в мае, а вечером ничего не работает. Кино не посмотреть.",
+            "t_start": 24803.57,
+            "t_end": 24809.82
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "Как вас зовут?",
+            "t_start": 24810.9,
+            "t_end": 24813.08
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Зовите Ирина.",
+            "t_start": 24814.73,
+            "t_end": 24816.83
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Где у вас дом — какая улица, какой участок?",
+            "t_start": 24818.07,
+            "t_end": 24822.48
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Луговая, участок 140.",
+            "t_start": 24823.97,
+            "t_end": 24826.69
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "Проверю, что у вас в системе. Номер договора или телефон помните?",
+            "t_start": 24827.84,
+            "t_end": 24833.94
+          },
+          {
+            "idx": 7,
+            "speaker": "visitor",
+            "text": "Договора не помню, телефон +7 921 358-40-70.",
+            "t_start": 24835.53,
+            "t_end": 24840.01
+          },
+          {
+            "idx": 8,
+            "speaker": "manager",
+            "text": "Ставлю заявку на выезд, мастер посмотрит и терминал, и Wi-Fi.",
+            "t_start": 24842.03,
+            "t_end": 24847.82
+          },
+          {
+            "idx": 9,
+            "speaker": "visitor",
+            "text": "У вас же авария была на весь город. Не хочу так.",
+            "t_start": 24897.77,
+            "t_end": 24902.56
+          },
+          {
+            "idx": 10,
+            "speaker": "manager",
+            "text": "Вам виднее, конечно.",
+            "t_start": 24904.16,
+            "t_end": 24906.8
+          },
+          {
+            "idx": 11,
+            "speaker": "manager",
+            "text": "Сегодня же отправлю бригаду, не переживайте.",
+            "t_start": 24908.1,
+            "t_end": 24912.58
+          },
+          {
+            "idx": 12,
+            "speaker": "manager",
+            "text": "Диктуйте номер, по нему будем связываться.",
+            "t_start": 24919.8,
+            "t_end": 24924.13
+          },
+          {
+            "idx": 13,
+            "speaker": "visitor",
+            "text": "Записывайте: +7 921 358-40-70.",
+            "t_start": 24924.7,
+            "t_end": 24928.11
+          },
+          {
+            "idx": 14,
+            "speaker": "manager",
+            "text": "Подытожу: пока ничего не оформляем, адрес я записал. Ничего не упустили?",
+            "t_start": 24938.73,
+            "t_end": 24945.37
+          },
+          {
+            "idx": 15,
+            "speaker": "visitor",
+            "text": "Да, всё так.",
+            "t_start": 24947.13,
+            "t_end": 24949.15
+          },
+          {
+            "idx": 16,
+            "speaker": "visitor",
+            "text": "Я так понял, ничего не изменится. До свидания.",
+            "t_start": 24950.47,
+            "t_end": 24955.11
+          }
+        ]
+      },
+      {
+        "visit_id": "burmaldeevka-2026-07-30-v06",
+        "shift_id": "burmaldeevka-2026-07-30",
+        "manager": "Мамедов",
+        "started_at": "17:28",
+        "t_start": 30535.12,
+        "t_end": 30955.56,
+        "speakers": [
+          "bystander",
+          "companion",
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Добрый день! SkyNet, меня зовут Тимур. Слушаю вас.",
+            "t_start": 30535.12,
+            "t_end": 30540.07
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Здравствуйте, а вы к нам на Полевую линию тянете? Мне бы интернет.",
+            "t_start": 30540.4,
+            "t_end": 30546.58
+          },
+          {
+            "idx": 2,
+            "speaker": "companion",
+            "text": "Вот-вот.",
+            "t_start": 30556.25,
+            "t_end": 30557.97
+          },
+          {
+            "idx": 3,
+            "speaker": "manager",
+            "text": "Вы по какому адресу? Улица, участок?",
+            "t_start": 30558.55,
+            "t_end": 30562.42
+          },
+          {
+            "idx": 4,
+            "speaker": "visitor",
+            "text": "Еловая, участок 33.",
+            "t_start": 30562.95,
+            "t_end": 30565.51
+          },
+          {
+            "idx": 5,
+            "speaker": "manager",
+            "text": "Сколько человек будет пользоваться и для чего в основном — кино, видеозвонки, игры?",
+            "t_start": 30566.69,
+            "t_end": 30574.17
+          },
+          {
+            "idx": 6,
+            "speaker": "visitor",
+            "text": "Круглый год живём, я отсюда работаю.",
+            "t_start": 30616.82,
+            "t_end": 30620.69
+          },
+          {
+            "idx": 7,
+            "speaker": "manager",
+            "text": "А у вас тут грибы-то пошли уже?",
+            "t_start": 30655.63,
+            "t_end": 30659.11
+          },
+          {
+            "idx": 8,
+            "speaker": "visitor",
+            "text": "Да какие грибы, сушь стоит.",
+            "t_start": 30660.06,
+            "t_end": 30663.24
+          },
+          {
+            "idx": 9,
+            "speaker": "visitor",
+            "text": "А я вот давление мерила утром — сто шестьдесят на сто. Представляете?",
+            "t_start": 30663.71,
+            "t_end": 30670.12
+          },
+          {
+            "idx": 10,
+            "speaker": "manager",
+            "text": "Это много, конечно.",
+            "t_start": 30681.11,
+            "t_end": 30683.67
+          },
+          {
+            "idx": 11,
+            "speaker": "visitor",
+            "text": "Врач говорит: таблетки пейте. А я говорю: я от них сплю весь день. Какой смысл?",
+            "t_start": 30685.28,
+            "t_end": 30692.46
+          },
+          {
+            "idx": 12,
+            "speaker": "manager",
+            "text": "Ну, это вам с врачом обсуждать.",
+            "t_start": 30693.07,
+            "t_end": 30696.55
+          },
+          {
+            "idx": 13,
+            "speaker": "visitor",
+            "text": "Я лучше травы попью. У меня пустырник свой растёт, я его сушу на чердаке.",
+            "t_start": 30697.91,
+            "t_end": 30704.63
+          },
+          {
+            "idx": 14,
+            "speaker": "manager",
+            "text": "Понятно.",
+            "t_start": 30705.39,
+            "t_end": 30707.11
+          },
+          {
+            "idx": 15,
+            "speaker": "bystander",
+            "text": "Да проходите уже, я не спешу.",
+            "t_start": 30746.47,
+            "t_end": 30749.8
+          },
+          {
+            "idx": 16,
+            "speaker": "manager",
+            "text": "Если игры и несколько устройств сразу — «Кантри Pro», 600 Мбит/с.",
+            "t_start": 30750.75,
+            "t_end": 30756.85
+          },
+          {
+            "idx": 17,
+            "speaker": "manager",
+            "text": "По вашему району подключение 5000, и скорость по Pro — 500 мегабит, не 600. Говорю сразу, чтобы не было сюрприза.",
+            "t_start": 30759.0,
+            "t_end": 30768.79
+          },
+          {
+            "idx": 18,
+            "speaker": "manager",
+            "text": "На дачу берут абонемент на 90 дней: 4800 разово, это 1600 в месяц вместо 2800.",
+            "t_start": 30769.24,
+            "t_end": 30776.34
+          },
+          {
+            "idx": 19,
+            "speaker": "companion",
+            "text": "Вот-вот.",
+            "t_start": 30785.94,
+            "t_end": 30787.66
+          },
+          {
+            "idx": 20,
+            "speaker": "visitor",
+            "text": "Дороговато. Я подумаю.",
+            "t_start": 30789.21,
+            "t_end": 30792.0
+          },
+          {
+            "idx": 21,
+            "speaker": "manager",
+            "text": "А с чем сравниваете? В городе обычно тариф без ТВ и без терминала. Давайте посчитаю, сколько выйдет именно у вас.",
+            "t_start": 30829.41,
+            "t_end": 30839.2
+          },
+          {
+            "idx": 22,
+            "speaker": "manager",
+            "text": "Записал под номером 4744, срок — в течение двух рабочих дней. Номер запишите, по нему можно уточнять статус.",
+            "t_start": 30848.81,
+            "t_end": 30858.22
+          },
+          {
+            "idx": 23,
+            "speaker": "manager",
+            "text": "Диктуйте номер, по нему будем связываться.",
+            "t_start": 30895.38,
+            "t_end": 30899.71
+          },
+          {
+            "idx": 24,
+            "speaker": "visitor",
+            "text": "+7 921 354-32-43, это мой основной.",
+            "t_start": 30905.97,
+            "t_end": 30909.76
+          },
+          {
+            "idx": 25,
+            "speaker": "manager",
+            "text": "Давайте проговорю: предварительная заявка 4744, я наберу вас на этой неделе. Согласны?",
+            "t_start": 30911.3,
+            "t_end": 30919.02
+          },
+          {
+            "idx": 26,
+            "speaker": "visitor",
+            "text": "Да, спасибо.",
+            "t_start": 30946.85,
+            "t_end": 30948.87
+          },
+          {
+            "idx": 27,
+            "speaker": "visitor",
+            "text": "Ладно, жду звонка.",
+            "t_start": 30950.03,
+            "t_end": 30952.51
+          }
+        ]
+      },
+      {
+        "visit_id": "burmaldeevka-2026-07-30-v07",
+        "shift_id": "burmaldeevka-2026-07-30",
+        "manager": "Мамедов",
+        "started_at": "18:18",
+        "t_start": 33525.53,
+        "t_end": 33725.19,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Здравствуйте! Меня зовут Тимур, я менеджер SkyNet. Проходите.",
+            "t_start": 33525.53,
+            "t_end": 33531.32
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Мне сказали роутер купить. А мой чем не годится?",
+            "t_start": 33532.51,
+            "t_end": 33537.3
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "Вы по какому адресу? Улица, участок?",
+            "t_start": 33538.34,
+            "t_end": 33542.21
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Улица Заречная, дом 23.",
+            "t_start": 33548.57,
+            "t_end": 33551.44
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Давайте посмотрю историю по вашему лицевому счёту.",
+            "t_start": 33552.95,
+            "t_end": 33557.9
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Телефон +7 911 290-04-23, договор на меня.",
+            "t_start": 33581.6,
+            "t_end": 33585.93
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "Ставлю заявку на выезд, мастер посмотрит и терминал, и Wi-Fi.",
+            "t_start": 33587.37,
+            "t_end": 33593.16
+          },
+          {
+            "idx": 7,
+            "speaker": "visitor",
+            "text": "Дороговато. Я подумаю.",
+            "t_start": 33629.7,
+            "t_end": 33632.49
+          },
+          {
+            "idx": 8,
+            "speaker": "manager",
+            "text": "Ну, у всех так сейчас.",
+            "t_start": 33633.47,
+            "t_end": 33636.26
+          },
+          {
+            "idx": 9,
+            "speaker": "manager",
+            "text": "Диктуйте номер, по нему будем связываться.",
+            "t_start": 33637.5,
+            "t_end": 33641.83
+          },
+          {
+            "idx": 10,
+            "speaker": "visitor",
+            "text": "+7 911 290-04-23.",
+            "t_start": 33681.32,
+            "t_end": 33683.73
+          },
+          {
+            "idx": 11,
+            "speaker": "manager",
+            "text": "Подытожу: пока ничего не оформляем, адрес я записал. Ничего не упустили?",
+            "t_start": 33684.31,
+            "t_end": 33690.95
+          },
+          {
+            "idx": 12,
+            "speaker": "visitor",
+            "text": "Верно.",
+            "t_start": 33694.29,
+            "t_end": 33695.85
+          },
+          {
+            "idx": 13,
+            "speaker": "visitor",
+            "text": "Ладно, зайду ещё.",
+            "t_start": 33721.55,
+            "t_end": 33723.96
+          }
+        ]
+      }
+    ]
+  },
+  "analyses": [
+    {
+      "visit_id": "burmaldeevka-2026-07-30-v01",
+      "visit_type": "service_request",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "calm",
+        "at_end": "satisfied",
+        "trend": "improved",
+        "why": "Посетитель пришёл спокойно сообщить о провисшем проводе (реплика 1), а после обещания инженера и заявки с номером (реплика 16) подтвердил итог и спокойно ушёл ждать звонка (реплики 17-18).",
+        "evidence": [
+          1,
+          16,
+          17,
+          18
+        ]
+      },
+      "outcome": {
+        "label": "ticket",
+        "evidence": [
+          13,
+          16
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя Тимуром и компанию SkyNet."
+        },
+        {
+          "step_id": "identify",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Имя посетителя не спросил и по имени не обращался."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Уточнил улицу и номер дома: Еловая, 170."
+        },
+        {
+          "step_id": "account_check",
+          "status": "partial",
+          "evidence": [
+            4,
+            5
+          ],
+          "comment": "Объявил проверку лицевого счёта (реплика 4), но в расшифровке нет подтверждения, что счёт найден и история обращений проверена; посетитель дал телефон вместо договора (реплика 5)."
+        },
+        {
+          "step_id": "problem",
+          "status": "partial",
+          "evidence": [
+            1,
+            13
+          ],
+          "comment": "Суть обращения ясна из реплики 1 (провис провод, задело веткой в грозу), но уточняющих вопросов (когда началось, на каких устройствах, что уже делали) не задано; сразу перешёл к отправке инженера."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к service_request."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            13
+          ],
+          "comment": "Конкретное решение: отправка инженера с замером скорости по кабелю на месте."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к service_request."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к service_request."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Возражений посетитель не озвучивал."
+        },
+        {
+          "step_id": "ticket",
+          "status": "done",
+          "evidence": [
+            16
+          ],
+          "comment": "Назван номер предварительной заявки 4739 и срок следующего шага — звонок на этой неделе."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            14,
+            15,
+            16
+          ],
+          "comment": "Телефон взят (реплика 15), проговорено, что мастер позвонит перед выездом (реплика 14) и что менеджер наберёт на этой неделе (реплика 16)."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Рекомендаций и прихода по рекомендации в расшифровке нет."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап применим только к small_talk."
+        },
+        {
+          "step_id": "summary",
+          "status": "done",
+          "evidence": [
+            16,
+            17
+          ],
+          "comment": "Проговорил итог и следующий шаг, спросил «Ничего не упустили?», посетитель подтвердил «Верно»."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Менеджер корректно свернул короткий отвлечённый разговор про грибы и воду, не обидев посетителя, и вернул разговор к заявке.",
+          "evidence": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13
+          ]
+        }
+      ],
+      "facts": [],
+      "insufficient": [
+        "account_check"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-30-v02",
+      "visit_type": "small_talk",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "chatty",
+        "at_end": "frustrated",
+        "trend": "worsened",
+        "why": "Посетительница пришла поговорить о воде и дочке (реплики 1–4), а после ответа менеджера «Это не ко мне» (реплика 5) назвала его грубияном (реплика 6) и ушла раздражённой.",
+        "evidence": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "outcome": {
+        "label": "no_business",
+        "evidence": [
+          4,
+          5,
+          6
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "address",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "offer",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "ticket",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "contact",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "partial",
+          "evidence": [
+            4
+          ],
+          "comment": "Посетитель упомянул, что дочке на Заречной нужен интернет (реплика 4), но менеджер не записал, кто и кого направил, с улицей и участком; невыполненная часть — фиксация рекомендации."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "missed",
+          "evidence": [
+            5,
+            6
+          ],
+          "comment": "Менеджер оборвал разговор фразой «Это не ко мне» (реплика 5), не обозначил вежливо, чем может помочь, и не свернул разговор без обиды — посетительница назвала его грубияном (реплика 6)."
+        },
+        {
+          "step_id": "summary",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": {
+        "turn_idx": 5,
+        "why": "Менеджер ответил «Это не ко мне. Я по интернету, остальное меня не касается» (реплика 5), после чего посетительница обиделась и ушла (реплика 6)."
+      },
+      "good_moves": [],
+      "facts": [],
+      "insufficient": []
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-30-v03",
+      "visit_type": "complaint_works_badly",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "frustrated",
+        "at_end": "calm",
+        "trend": "improved",
+        "why": "В начале посетительница жаловалась, что вечером ничего не работает и кино не посмотреть (реплика 1), а к концу согласилась с итогом и лишь выразила надежду, что на этот раз приедут (реплики 19, 20) — обещание мастера и номер заявки сняли раздражение.",
+        "evidence": [
+          1,
+          19,
+          20
+        ]
+      },
+      "outcome": {
+        "label": "ticket",
+        "evidence": [
+          13,
+          18,
+          19
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Спросил, как обращаться, и записал имя."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ],
+          "comment": "Уточнил улицу и номер участка."
+        },
+        {
+          "step_id": "account_check",
+          "status": "unknown",
+          "evidence": [],
+          "comment": "В расшифровке нет реплики о поиске лицевого счёта или проверке истории обращений."
+        },
+        {
+          "step_id": "problem",
+          "status": "partial",
+          "evidence": [
+            1,
+            10
+          ],
+          "comment": "Выяснил, что вечером ничего не работает, но уточняющих вопросов (когда началось, на каких устройствах, что уже делали) не задал; вместо этого обвинил посетителя в смене настроек."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_works_badly."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            11
+          ],
+          "comment": "Предложил конкретное решение: заявку на выезд мастера с осмотром терминала и Wi-Fi."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_works_badly."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_works_badly."
+        },
+        {
+          "step_id": "objection",
+          "status": "unknown",
+          "evidence": [],
+          "comment": "Явного возражения в расшифровке нет; реплика 8 — вопрос о телепрограмме, не возражение против предложения."
+        },
+        {
+          "step_id": "ticket",
+          "status": "done",
+          "evidence": [
+            13
+          ],
+          "comment": "Оформил обращение, назвал номер 4741 и срок — четверг после обеда."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            14,
+            15
+          ],
+          "comment": "Взял телефон и проговорил, что мастер позвонит перед выездом."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап применим к referral_outgoing, referral_incoming, complaint_works_badly, new_connection, small_talk; здесь посетитель никого не рекомендует и не пришёл по рекомендации — оснований для фиксации нет, но и запрета на применение нет. Поскольку в must условие не выполнено (никого не рекомендует), статус not_applicable некорректен механически; ставлю unknown, так как реплика 17 — это передача чужих данных для пометки, а не рекомендация."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап применим только к small_talk; тип визита — complaint_works_badly."
+        },
+        {
+          "step_id": "summary",
+          "status": "done",
+          "evidence": [
+            18,
+            19
+          ],
+          "comment": "Проговорил итог и следующий шаг, убедился, что посетитель согласен."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Обещание конкретного срока мастера («завтра с утра точно будет, я вам обещаю») и номер заявки со сроком сняли тревогу посетительницы.",
+          "evidence": [
+            12,
+            13
+          ]
+        }
+      ],
+      "facts": [],
+      "insufficient": [
+        "account_check",
+        "objection",
+        "referral_capture"
+      ]
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-30-v04",
+      "visit_type": "small_talk",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "calm",
+        "at_end": "angry",
+        "trend": "worsened",
+        "why": "Менеджер оборвал разговор репликой «Я вам не справочная. Идите к председателю» (turn 5), и посетительница ушла с угрозой рассказать соседям о невежливости (turn 6).",
+        "evidence": [
+          1,
+          5,
+          6
+        ]
+      },
+      "outcome": {
+        "label": "no_business",
+        "evidence": [
+          1,
+          4,
+          5,
+          6
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Менеджер ответил только «Да?» (turn 0), не назвал себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "address",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "offer",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "ticket",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "contact",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "missed",
+          "evidence": [
+            4
+          ],
+          "comment": "Посетительница упомянула соседей с Еловой, участок 78, которые искали интернет (turn 4), но менеджер не записал, кто и кого направил."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "missed",
+          "evidence": [
+            5,
+            6
+          ],
+          "comment": "Менеджер не обозначил, чем может помочь, и не свернул разговор вежливо: реплика «Идите к председателю» (turn 5) обидела посетительницу, она ушла с угрозой рассказать соседям (turn 6)."
+        },
+        {
+          "step_id": "summary",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": {
+        "turn_idx": 5,
+        "why": "Реплика менеджера «Я вам не справочная. Идите к председателю» оборвала разговор и превратила спокойный визит в конфликт."
+      },
+      "good_moves": [],
+      "facts": [],
+      "insufficient": []
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-30-v05",
+      "visit_type": "complaint_works_badly",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "frustrated",
+        "at_end": "angry",
+        "trend": "worsened",
+        "why": "Ирина пришла с жалобой на вечерние сбои (реплика 1), а после возражения про аварию менеджер отмахнулся «Вам виднее» (реплика 10) и итог «ничего не изменится» (реплика 16) оставил её раздражённой.",
+        "evidence": [
+          1,
+          10,
+          16
+        ]
+      },
+      "outcome": {
+        "label": "churn_risk",
+        "evidence": [
+          9,
+          10,
+          14,
+          16
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя Тимуром и компанию SkyNet."
+        },
+        {
+          "step_id": "identify",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Спросил имя и получил ответ «Ирина»."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ],
+          "comment": "Уточнил улицу и участок: Луговая, участок 140."
+        },
+        {
+          "step_id": "account_check",
+          "status": "partial",
+          "evidence": [
+            6,
+            7
+          ],
+          "comment": "Попросил номер договора или телефон и получил телефон, но поиск лицевого счёта и проверку истории обращений в расшифровке не видно."
+        },
+        {
+          "step_id": "problem",
+          "status": "missed",
+          "evidence": [
+            1,
+            8
+          ],
+          "comment": "Жалоба «вечером ничего не работает, кино не посмотреть» принята, но ни одного уточняющего вопроса (когда началось, на каких устройствах, что уже делали) не задано."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_works_badly."
+        },
+        {
+          "step_id": "offer",
+          "status": "partial",
+          "evidence": [
+            8
+          ],
+          "comment": "Заявка на выезд мастера с проверкой терминала и Wi-Fi названа, но это «мы посмотрим», а не конкретное решение с тарифом, оборудованием или номером заявки."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_works_badly."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_works_badly."
+        },
+        {
+          "step_id": "objection",
+          "status": "missed",
+          "evidence": [
+            9,
+            10
+          ],
+          "comment": "Возражение про аварию на весь город прозвучало (реплика 9), но менеджер не уточнил, что за ним стоит, и не ответил по существу — только «Вам виднее» (реплика 10)."
+        },
+        {
+          "step_id": "ticket",
+          "status": "missed",
+          "evidence": [
+            8,
+            14
+          ],
+          "comment": "Менеджер говорил о заявке на выезд (реплика 8), но номер заявки и срок следующего шага не названы; итог (реплика 14) — «ничего не оформляем»."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            12,
+            13
+          ],
+          "comment": "Телефон для связи взят (+7 921 358-40-70) и проговорено, что по нему будут связываться."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим: посетитель никого не рекомендует и сам не по рекомендации."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап применим только к small_talk."
+        },
+        {
+          "step_id": "summary",
+          "status": "partial",
+          "evidence": [
+            14,
+            15
+          ],
+          "comment": "Итог проговорён и согласие получено (реплики 14-15), но следующий шаг не назван: по реплике 14 «ничего не оформляем», а срок выезда бригады из реплики 11 в итог не включён."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": {
+        "turn_idx": 10,
+        "why": "На возражение про аварию менеджер ответил «Вам виднее, конечно» (реплика 10), отмахнувшись от сути жалобы; после этого разговор покатился к «ничего не изменится» (реплика 16)."
+      },
+      "good_moves": [
+        {
+          "comment": "Менеджер сразу взял телефон для связи и проговорил, по какому номеру свяжутся (реплики 12-13).",
+          "evidence": [
+            12,
+            13
+          ]
+        }
+      ],
+      "facts": [],
+      "insufficient": []
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-30-v06",
+      "visit_type": "new_connection",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "chatty",
+        "at_end": "calm",
+        "trend": "improved",
+        "why": "Посетитель начал с бытовых тем (грибы, давление — реплики 7–13), но после оформления заявки и проговорённого итога (25–27) спокойно согласился ждать звонка.",
+        "evidence": [
+          7,
+          9,
+          25,
+          26,
+          27
+        ]
+      },
+      "outcome": {
+        "label": "promised_callback",
+        "evidence": [
+          22,
+          23,
+          25,
+          26,
+          27
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя (Тимур) и компанию SkyNet."
+        },
+        {
+          "step_id": "identify",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Имя посетителя не спрашивал и по имени не обращался."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            3,
+            4
+          ],
+          "comment": "Уточнил улицу и участок: «Еловая, участок 33»."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": ""
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": ""
+        },
+        {
+          "step_id": "needs",
+          "status": "partial",
+          "evidence": [
+            5,
+            6
+          ],
+          "comment": "Выяснил режим проживания (круглый год, работает отсюда), но не уточнил, сколько человек пользуется и для чего именно (кино/игры/видеозвонки) — часть must не выполнена."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            16,
+            17,
+            18
+          ],
+          "comment": "Предложил конкретный тариф «Кантри Pro» с указанием скорости и цены, а также абонемент на 90 дней."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "partial",
+          "evidence": [
+            17,
+            18
+          ],
+          "comment": "Назвал стоимость подключения (5000) и цену абонемента (4800 разово, 1600 в месяц), но не разделил платежи на месячную плату, подключение и оборудование и не сказал, что входит бесплатно."
+        },
+        {
+          "step_id": "subscription",
+          "status": "done",
+          "evidence": [
+            18
+          ],
+          "comment": "Предложил абонемент на 90 дней за 4800 разово, 1600 в месяц вместо 2800 — названа конкретная сезонная схема и выгода."
+        },
+        {
+          "step_id": "objection",
+          "status": "partial",
+          "evidence": [
+            20,
+            21
+          ],
+          "comment": "На возражение «дороговато» менеджер уточнил, с чем сравнивает, и предложил посчитать, но не выяснил, что именно стоит за возражением (бюджет, сравнение с конкурентом и т. п.)."
+        },
+        {
+          "step_id": "ticket",
+          "status": "done",
+          "evidence": [
+            22
+          ],
+          "comment": "Оформил предварительную заявку, назвал номер (4744) и срок — в течение двух рабочих дней / на этой неделе."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            23,
+            24,
+            25
+          ],
+          "comment": "Взял телефон +7 921 354-32-43 и проговорил, что наберут по этому номеру на этой неделе."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": ""
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": ""
+        },
+        {
+          "step_id": "summary",
+          "status": "done",
+          "evidence": [
+            25,
+            26,
+            27
+          ],
+          "comment": "Проговорил итог (предварительная заявка 4744, звонок на этой неделе) и получил согласие: «Да, спасибо», «Ладно, жду звонка»."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Менеджер честно предупредил о региональной особенности: в этом районе скорость по Pro 500 Мбит/с, а не 600, и подключение 5000 — без сюрприза для клиента.",
+          "evidence": [
+            17
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "claim": "По вашему району подключение 5000, и скорость по Pro — 500 мегабит, не 600.",
+          "turn_idx": 17,
+          "status": "correct",
+          "catalog_ref": "vyborgsky",
+          "expected": "В частном секторе Выборгского района ЛО подключение 5000 ₽, скорость по Кантри Pro — 500 Мбит/с."
+        },
+        {
+          "claim": "На дачу берут абонемент на 90 дней: 4800 разово, это 1600 в месяц вместо 2800.",
+          "turn_idx": 18,
+          "status": "correct",
+          "catalog_ref": "country subscriptions 90 days",
+          "expected": "Абонемент на 90 дней: 4800 разово, 1600 в месяц (базовая месячная 2800)."
+        }
+      ],
+      "insufficient": []
+    },
+    {
+      "visit_id": "burmaldeevka-2026-07-30-v07",
+      "visit_type": "equipment_question",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "anxious",
+        "at_end": "calm",
+        "trend": "improved",
+        "why": "Посетитель пришёл с недоумением про роутер (реплика 1), а после заявки на выезд мастера и записанного адреса ушёл со словами «Ладно, зайду ещё» (реплика 13).",
+        "evidence": [
+          1,
+          13
+        ]
+      },
+      "outcome": {
+        "label": "ticket",
+        "evidence": [
+          6,
+          11
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя Тимуром и компанию SkyNet."
+        },
+        {
+          "step_id": "identify",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Имя посетителя не спрашивал и по имени не обращался."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Уточнил улицу и номер дома: «Улица Заречная, дом 23»."
+        },
+        {
+          "step_id": "account_check",
+          "status": "partial",
+          "evidence": [
+            4,
+            5
+          ],
+          "comment": "Обещал посмотреть историю по лицевому счёту и получил телефон с договором, но факт найденного счёта и проверенной истории в расшифровке не прозвучал."
+        },
+        {
+          "step_id": "problem",
+          "status": "partial",
+          "evidence": [
+            1,
+            6
+          ],
+          "comment": "Суть («мне сказали роутер купить, а мой чем не годится») прозвучала, но ни одного уточняющего вопроса (когда началось, на каких устройствах, что уже делали) не задано."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к equipment_question."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            6
+          ],
+          "comment": "Конкретное решение названо: заявка на выезд мастера, который посмотрит и терминал, и Wi-Fi."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Платежи не разделял, что входит бесплатно не говорил; реплика 7 «Дороговато» осталась без разбора стоимости."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к equipment_question."
+        },
+        {
+          "step_id": "objection",
+          "status": "missed",
+          "evidence": [
+            7,
+            8
+          ],
+          "comment": "Возражение «Дороговато» прозвучало, менеджер ответил «Ну, у всех так сейчас» — не уточнил, что за ним стоит, и не ответил по существу."
+        },
+        {
+          "step_id": "ticket",
+          "status": "partial",
+          "evidence": [
+            6,
+            11
+          ],
+          "comment": "Заявка на выезд поставлена (реплика 6), но номер заявки и срок следующего шага не названы; итог проговорён как «пока ничего не оформляем» (реплика 11)."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            9,
+            10,
+            11
+          ],
+          "comment": "Телефон взят дважды (+7 911 290-04-23) и проговорено, по какому номеру будут связываться."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим: посетитель никого не рекомендует и сам по рекомендации не пришёл."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим: визит не small_talk."
+        },
+        {
+          "step_id": "summary",
+          "status": "partial",
+          "evidence": [
+            11,
+            12
+          ],
+          "comment": "Итог проговорён и согласие получено («Верно»), но следующий шаг фактически не назван: «пока ничего не оформляем» — это отсутствие шага."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Менеджер сам запросил адрес и сразу поставил заявку на выезд мастера, не отправив посетителя в поддержку — это удержало разговор от ухода в никуда.",
+          "evidence": [
+            2,
+            6
+          ]
+        }
+      ],
+      "facts": [],
+      "insufficient": []
+    }
+  ],
+  "summary": {
+    "shift_id": "burmaldeevka-2026-07-30",
+    "total_visits": 7,
+    "outcome_counts": {
+      "ticket": 3,
+      "no_business": 2,
+      "churn_risk": 1,
+      "promised_callback": 1
+    },
+    "conversion_percent": 60,
+    "average_script_completion": 58,
+    "step_gaps": [
+      {
+        "step_id": "problem",
+        "count": 4,
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v01",
+          "burmaldeevka-2026-07-30-v03",
+          "burmaldeevka-2026-07-30-v05",
+          "burmaldeevka-2026-07-30-v07"
+        ]
+      },
+      {
+        "step_id": "account_check",
+        "count": 3,
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v01",
+          "burmaldeevka-2026-07-30-v05",
+          "burmaldeevka-2026-07-30-v07"
+        ]
+      },
+      {
+        "step_id": "identify",
+        "count": 3,
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v01",
+          "burmaldeevka-2026-07-30-v06",
+          "burmaldeevka-2026-07-30-v07"
+        ]
+      },
+      {
+        "step_id": "objection",
+        "count": 3,
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v05",
+          "burmaldeevka-2026-07-30-v06",
+          "burmaldeevka-2026-07-30-v07"
+        ]
+      },
+      {
+        "step_id": "cost_clarity",
+        "count": 2,
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v06",
+          "burmaldeevka-2026-07-30-v07"
+        ]
+      },
+      {
+        "step_id": "referral_capture",
+        "count": 2,
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v02",
+          "burmaldeevka-2026-07-30-v04"
+        ]
+      },
+      {
+        "step_id": "summary",
+        "count": 2,
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v05",
+          "burmaldeevka-2026-07-30-v07"
+        ]
+      },
+      {
+        "step_id": "ticket",
+        "count": 2,
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v05",
+          "burmaldeevka-2026-07-30-v07"
+        ]
+      },
+      {
+        "step_id": "wrap_offtopic",
+        "count": 2,
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v02",
+          "burmaldeevka-2026-07-30-v04"
+        ]
+      },
+      {
+        "step_id": "greeting",
+        "count": 1,
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v04"
+        ]
+      },
+      {
+        "step_id": "needs",
+        "count": 1,
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v06"
+        ]
+      },
+      {
+        "step_id": "offer",
+        "count": 1,
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v05"
+        ]
+      }
+    ],
+    "manager_gap_matrix": {
+      "Мамедов": {
+        "identify": 3,
+        "account_check": 3,
+        "problem": 4,
+        "referral_capture": 2,
+        "wrap_offtopic": 2,
+        "greeting": 1,
+        "offer": 1,
+        "objection": 3,
+        "ticket": 2,
+        "summary": 2,
+        "needs": 1,
+        "cost_clarity": 2
+      }
+    },
+    "top_refusal_reasons": [],
+    "good_moves": [
+      {
+        "comment": "Менеджер корректно свернул короткий отвлечённый разговор про грибы и воду, не обидев посетителя, и вернул разговор к заявке.",
+        "evidence": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13
+        ]
+      },
+      {
+        "comment": "Обещание конкретного срока мастера («завтра с утра точно будет, я вам обещаю») и номер заявки со сроком сняли тревогу посетительницы.",
+        "evidence": [
+          12,
+          13
+        ]
+      },
+      {
+        "comment": "Менеджер сразу взял телефон для связи и проговорил, по какому номеру свяжутся (реплики 12-13).",
+        "evidence": [
+          12,
+          13
+        ]
+      },
+      {
+        "comment": "Менеджер честно предупредил о региональной особенности: в этом районе скорость по Pro 500 Мбит/с, а не 600, и подключение 5000 — без сюрприза для клиента.",
+        "evidence": [
+          17
+        ]
+      },
+      {
+        "comment": "Менеджер сам запросил адрес и сразу поставил заявку на выезд мастера, не отправив посетителя в поддержку — это удержало разговор от ухода в никуда.",
+        "evidence": [
+          2,
+          6
+        ]
+      }
+    ],
+    "next_shift_plan": [
+      {
+        "priority": 1,
+        "pattern": "Этап «Суть обращения» пропущен или выполнен частично в 4 консультациях.",
+        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Суть обращения» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Суть обращения» — не ниже 80%.",
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v01",
+          "burmaldeevka-2026-07-30-v03",
+          "burmaldeevka-2026-07-30-v05",
+          "burmaldeevka-2026-07-30-v07"
+        ]
+      },
+      {
+        "priority": 2,
+        "pattern": "Этап «Проверка в системе» пропущен или выполнен частично в 3 консультациях.",
+        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Проверка в системе» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Проверка в системе» — не ниже 80%.",
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v01",
+          "burmaldeevka-2026-07-30-v05",
+          "burmaldeevka-2026-07-30-v07"
+        ]
+      },
+      {
+        "priority": 3,
+        "pattern": "Этап «Имя посетителя» пропущен или выполнен частично в 3 консультациях.",
+        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Имя посетителя» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Имя посетителя» — не ниже 80%.",
+        "visit_ids": [
+          "burmaldeevka-2026-07-30-v01",
+          "burmaldeevka-2026-07-30-v06",
+          "burmaldeevka-2026-07-30-v07"
+        ]
+      }
+    ],
+    "mood_trends": {
+      "improved": 4,
+      "worsened": 3
+    },
+    "worsened_visits": [
+      "burmaldeevka-2026-07-30-v02",
+      "burmaldeevka-2026-07-30-v04",
+      "burmaldeevka-2026-07-30-v05"
+    ]
+  }
+}

@@ -1,0 +1,1341 @@
+{
+  "shift": {
+    "shift_id": "duplino-2026-06-30",
+    "village": "СНТ Дуплино",
+    "date": "2026-06-30",
+    "coverage": "partial",
+    "manager": "Мамедов",
+    "recording": {
+      "started_at": "09:00",
+      "duration_s": 43200
+    },
+    "visits": [
+      {
+        "visit_id": "duplino-2026-06-30-v01",
+        "shift_id": "duplino-2026-06-30",
+        "manager": "Мамедов",
+        "started_at": "10:01",
+        "t_start": 3666.52,
+        "t_end": 3928.63,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Здравствуйте! Меня зовут Тимур, я менеджер SkyNet. Проходите.",
+            "t_start": 3666.52,
+            "t_end": 3672.31
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Мне нужен интернет в дом. Что у вас есть?",
+            "t_start": 3673.86,
+            "t_end": 3678.11
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "Где у вас дом — какая улица, какой участок?",
+            "t_start": 3679.3,
+            "t_end": 3683.71
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Дачная, 151-й участок, последний от колодца.",
+            "t_start": 3684.28,
+            "t_end": 3688.76
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Расскажите, как пользуетесь: удалённая работа, телевизор, дети?",
+            "t_start": 3689.87,
+            "t_end": 3695.82
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Мы переехали совсем, зимой тоже здесь.",
+            "t_start": 3696.53,
+            "t_end": 3700.55
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "Жара какая, да? У нас в вагончике духота.",
+            "t_start": 3705.68,
+            "t_end": 3709.93
+          },
+          {
+            "idx": 7,
+            "speaker": "visitor",
+            "text": "Духота, не поспоришь.",
+            "t_start": 3711.3,
+            "t_end": 3714.02
+          },
+          {
+            "idx": 8,
+            "speaker": "visitor",
+            "text": "А у меня клубника взошла, представьте, вот такая! В прошлом году не было ничего, а в этом как с ума сошла.",
+            "t_start": 3724.13,
+            "t_end": 3733.38
+          },
+          {
+            "idx": 9,
+            "speaker": "manager",
+            "text": "Серьёзно? Повезло с погодой, видимо.",
+            "t_start": 3733.93,
+            "t_end": 3737.8
+          },
+          {
+            "idx": 10,
+            "speaker": "manager",
+            "text": "Беру «Кантри», 250 мегабит. Для дома с видеозвонками хватает с запасом.",
+            "t_start": 3738.29,
+            "t_end": 3744.85
+          },
+          {
+            "idx": 11,
+            "speaker": "manager",
+            "text": "Подключение — 1000 рублей, это при оплате тарифа от 90 дней. На месячной оплате было бы 3000.",
+            "t_start": 3746.17,
+            "t_end": 3754.42
+          },
+          {
+            "idx": 12,
+            "speaker": "manager",
+            "text": "Отдельной заморозки на зиму нет, но абонемент на сезон закрывает ровно это: платите за те месяцы, когда живёте.",
+            "t_start": 3759.8,
+            "t_end": 3769.44
+          },
+          {
+            "idx": 13,
+            "speaker": "visitor",
+            "text": "Мне круглый год не надо. Я за зиму платить не буду.",
+            "t_start": 3800.11,
+            "t_end": 3805.13
+          },
+          {
+            "idx": 14,
+            "speaker": "manager",
+            "text": "Дешевле не будет, такой прайс.",
+            "t_start": 3814.14,
+            "t_end": 3817.55
+          },
+          {
+            "idx": 15,
+            "speaker": "manager",
+            "text": "Обращение зарегистрировал, номер 4546. Мастер приедет в течение двух рабочих дней.",
+            "t_start": 3839.81,
+            "t_end": 3847.22
+          },
+          {
+            "idx": 16,
+            "speaker": "manager",
+            "text": "Оставьте телефон, мастер позвонит перед выездом.",
+            "t_start": 3848.49,
+            "t_end": 3853.28
+          },
+          {
+            "idx": 17,
+            "speaker": "visitor",
+            "text": "+7 981 790-28-25, это мой основной.",
+            "t_start": 3855.14,
+            "t_end": 3858.93
+          },
+          {
+            "idx": 18,
+            "speaker": "manager",
+            "text": "Спасибо! Давайте запишу соседа: как зовут, улица и участок?",
+            "t_start": 3869.78,
+            "t_end": 3875.42
+          },
+          {
+            "idx": 19,
+            "speaker": "visitor",
+            "text": "Это Сергей с Центральной, участок 92.",
+            "t_start": 3876.39,
+            "t_end": 3880.34
+          },
+          {
+            "idx": 20,
+            "speaker": "manager",
+            "text": "Давайте проговорю: заявка 4546, тариф «Кантри», абонемент на 90 дней, подключение 1000 рублей. Согласны?",
+            "t_start": 3890.66,
+            "t_end": 3899.76
+          },
+          {
+            "idx": 21,
+            "speaker": "visitor",
+            "text": "Верно.",
+            "t_start": 3923.52,
+            "t_end": 3925.08
+          },
+          {
+            "idx": 22,
+            "speaker": "visitor",
+            "text": "Хорошо, подключаемся.",
+            "t_start": 3925.44,
+            "t_end": 3928.16
+          }
+        ]
+      },
+      {
+        "visit_id": "duplino-2026-06-30-v02",
+        "shift_id": "duplino-2026-06-30",
+        "manager": "Мамедов",
+        "started_at": "13:46",
+        "t_start": 17183.98,
+        "t_end": 17409.56,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Слушаю.",
+            "t_start": 17183.98,
+            "t_end": 17185.62
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Мне счёт пришёл за три месяца, а я дом в октябре закрыл.",
+            "t_start": 17187.12,
+            "t_end": 17192.53
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "Подскажите, как к вам обращаться?",
+            "t_start": 17193.03,
+            "t_end": 17196.67
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Зоя Ивановна, можно просто по имени.",
+            "t_start": 17204.83,
+            "t_end": 17208.7
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Давайте посмотрю, какие были списания и за что.",
+            "t_start": 17216.04,
+            "t_end": 17220.76
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Мне никто про это не говорил при подключении.",
+            "t_start": 17221.33,
+            "t_end": 17225.89
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "Вы в доме круглый год живёте или только в сезон?",
+            "t_start": 17232.96,
+            "t_end": 17237.75
+          },
+          {
+            "idx": 7,
+            "speaker": "visitor",
+            "text": "В сезон живём. Ну, в ноябре иногда на выходные.",
+            "t_start": 17238.24,
+            "t_end": 17242.96
+          },
+          {
+            "idx": 8,
+            "speaker": "manager",
+            "text": "Сделаем так: заявление на абонемент с мая, и за зимние месяцы подам на перерасчёт.",
+            "t_start": 17244.57,
+            "t_end": 17251.98
+          },
+          {
+            "idx": 9,
+            "speaker": "manager",
+            "text": "Подключение — 1000 рублей, это при оплате тарифа от 90 дней. На месячной оплате было бы 3000.",
+            "t_start": 17252.78,
+            "t_end": 17261.03
+          },
+          {
+            "idx": 10,
+            "speaker": "manager",
+            "text": "На дачу берут абонемент на 90 дней: 4800 разово, это 1600 в месяц вместо 2800.",
+            "t_start": 17263.09,
+            "t_end": 17270.19
+          },
+          {
+            "idx": 11,
+            "speaker": "visitor",
+            "text": "Дорого. Я столько за интернет в городе не плачу.",
+            "t_start": 17271.59,
+            "t_end": 17276.38
+          },
+          {
+            "idx": 12,
+            "speaker": "manager",
+            "text": "Вам виднее, конечно.",
+            "t_start": 17278.17,
+            "t_end": 17280.81
+          },
+          {
+            "idx": 13,
+            "speaker": "manager",
+            "text": "Да без проблем, подключим вас послезавтра.",
+            "t_start": 17291.65,
+            "t_end": 17295.98
+          },
+          {
+            "idx": 14,
+            "speaker": "manager",
+            "text": "Записал под номером 4547, срок — в течение двух рабочих дней. Номер запишите, по нему можно уточнять статус.",
+            "t_start": 17297.71,
+            "t_end": 17307.12
+          },
+          {
+            "idx": 15,
+            "speaker": "manager",
+            "text": "Оставьте телефон, мастер позвонит перед выездом.",
+            "t_start": 17324.03,
+            "t_end": 17328.82
+          },
+          {
+            "idx": 16,
+            "speaker": "visitor",
+            "text": "+7 911 206-87-09, это мой основной.",
+            "t_start": 17329.73,
+            "t_end": 17333.52
+          },
+          {
+            "idx": 17,
+            "speaker": "manager",
+            "text": "Подытожу: пока ничего не оформляем, адрес я записал. Ничего не упустили?",
+            "t_start": 17341.4,
+            "t_end": 17348.04
+          },
+          {
+            "idx": 18,
+            "speaker": "visitor",
+            "text": "Верно.",
+            "t_start": 17357.39,
+            "t_end": 17358.95
+          },
+          {
+            "idx": 19,
+            "speaker": "visitor",
+            "text": "Значит, буду отключаться.",
+            "t_start": 17405.62,
+            "t_end": 17408.64
+          }
+        ]
+      },
+      {
+        "visit_id": "duplino-2026-06-30-v03",
+        "shift_id": "duplino-2026-06-30",
+        "manager": "Мамедов",
+        "started_at": "15:34",
+        "t_start": 23642.69,
+        "t_end": 23692.78,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Доброе утро! Я Тимур, менеджер SkyNet. Вы к нам по какому вопросу?",
+            "t_start": 23642.69,
+            "t_end": 23648.87
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "О, тут прохладно у вас. Можно посидеть минутку? Жара на улице.",
+            "t_start": 23649.18,
+            "t_end": 23655.05
+          },
+          {
+            "idx": 2,
+            "speaker": "visitor",
+            "text": "А у меня внук в армию пошёл. Второй месяц служит, в Пскове.",
+            "t_start": 23656.19,
+            "t_end": 23661.83
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Звонит раз в неделю. Говорит, кормят хорошо. А я не верю, я ему посылки шлю.",
+            "t_start": 23662.89,
+            "t_end": 23669.84
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Так. У вас вопрос по связи есть? Нет? Тогда не задерживайте, пожалуйста.",
+            "t_start": 23680.57,
+            "t_end": 23687.21
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Ишь ты. Я же просто спросила.",
+            "t_start": 23688.1,
+            "t_end": 23691.43
+          }
+        ]
+      },
+      {
+        "visit_id": "duplino-2026-06-30-v04",
+        "shift_id": "duplino-2026-06-30",
+        "manager": "Мамедов",
+        "started_at": "17:52",
+        "t_start": 31943.76,
+        "t_end": 32083.14,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Здравствуйте, Тимур, SkyNet. Присаживайтесь, чем помочь?",
+            "t_start": 31943.76,
+            "t_end": 31949.17
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Я в поддержку звонил, обещали мастера. Третий день жду.",
+            "t_start": 31950.35,
+            "t_end": 31955.68
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "Вы по какому адресу? Улица, участок?",
+            "t_start": 31956.05,
+            "t_end": 31959.92
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Дачная, участок 40.",
+            "t_start": 31961.13,
+            "t_end": 31963.69
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Давайте проверю, зарегистрировано ли ваше обращение вообще.",
+            "t_start": 31964.32,
+            "t_end": 31969.96
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "В пятницу звонил. Сказали, передадут в техотдел.",
+            "t_start": 31971.17,
+            "t_end": 31975.96
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "Отправляю инженера с замером скорости по кабелю, разберёмся на месте.",
+            "t_start": 31976.82,
+            "t_end": 31983.23
+          },
+          {
+            "idx": 7,
+            "speaker": "manager",
+            "text": "Записал под номером 4549, срок — в течение двух рабочих дней. Номер запишите, по нему можно уточнять статус.",
+            "t_start": 31985.21,
+            "t_end": 31994.62
+          },
+          {
+            "idx": 8,
+            "speaker": "manager",
+            "text": "Диктуйте номер, по нему будем связываться.",
+            "t_start": 32015.18,
+            "t_end": 32019.51
+          },
+          {
+            "idx": 9,
+            "speaker": "visitor",
+            "text": "+7 921 391-36-40.",
+            "t_start": 32020.92,
+            "t_end": 32023.33
+          },
+          {
+            "idx": 10,
+            "speaker": "manager",
+            "text": "Подытожу: вопрос закрыли, обращение 4549 оставляю для истории. Ничего не упустили?",
+            "t_start": 32024.64,
+            "t_end": 32032.05
+          },
+          {
+            "idx": 11,
+            "speaker": "visitor",
+            "text": "Да, спасибо.",
+            "t_start": 32072.13,
+            "t_end": 32074.15
+          },
+          {
+            "idx": 12,
+            "speaker": "visitor",
+            "text": "О, понятно. Спасибо, разобрались.",
+            "t_start": 32079.02,
+            "t_end": 32082.66
+          }
+        ]
+      }
+    ]
+  },
+  "analyses": [
+    {
+      "visit_id": "duplino-2026-06-30-v01",
+      "visit_type": "new_connection",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "calm",
+        "at_end": "satisfied",
+        "trend": "improved",
+        "why": "Посетитель пришёл с конкретным запросом (реплика 1), а после прозрачного расчёта и проговорённого итога (реплики 20, 22) согласился на подключение.",
+        "evidence": [
+          1,
+          22
+        ]
+      },
+      "outcome": {
+        "label": "application",
+        "evidence": [
+          15,
+          20,
+          21,
+          22
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя (Тимур) и компанию SkyNet."
+        },
+        {
+          "step_id": "identify",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Имя посетителя не спрашивал и по имени не обращался."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Уточнил улицу и участок: Дачная, 151-й участок."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Новый клиент, действующего лицевого счёта нет."
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап для жалоб и сервисных обращений, не для нового подключения."
+        },
+        {
+          "step_id": "needs",
+          "status": "partial",
+          "evidence": [
+            4,
+            5
+          ],
+          "comment": "Выяснил режим проживания (переехали совсем, зимой тоже здесь), но не спросил, сколько человек пользуется и для чего именно нужен интернет."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            10
+          ],
+          "comment": "Конкретный тариф «Кантри», 250 Мбит/с, с обоснованием под видеозвонки."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "partial",
+          "evidence": [
+            11
+          ],
+          "comment": "Разделил подключение (1000 при оплате от 90 дней, 3000 на месячной) и тариф, но не назвал месячную плату 2800 и не сказал, что входит бесплатно."
+        },
+        {
+          "step_id": "subscription",
+          "status": "partial",
+          "evidence": [
+            12,
+            13
+          ],
+          "comment": "Абонемент на сезон упомянут как ответ на «платить ли зимой», но конкретная схема на 90 или 180 дней с выгодой не названа; возражение посетителя (реплика 13) осталось без расчёта."
+        },
+        {
+          "step_id": "objection",
+          "status": "missed",
+          "evidence": [
+            13,
+            14
+          ],
+          "comment": "Возражение «за зиму платить не буду» прозвучало, менеджер ответил «такой прайс» (реплика 14), не уточнив, что за ним стоит, и не ответив по существу."
+        },
+        {
+          "step_id": "ticket",
+          "status": "done",
+          "evidence": [
+            15
+          ],
+          "comment": "Заявка зарегистрирована, номер 4546, срок — мастер в течение двух рабочих дней."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            16,
+            17
+          ],
+          "comment": "Телефон взят, проговорено, что мастер позвонит перед выездом."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "done",
+          "evidence": [
+            18,
+            19
+          ],
+          "comment": "Записан сосед Сергей с Центральной, участок 92, с улицей и участком."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит не small_talk: посетитель пришёл за интернетом."
+        },
+        {
+          "step_id": "summary",
+          "status": "done",
+          "evidence": [
+            20,
+            21,
+            22
+          ],
+          "comment": "Проговорён итог (заявка 4546, тариф «Кантри», абонемент на 90 дней, подключение 1000) и получено согласие: «Верно», «Хорошо, подключаемся»."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Связал тариф с конкретной задачей домохозяйства — видеозвонки — сразу после вопроса о пользовании.",
+          "evidence": [
+            4,
+            5,
+            10
+          ]
+        },
+        {
+          "comment": "Честно назвал разницу в цене подключения между сезонной и месячной оплатой, не скрывая условие.",
+          "evidence": [
+            11
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "claim": "Подключение стоит 1000 рублей при оплате тарифа от 90 дней, на месячной оплате — 3000.",
+          "turn_idx": 11,
+          "status": "correct",
+          "catalog_ref": "connection_fee.standard / connection_fee.monthly",
+          "expected": "1000 ₽ при оплате от 90 дней; 3000 ₽ при месячной оплате"
+        },
+        {
+          "claim": "Отдельной заморозки на зиму нет, сезонность закрывается абонементом.",
+          "turn_idx": 12,
+          "status": "correct",
+          "catalog_ref": "facts_managers_get_wrong.seasonal_via_subscription",
+          "expected": "Отдельного дачного тарифа с заморозкой нет; сезонность — абонемент на 90 или 180 дней"
+        }
+      ],
+      "insufficient": []
+    },
+    {
+      "visit_id": "duplino-2026-06-30-v02",
+      "visit_type": "billing_question",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "frustrated",
+        "at_end": "angry",
+        "trend": "worsened",
+        "why": "Пришла с претензией за зимний счёт (реплика 1), а после предложения абонемента и цены сказала «Дорого» (11) и в финале «Значит, буду отключаться» (19) — разговор закончился раздражением.",
+        "evidence": [
+          1,
+          11,
+          19
+        ]
+      },
+      "outcome": {
+        "label": "churn_risk",
+        "evidence": [
+          19
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Менеджер открыл разговор словом «Слушаю» (0), не назвав себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Спросил, как обращаться (2), и получил имя — Зоя Ивановна (3)."
+        },
+        {
+          "step_id": "address",
+          "status": "unknown",
+          "evidence": [],
+          "comment": "В расшифровке нет реплики с уточнением СНТ, улицы и номера участка; судить не из чего."
+        },
+        {
+          "step_id": "account_check",
+          "status": "unknown",
+          "evidence": [],
+          "comment": "Менеджер сказал «посмотрю, какие были списания» (4), но сам поиск лицевого счёта и история обращений в репликах не отражены."
+        },
+        {
+          "step_id": "problem",
+          "status": "partial",
+          "evidence": [
+            1,
+            6,
+            7
+          ],
+          "comment": "Выяснил суть — счёт за три месяца при закрытом доме (1) — и задал уточняющий вопрос о режиме проживания (6), но не спросил, когда началось и что уже делали."
+        },
+        {
+          "step_id": "needs",
+          "status": "partial",
+          "evidence": [
+            6,
+            7
+          ],
+          "comment": "Режим проживания выяснен (6–7), но число пользователей и цели использования интернета не названы."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            8,
+            10
+          ],
+          "comment": "Конкретное решение: заявление на абонемент с мая и перерасчёт за зиму (8), абонемент на 90 дней за 4800 (10)."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "partial",
+          "evidence": [
+            9,
+            10
+          ],
+          "comment": "Разделил подключение 1000 против 3000 (9) и цену абонемента 4800/1600 в месяц (10), но не сказал, что входит бесплатно."
+        },
+        {
+          "step_id": "subscription",
+          "status": "done",
+          "evidence": [
+            8,
+            10
+          ],
+          "comment": "Предложен абонемент на 90 дней как ответ на «платить ли зимой» (8) с выгодой 1600 вместо 2800 (10)."
+        },
+        {
+          "step_id": "objection",
+          "status": "missed",
+          "evidence": [
+            11,
+            12
+          ],
+          "comment": "На «Дорого» (11) менеджер ответил «Вам виднее, конечно» (12) — не уточнил, что стоит за возражением, и не ответил по существу."
+        },
+        {
+          "step_id": "ticket",
+          "status": "done",
+          "evidence": [
+            13,
+            14
+          ],
+          "comment": "Назван номер 4547 и срок — в течение двух рабочих дней (14)."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            15,
+            16
+          ],
+          "comment": "Взял телефон (15) и посетитель назвал номер (16)."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит не referral и не small_talk, рекомендаций в репликах нет."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит не small_talk."
+        },
+        {
+          "step_id": "summary",
+          "status": "done",
+          "evidence": [
+            17,
+            18
+          ],
+          "comment": "Проговорил итог и убедился в согласии (17–18)."
+        }
+      ],
+      "refusal_reasons": [
+        {
+          "code": "price",
+          "evidence": [
+            11
+          ]
+        }
+      ],
+      "break_point": {
+        "turn_idx": 11,
+        "why": "После озвученной цены абонемента посетитель сказал «Дорого. Я столько за интернет в городе не плачу» (11), и менеджер не отработал возражение (12); финал — «буду отключаться» (19)."
+      },
+      "good_moves": [
+        {
+          "comment": "Менеджер связал зимний счёт с сезонностью и предложил абонемент с перерасчётом (8) — это прямой ответ на главный вопрос дачника.",
+          "evidence": [
+            8
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "claim": "Подключение стоит 1000 рублей при оплате тарифа от 90 дней, на месячной оплате — 3000.",
+          "turn_idx": 9,
+          "status": "correct",
+          "catalog_ref": "connection_fee.standard",
+          "expected": null
+        },
+        {
+          "claim": "Абонемент на 90 дней стоит 4800 разово, это 1600 в месяц вместо 2800.",
+          "turn_idx": 10,
+          "status": "correct",
+          "catalog_ref": "tariffs.country.subscriptions[0]",
+          "expected": null
+        }
+      ],
+      "insufficient": [
+        "address",
+        "account_check"
+      ]
+    },
+    {
+      "visit_id": "duplino-2026-06-30-v03",
+      "visit_type": "small_talk",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "calm",
+        "at_end": "frustrated",
+        "trend": "worsened",
+        "why": "Посетительница спокойно попросила посидеть в прохладе (реплика 1), а после резкого «не задерживайте» менеджера (реплика 4) обиженно ответила «Я же просто спросила» (реплика 5).",
+        "evidence": [
+          1,
+          4,
+          5
+        ]
+      },
+      "outcome": {
+        "label": "no_business",
+        "evidence": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "address",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "offer",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "ticket",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "contact",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Посетитель никого не рекомендовал и не пришёл по рекомендации; оснований для фиксации нет, must не выполнен."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "missed",
+          "evidence": [
+            4
+          ],
+          "comment": "Менеджер обозначил, чем может помочь, но свернул разговор грубо: «не задерживайте, пожалуйста» (реплика 4), посетительница ушла обиженной (реплика 5)."
+        },
+        {
+          "step_id": "summary",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [],
+      "facts": [],
+      "insufficient": [
+        "referral_capture"
+      ]
+    },
+    {
+      "visit_id": "duplino-2026-06-30-v04",
+      "visit_type": "complaint_no_master",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "frustrated",
+        "at_end": "satisfied",
+        "trend": "improved",
+        "why": "Пришёл раздражённым третьим днём ожидания мастера (реплика 1), ушёл довольным после оформления обращения 4549 со сроком и итогом (реплики 7, 10, 11, 12).",
+        "evidence": [
+          1,
+          7,
+          10,
+          11,
+          12
+        ]
+      },
+      "outcome": {
+        "label": "ticket",
+        "evidence": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя и компанию: «Здравствуйте, Тимур, SkyNet»."
+        },
+        {
+          "step_id": "identify",
+          "status": "partial",
+          "evidence": [
+            0
+          ],
+          "comment": "Обратился по имени «Тимур» в приветствии, но не спросил, как обращаться — имя уже было известно менеджеру."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Уточнил улицу и участок: «Дачная, участок 40»."
+        },
+        {
+          "step_id": "account_check",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Сказал «давайте проверю, зарегистрировано ли обращение» (реплика 4), но ни поиска лицевого счёта по телефону или адресу, ни проверки истории обращений в расшифровке нет."
+        },
+        {
+          "step_id": "problem",
+          "status": "partial",
+          "evidence": [
+            1,
+            5
+          ],
+          "comment": "Выяснил суть — обещанный мастер не приехал, третий день ожидания (реплики 1, 5), но ни одного уточняющего вопроса (когда началось, на каких устройствах, что уже делали, кто обещал) не задал."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_no_master."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            6
+          ],
+          "comment": "Конкретное решение: «Отправляю инженера с замером скорости по кабелю, разберёмся на месте»."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_no_master."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к complaint_no_master."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Возражений посетитель не озвучивал."
+        },
+        {
+          "step_id": "ticket",
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ],
+          "comment": "Оформил обращение, назвал номер 4549 и срок — в течение двух рабочих дней."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ],
+          "comment": "Взял телефон +7 921 391-36-40 и проговорил, по нему будут связываться."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим: посетитель никого не рекомендует и сам не по рекомендации."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап применим только к small_talk."
+        },
+        {
+          "step_id": "summary",
+          "status": "done",
+          "evidence": [
+            10,
+            11
+          ],
+          "comment": "Проговорил итог и следующий шаг, спросил «Ничего не упустили?», посетитель согласился: «Да, спасибо»."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Менеджер сам предложил проверить, зарегистрировано ли обращение, и без отговорок оформил выезд инженера с конкретным номером и сроком, сняв раздражение посетителя.",
+          "evidence": [
+            4,
+            6,
+            7
+          ]
+        }
+      ],
+      "facts": [],
+      "insufficient": []
+    }
+  ],
+  "summary": {
+    "shift_id": "duplino-2026-06-30",
+    "total_visits": 4,
+    "outcome_counts": {
+      "application": 1,
+      "churn_risk": 1,
+      "no_business": 1,
+      "ticket": 1
+    },
+    "conversion_percent": 67,
+    "average_script_completion": 62,
+    "step_gaps": [
+      {
+        "step_id": "cost_clarity",
+        "count": 2,
+        "visit_ids": [
+          "duplino-2026-06-30-v01",
+          "duplino-2026-06-30-v02"
+        ]
+      },
+      {
+        "step_id": "identify",
+        "count": 2,
+        "visit_ids": [
+          "duplino-2026-06-30-v01",
+          "duplino-2026-06-30-v04"
+        ]
+      },
+      {
+        "step_id": "needs",
+        "count": 2,
+        "visit_ids": [
+          "duplino-2026-06-30-v01",
+          "duplino-2026-06-30-v02"
+        ]
+      },
+      {
+        "step_id": "objection",
+        "count": 2,
+        "visit_ids": [
+          "duplino-2026-06-30-v01",
+          "duplino-2026-06-30-v02"
+        ]
+      },
+      {
+        "step_id": "problem",
+        "count": 2,
+        "visit_ids": [
+          "duplino-2026-06-30-v02",
+          "duplino-2026-06-30-v04"
+        ]
+      },
+      {
+        "step_id": "account_check",
+        "count": 1,
+        "visit_ids": [
+          "duplino-2026-06-30-v04"
+        ]
+      },
+      {
+        "step_id": "greeting",
+        "count": 1,
+        "visit_ids": [
+          "duplino-2026-06-30-v02"
+        ]
+      },
+      {
+        "step_id": "referral_capture",
+        "count": 1,
+        "visit_ids": [
+          "duplino-2026-06-30-v03"
+        ]
+      },
+      {
+        "step_id": "subscription",
+        "count": 1,
+        "visit_ids": [
+          "duplino-2026-06-30-v01"
+        ]
+      },
+      {
+        "step_id": "wrap_offtopic",
+        "count": 1,
+        "visit_ids": [
+          "duplino-2026-06-30-v03"
+        ]
+      }
+    ],
+    "manager_gap_matrix": {
+      "Мамедов": {
+        "identify": 2,
+        "needs": 2,
+        "cost_clarity": 2,
+        "subscription": 1,
+        "objection": 2,
+        "greeting": 1,
+        "problem": 2,
+        "referral_capture": 1,
+        "wrap_offtopic": 1,
+        "account_check": 1
+      }
+    },
+    "top_refusal_reasons": [
+      {
+        "code": "price",
+        "count": 1,
+        "visit_ids": [
+          "duplino-2026-06-30-v02"
+        ]
+      }
+    ],
+    "good_moves": [
+      {
+        "comment": "Связал тариф с конкретной задачей домохозяйства — видеозвонки — сразу после вопроса о пользовании.",
+        "evidence": [
+          4,
+          5,
+          10
+        ]
+      },
+      {
+        "comment": "Честно назвал разницу в цене подключения между сезонной и месячной оплатой, не скрывая условие.",
+        "evidence": [
+          11
+        ]
+      },
+      {
+        "comment": "Менеджер связал зимний счёт с сезонностью и предложил абонемент с перерасчётом (8) — это прямой ответ на главный вопрос дачника.",
+        "evidence": [
+          8
+        ]
+      },
+      {
+        "comment": "Менеджер сам предложил проверить, зарегистрировано ли обращение, и без отговорок оформил выезд инженера с конкретным номером и сроком, сняв раздражение посетителя.",
+        "evidence": [
+          4,
+          6,
+          7
+        ]
+      }
+    ],
+    "next_shift_plan": [
+      {
+        "priority": 1,
+        "pattern": "Этап «Прозрачная стоимость» пропущен или выполнен частично в 2 консультациях.",
+        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Прозрачная стоимость» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Прозрачная стоимость» — не ниже 80%.",
+        "visit_ids": [
+          "duplino-2026-06-30-v01",
+          "duplino-2026-06-30-v02"
+        ]
+      },
+      {
+        "priority": 2,
+        "pattern": "Этап «Имя посетителя» пропущен или выполнен частично в 2 консультациях.",
+        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Имя посетителя» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Имя посетителя» — не ниже 80%.",
+        "visit_ids": [
+          "duplino-2026-06-30-v01",
+          "duplino-2026-06-30-v04"
+        ]
+      },
+      {
+        "priority": 3,
+        "pattern": "Этап «Выявление потребностей» пропущен или выполнен частично в 2 консультациях.",
+        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Выявление потребностей» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Выявление потребностей» — не ниже 80%.",
+        "visit_ids": [
+          "duplino-2026-06-30-v01",
+          "duplino-2026-06-30-v02"
+        ]
+      }
+    ],
+    "mood_trends": {
+      "improved": 2,
+      "worsened": 2
+    },
+    "worsened_visits": [
+      "duplino-2026-06-30-v02",
+      "duplino-2026-06-30-v03"
+    ]
+  }
+}

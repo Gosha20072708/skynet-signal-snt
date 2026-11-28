@@ -1,0 +1,1085 @@
+{
+  "shift": {
+    "shift_id": "duplino-2026-07-06",
+    "village": "СНТ Дуплино",
+    "date": "2026-07-06",
+    "coverage": "partial",
+    "manager": "Мамедов",
+    "recording": {
+      "started_at": "09:00",
+      "duration_s": 43200
+    },
+    "visits": [
+      {
+        "visit_id": "duplino-2026-07-06-v01",
+        "shift_id": "duplino-2026-07-06",
+        "manager": "Мамедов",
+        "started_at": "10:00",
+        "t_start": 3623.23,
+        "t_end": 3791.42,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Добрый день! SkyNet, меня зовут Тимур. Слушаю вас.",
+            "t_start": 3623.23,
+            "t_end": 3628.18
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Мне сказали «заявка создана, ожидайте». Неделя прошла.",
+            "t_start": 3629.36,
+            "t_end": 3634.61
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "Назовите, пожалуйста, улицу и номер участка.",
+            "t_start": 3636.19,
+            "t_end": 3640.67
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Берёзовая, участок 161.",
+            "t_start": 3642.43,
+            "t_end": 3645.3
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Проверю, что у вас в системе. Номер договора или телефон помните?",
+            "t_start": 3645.91,
+            "t_end": 3652.01
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "+7 921 326-77-39, оформляли в мае.",
+            "t_start": 3654.16,
+            "t_end": 3657.88
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "Вам номер обращения называли?",
+            "t_start": 3665.3,
+            "t_end": 3668.63
+          },
+          {
+            "idx": 7,
+            "speaker": "visitor",
+            "text": "Да я уже четыре раза звонил, и всё по кругу.",
+            "t_start": 3668.99,
+            "t_end": 3673.47
+          },
+          {
+            "idx": 8,
+            "speaker": "manager",
+            "text": "У вас там на Озёрной воду-то дали?",
+            "t_start": 3674.08,
+            "t_end": 3677.8
+          },
+          {
+            "idx": 9,
+            "speaker": "visitor",
+            "text": "Дали, на прошлой неделе.",
+            "t_start": 3679.65,
+            "t_end": 3682.6
+          },
+          {
+            "idx": 10,
+            "speaker": "visitor",
+            "text": "А я вот давление мерила утром — сто шестьдесят на сто. Представляете?",
+            "t_start": 3684.72,
+            "t_end": 3691.13
+          },
+          {
+            "idx": 11,
+            "speaker": "manager",
+            "text": "Это много, конечно.",
+            "t_start": 3691.53,
+            "t_end": 3694.09
+          },
+          {
+            "idx": 12,
+            "speaker": "manager",
+            "text": "Ставлю заявку на выезд, мастер посмотрит и терминал, и Wi-Fi.",
+            "t_start": 3703.95,
+            "t_end": 3709.74
+          },
+          {
+            "idx": 13,
+            "speaker": "manager",
+            "text": "Оставьте телефон, мастер позвонит перед выездом.",
+            "t_start": 3744.71,
+            "t_end": 3749.5
+          },
+          {
+            "idx": 14,
+            "speaker": "visitor",
+            "text": "Записывайте: +7 921 326-77-39.",
+            "t_start": 3751.34,
+            "t_end": 3754.75
+          },
+          {
+            "idx": 15,
+            "speaker": "manager",
+            "text": "Давайте проговорю: пока ничего не оформляем, адрес я записал. Согласны?",
+            "t_start": 3755.35,
+            "t_end": 3761.91
+          },
+          {
+            "idx": 16,
+            "speaker": "visitor",
+            "text": "Верно.",
+            "t_start": 3762.65,
+            "t_end": 3764.21
+          },
+          {
+            "idx": 17,
+            "speaker": "visitor",
+            "text": "Значит, буду отключаться.",
+            "t_start": 3774.77,
+            "t_end": 3777.79
+          }
+        ]
+      },
+      {
+        "visit_id": "duplino-2026-07-06-v02",
+        "shift_id": "duplino-2026-07-06",
+        "manager": "Мамедов",
+        "started_at": "10:56",
+        "t_start": 6962.84,
+        "t_end": 7159.2,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Доброе утро! Я Тимур, менеджер SkyNet. Вы к нам по какому вопросу?",
+            "t_start": 6962.84,
+            "t_end": 6969.02
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Зашёл поблагодарить, мастер хорошо сделал. И сосед мой тоже интересуется.",
+            "t_start": 6969.4,
+            "t_end": 6976.12
+          },
+          {
+            "idx": 2,
+            "speaker": "manager",
+            "text": "У вас там на Озёрной воду-то дали?",
+            "t_start": 6978.16,
+            "t_end": 6981.88
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Дали, на прошлой неделе.",
+            "t_start": 6983.87,
+            "t_end": 6986.82
+          },
+          {
+            "idx": 4,
+            "speaker": "visitor",
+            "text": "А я вот давление мерила утром — сто шестьдесят на сто. Представляете?",
+            "t_start": 6988.03,
+            "t_end": 6994.44
+          },
+          {
+            "idx": 5,
+            "speaker": "manager",
+            "text": "Это много, конечно.",
+            "t_start": 6997.97,
+            "t_end": 7000.53
+          },
+          {
+            "idx": 6,
+            "speaker": "manager",
+            "text": "Записываю соседа в лист обхода, к нему заедут на этой же стоянке.",
+            "t_start": 7001.43,
+            "t_end": 7007.53
+          },
+          {
+            "idx": 7,
+            "speaker": "manager",
+            "text": "Мастер завтра с утра точно будет, я вам обещаю.",
+            "t_start": 7041.14,
+            "t_end": 7045.86
+          },
+          {
+            "idx": 8,
+            "speaker": "manager",
+            "text": "Записал под номером 4594, срок — во вторник с десяти до четырнадцати. Номер запишите, по нему можно уточнять статус.",
+            "t_start": 7046.48,
+            "t_end": 7056.5
+          },
+          {
+            "idx": 9,
+            "speaker": "manager",
+            "text": "Диктуйте номер, по нему будем связываться.",
+            "t_start": 7084.6,
+            "t_end": 7088.93
+          },
+          {
+            "idx": 10,
+            "speaker": "visitor",
+            "text": "+7 911 226-28-34, это мой основной.",
+            "t_start": 7095.95,
+            "t_end": 7099.74
+          },
+          {
+            "idx": 11,
+            "speaker": "manager",
+            "text": "Спасибо! Давайте запишу соседа: как зовут, улица и участок?",
+            "t_start": 7100.62,
+            "t_end": 7106.26
+          },
+          {
+            "idx": 12,
+            "speaker": "visitor",
+            "text": "Светлана, Центральная, участок 36.",
+            "t_start": 7107.22,
+            "t_end": 7110.94
+          },
+          {
+            "idx": 13,
+            "speaker": "manager",
+            "text": "Подытожу: вопрос закрыли, обращение 4594 оставляю для истории. Ничего не упустили?",
+            "t_start": 7115.45,
+            "t_end": 7122.86
+          },
+          {
+            "idx": 14,
+            "speaker": "visitor",
+            "text": "Да, всё так.",
+            "t_start": 7141.32,
+            "t_end": 7143.34
+          },
+          {
+            "idx": 15,
+            "speaker": "visitor",
+            "text": "Ага, теперь ясно. Спасибо.",
+            "t_start": 7154.04,
+            "t_end": 7157.14
+          }
+        ]
+      },
+      {
+        "visit_id": "duplino-2026-07-06-v03",
+        "shift_id": "duplino-2026-07-06",
+        "manager": "Мамедов",
+        "started_at": "11:24",
+        "t_start": 8647.98,
+        "t_end": 8729.49,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Здравствуйте, Тимур, SkyNet. Присаживайтесь, чем помочь?",
+            "t_start": 8647.98,
+            "t_end": 8653.39
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "А это у вас тут что, почта новая?",
+            "t_start": 8662.87,
+            "t_end": 8666.51
+          },
+          {
+            "idx": 2,
+            "speaker": "visitor",
+            "text": "А вот скажите, почему по телевизору одно и то же крутят? Я раньше кино любила, а теперь — одни разговоры.",
+            "t_start": 8667.55,
+            "t_end": 8676.73
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "У меня антенна старая, двенадцать каналов ловит. И все двенадцать — про одно.",
+            "t_start": 8697.33,
+            "t_end": 8704.35
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Ну и что вы от меня хотите? Я клубникой не занимаюсь.",
+            "t_start": 8713.85,
+            "t_end": 8719.03
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Ишь ты. Я же просто спросила.",
+            "t_start": 8725.8,
+            "t_end": 8729.13
+          }
+        ]
+      },
+      {
+        "visit_id": "duplino-2026-07-06-v04",
+        "shift_id": "duplino-2026-07-06",
+        "manager": "Мамедов",
+        "started_at": "17:46",
+        "t_start": 31595.3,
+        "t_end": 31679.36,
+        "speakers": [
+          "manager",
+          "visitor"
+        ],
+        "turns": [
+          {
+            "idx": 0,
+            "speaker": "manager",
+            "text": "Здравствуйте, Тимур, SkyNet. Присаживайтесь, чем помочь?",
+            "t_start": 31595.3,
+            "t_end": 31600.71
+          },
+          {
+            "idx": 1,
+            "speaker": "visitor",
+            "text": "Добрый. А у вас водички не будет? Нет? Ну ладно.",
+            "t_start": 31601.78,
+            "t_end": 31606.57
+          },
+          {
+            "idx": 2,
+            "speaker": "visitor",
+            "text": "А дорогу-то нам когда сделают? Вы же от города, вы должны знать.",
+            "t_start": 31606.92,
+            "t_end": 31612.94
+          },
+          {
+            "idx": 3,
+            "speaker": "visitor",
+            "text": "Ну вот! Никто не занимается. А мы там по колено в грязи. Скорая в апреле к Нине Фёдоровне не доехала, пешком шли.",
+            "t_start": 31614.52,
+            "t_end": 31624.31
+          },
+          {
+            "idx": 4,
+            "speaker": "manager",
+            "text": "Я вам не справочная. Идите к председателю.",
+            "t_start": 31627.63,
+            "t_end": 31631.96
+          },
+          {
+            "idx": 5,
+            "speaker": "visitor",
+            "text": "Вот поэтому к вам никто и не идёт.",
+            "t_start": 31640.97,
+            "t_end": 31644.69
+          }
+        ]
+      }
+    ]
+  },
+  "analyses": [
+    {
+      "visit_id": "duplino-2026-07-06-v01",
+      "visit_type": "complaint_no_master",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "frustrated",
+        "at_end": "angry",
+        "trend": "worsened",
+        "why": "Посетитель пришёл с недельным ожиданием после заявки и четырьмя безрезультатными звонками (1, 7), а в конце после фразы менеджера «пока ничего не оформляем» (15) объявил «буду отключаться» (17).",
+        "evidence": [
+          1,
+          7,
+          15,
+          17
+        ]
+      },
+      "outcome": {
+        "label": "churn_risk",
+        "evidence": [
+          15,
+          17
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя (Тимур) и компанию SkyNet."
+        },
+        {
+          "step_id": "identify",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Имя посетителя не спрашивал и не обращался по имени."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Уточнил улицу и номер участка: Берёзовая, участок 161."
+        },
+        {
+          "step_id": "account_check",
+          "status": "partial",
+          "evidence": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "comment": "Спросил телефон и номер обращения, но не нашёл и не проверил лицевой счёт и историю обращений по базе."
+        },
+        {
+          "step_id": "problem",
+          "status": "partial",
+          "evidence": [
+            1,
+            6,
+            7
+          ],
+          "comment": "Выяснил суть (заявка создана, неделя прошла, четыре звонка по кругу), но не задал ни одного уточняющего вопроса из must (когда началось, на каких устройствах, что уже делали, кто обещал)."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап applies_to не включает complaint_no_master."
+        },
+        {
+          "step_id": "offer",
+          "status": "partial",
+          "evidence": [
+            12
+          ],
+          "comment": "Предложил заявку на выезд мастера с осмотром терминала и Wi-Fi, но без названия тарифа, абонемента или конкретного оборудования."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап applies_to не включает complaint_no_master."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап applies_to не включает complaint_no_master."
+        },
+        {
+          "step_id": "objection",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Возражение «буду отключаться» (17) прозвучало в конце, менеджер его не уточнил и не ответил по существу."
+        },
+        {
+          "step_id": "ticket",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Заявку на выезд упомянул (12), но номер обращения и срок следующего шага не назвал."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            13,
+            14
+          ],
+          "comment": "Взял телефон и проговорил, что мастер позвонит перед выездом по этому номеру."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап applies_to не включает complaint_no_master; рекомендаций в разговоре нет."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап applies_to только small_talk; визит — жалоба, а не разговор не по делу."
+        },
+        {
+          "step_id": "summary",
+          "status": "partial",
+          "evidence": [
+            15,
+            16
+          ],
+          "comment": "Проговорил итог («пока ничего не оформляем, адрес записал») и получил согласие (16), но следующий шаг (срок выезда мастера) не назван."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": {
+        "turn_idx": 15,
+        "why": "Фраза «пока ничего не оформляем» (15) при уже обещанной заявке на выезд (12) показала посетителю, что неделя ожидания и четыре звонка ни к чему не привели, после чего прозвучало «буду отключаться» (17)."
+      },
+      "good_moves": [],
+      "facts": [],
+      "insufficient": []
+    },
+    {
+      "visit_id": "duplino-2026-07-06-v02",
+      "visit_type": "small_talk",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "grateful",
+        "at_end": "satisfied",
+        "trend": "improved",
+        "why": "Посетитель пришёл поблагодарить за работу мастера (реплика 1), а к концу получил обещание мастера, номер обращения и запись соседа — реплики 7, 8, 14, 15.",
+        "evidence": [
+          1,
+          7,
+          8,
+          14,
+          15
+        ]
+      },
+      "outcome": {
+        "label": "no_business",
+        "evidence": [
+          1,
+          13,
+          14
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "address",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "offer",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "ticket",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "contact",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "done",
+          "evidence": [
+            6,
+            11,
+            12
+          ],
+          "comment": "Записал соседа: имя, улица и участок."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "partial",
+          "evidence": [
+            2,
+            3,
+            4,
+            5,
+            13
+          ],
+          "comment": "Поддержал разговор о воде и давлении, но не обозначил, чем может помочь, и не свернул разговор — посетитель сам вернулся к делу."
+        },
+        {
+          "step_id": "summary",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Записал соседа в лист обхода с именем, улицей и участком, не упустив сарафанное радио.",
+          "evidence": [
+            6,
+            11,
+            12
+          ]
+        }
+      ],
+      "facts": [],
+      "insufficient": []
+    },
+    {
+      "visit_id": "duplino-2026-07-06-v03",
+      "visit_type": "small_talk",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "chatty",
+        "at_end": "frustrated",
+        "trend": "worsened",
+        "why": "Посетительница пришла с безобидным вопросом про телевизор (реплики 1–3), а менеджер оборвал её «Я клубникой не занимаюсь» (реплика 4), после чего она обиженно сказала «Я же просто спросила» (реплика 5).",
+        "evidence": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "outcome": {
+        "label": "no_business",
+        "evidence": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя (Тимур) и компанию SkyNet."
+        },
+        {
+          "step_id": "identify",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "address",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "offer",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "ticket",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "contact",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Никто никого не рекомендовал, реплик о рекомендациях нет."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "missed",
+          "evidence": [
+            4
+          ],
+          "comment": "Менеджер не обозначил, чем может помочь, и не свернул разговор вежливо: реплика 4 «Ну и что вы от меня хотите? Я клубникой не занимаюсь» — грубый обрыв, посетительница ушла обиженной (реплика 5)."
+        },
+        {
+          "step_id": "summary",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": {
+        "turn_idx": 4,
+        "why": "Менеджер оборвал разговор репликой «Ну и что вы от меня хотите? Я клубникой не занимаюсь», после чего посетительница обиделась и ушла."
+      },
+      "good_moves": [],
+      "facts": [],
+      "insufficient": []
+    },
+    {
+      "visit_id": "duplino-2026-07-06-v04",
+      "visit_type": "small_talk",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "chatty",
+        "at_end": "frustrated",
+        "trend": "worsened",
+        "why": "Посетитель пришёл поговорить о дороге и воде, а после резкого ответа менеджера «Я вам не справочная. Идите к председателю» (реплика 4) обиделся и ушёл с репликой «Вот поэтому к вам никто и не идёт» (реплика 5).",
+        "evidence": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "outcome": {
+        "label": "no_business",
+        "evidence": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Менеджер поздоровался, назвал себя и компанию: «Здравствуйте, Тимур, SkyNet»."
+        },
+        {
+          "step_id": "identify",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "address",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "offer",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "ticket",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "contact",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "В разговоре нет рекомендаций: посетитель никого не рекомендует и сам не пришёл по рекомендации."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "missed",
+          "evidence": [
+            4
+          ],
+          "comment": "Менеджер не обозначил, чем может помочь, и не свернул разговор вежливо: реплика 4 «Я вам не справочная. Идите к председателю» — грубый отворот, после которого посетитель ушёл обиженным (реплика 5)."
+        },
+        {
+          "step_id": "summary",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": {
+        "turn_idx": 4,
+        "why": "Резкий ответ менеджера «Я вам не справочная. Идите к председателю» оборвал разговор и превратил бытовой визит в обиду: посетитель ушёл с репликой «Вот поэтому к вам никто и не идёт»."
+      },
+      "good_moves": [],
+      "facts": [],
+      "insufficient": []
+    }
+  ],
+  "summary": {
+    "shift_id": "duplino-2026-07-06",
+    "total_visits": 4,
+    "outcome_counts": {
+      "churn_risk": 1,
+      "no_business": 3
+    },
+    "conversion_percent": 0,
+    "average_script_completion": 58,
+    "step_gaps": [
+      {
+        "step_id": "wrap_offtopic",
+        "count": 3,
+        "visit_ids": [
+          "duplino-2026-07-06-v02",
+          "duplino-2026-07-06-v03",
+          "duplino-2026-07-06-v04"
+        ]
+      },
+      {
+        "step_id": "account_check",
+        "count": 1,
+        "visit_ids": [
+          "duplino-2026-07-06-v01"
+        ]
+      },
+      {
+        "step_id": "identify",
+        "count": 1,
+        "visit_ids": [
+          "duplino-2026-07-06-v01"
+        ]
+      },
+      {
+        "step_id": "objection",
+        "count": 1,
+        "visit_ids": [
+          "duplino-2026-07-06-v01"
+        ]
+      },
+      {
+        "step_id": "offer",
+        "count": 1,
+        "visit_ids": [
+          "duplino-2026-07-06-v01"
+        ]
+      },
+      {
+        "step_id": "problem",
+        "count": 1,
+        "visit_ids": [
+          "duplino-2026-07-06-v01"
+        ]
+      },
+      {
+        "step_id": "summary",
+        "count": 1,
+        "visit_ids": [
+          "duplino-2026-07-06-v01"
+        ]
+      },
+      {
+        "step_id": "ticket",
+        "count": 1,
+        "visit_ids": [
+          "duplino-2026-07-06-v01"
+        ]
+      }
+    ],
+    "manager_gap_matrix": {
+      "Мамедов": {
+        "identify": 1,
+        "account_check": 1,
+        "problem": 1,
+        "offer": 1,
+        "objection": 1,
+        "ticket": 1,
+        "summary": 1,
+        "wrap_offtopic": 3
+      }
+    },
+    "top_refusal_reasons": [],
+    "good_moves": [
+      {
+        "comment": "Записал соседа в лист обхода с именем, улицей и участком, не упустив сарафанное радио.",
+        "evidence": [
+          6,
+          11,
+          12
+        ]
+      }
+    ],
+    "next_shift_plan": [
+      {
+        "priority": 1,
+        "pattern": "Этап «Разговор не по делу» пропущен или выполнен частично в 3 консультациях.",
+        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Разговор не по делу» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Разговор не по делу» — не ниже 80%.",
+        "visit_ids": [
+          "duplino-2026-07-06-v02",
+          "duplino-2026-07-06-v03",
+          "duplino-2026-07-06-v04"
+        ]
+      },
+      {
+        "priority": 2,
+        "pattern": "Этап «Проверка в системе» пропущен или выполнен частично в 1 консультациях.",
+        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Проверка в системе» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Проверка в системе» — не ниже 80%.",
+        "visit_ids": [
+          "duplino-2026-07-06-v01"
+        ]
+      },
+      {
+        "priority": 3,
+        "pattern": "Этап «Имя посетителя» пропущен или выполнен частично в 1 консультациях.",
+        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Имя посетителя» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Имя посетителя» — не ниже 80%.",
+        "visit_ids": [
+          "duplino-2026-07-06-v01"
+        ]
+      }
+    ],
+    "mood_trends": {
+      "worsened": 3,
+      "improved": 1
+    },
+    "worsened_visits": [
+      "duplino-2026-07-06-v01",
+      "duplino-2026-07-06-v03",
+      "duplino-2026-07-06-v04"
+    ]
+  }
+}

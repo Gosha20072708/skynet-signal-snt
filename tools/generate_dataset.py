@@ -1443,6 +1443,10 @@ def main():
     audio_dir = ROOT / "data" / "ground_truth_audio"
     for p in (shifts_dir, gt_dir, audio_dir):
         p.mkdir(parents=True, exist_ok=True)
+        # Чистим перед записью: при смене числа дней или дат старые смены
+        # остаются лежать и попадают в прогон как настоящие.
+        for stale in p.glob("*.json"):
+            stale.unlink()
 
     ticket_seq = 4400
     stats = {"visits": 0, "days": 0, "by_type": {}, "by_outcome": {}, "by_manager": {},
