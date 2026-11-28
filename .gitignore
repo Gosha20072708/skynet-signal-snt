@@ -11,3 +11,4 @@ audio/raw/
 out/
 *.wav
 *.mp3
+.memory-main/
