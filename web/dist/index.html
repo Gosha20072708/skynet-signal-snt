@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#252b28">
+  <meta name="description" content="SkyNet Signal — аналитика консультаций в СНТ. Разговоры, результаты и обучение команды в одной панели.">
+  <title>SkyNet Signal — аналитика СНТ</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <aside id="sidebar" class="sidebar" aria-label="Навигация">
+    <a class="brand" href="#overview" aria-label="SkyNet Signal, обзор"><span class="brand-symbol">S<span></span></span><span>SkyNet<span class="brand-sub">SIGNAL</span></span></a>
+    <div class="sidebar-caption">МОБИЛЬНЫЕ ОФИСЫ</div>
+    <nav id="navigation"></nav>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-caption">ВАШИ ТОЧКИ</div><div id="site-navigation"></div>
+    <div class="sidebar-bottom"><div class="connection-mark"><span></span>Панель руководителя</div><p>От разговора<br>к понятному действию.</p><button class="text-button" id="how-button">Как работает Signal</button><div class="sidebar-version">SkyNet Signal · BTN</div></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="topbar-left"><button class="icon-button mobile-menu" id="menu-button" aria-label="Открыть навигацию">☰</button><div class="breadcrumb">Мобильные офисы <span>/</span> <strong id="page-crumb">Обзор</strong></div></div><div class="topbar-actions"><button class="source-tag" id="source-button" title="Посмотреть источник данных">Учебное демо</button><button class="button button-outline" id="upload-button"><span aria-hidden="true">＋</span> Загрузить разбор</button><span class="avatar" title="Рабочее место руководителя">Р</span></div></header>
+    <main id="main" tabindex="-1"><div id="app"><div class="loading">Загружаем панель…</div></div></main>
+    <footer><span>SkyNet Signal</span><span>Выводы можно проверить по исходным репликам</span><button id="export-all" class="text-button">Экспорт данных</button></footer>
+  </div>
+  <input id="file-input" type="file" accept=".json,application/json" multiple hidden>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-header"><h2 id="dialog-title"></h2><button class="icon-button" id="close-dialog" aria-label="Закрыть">✕</button></div><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
