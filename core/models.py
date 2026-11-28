@@ -60,6 +60,12 @@ MoodLabel = Literal[
 ]
 MoodTrend = Literal["improved", "stable", "worsened"]
 
+# Насколько модель уверена в типе визита. Границы между соседними типами
+# размыты по-настоящему: вопрос по оборудованию и заявка на техобслуживание
+# в живой речи различаются одной фразой. Честнее признать неуверенность,
+# чем揃 подогнать ответ.
+Confidence = Literal["high", "medium", "low"]
+
 
 class Turn(BaseModel):
     idx: int = Field(ge=0)
@@ -144,6 +150,7 @@ class FactCheck(BaseModel):
 class VisitAnalysis(BaseModel):
     visit_id: str
     visit_type: VisitType | None = None
+    visit_type_confidence: Confidence | None = None
     mood: Mood | None = None
     outcome: Outcome
     checklist: list[ChecklistItem] = Field(default_factory=list)
