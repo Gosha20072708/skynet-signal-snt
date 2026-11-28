@@ -2,6 +2,7 @@
 
 | Документ | Для чего нужен |
 |---|---|
+| [Обучение команды](learning.md) | Сравнение консультаций и наблюдение после инструктажа |
 | [quickstart.md](quickstart.md) | Установка, запуск, демо и обработка своих данных |
 | [architecture.md](architecture.md) | Актуальная архитектура реализованного MVP |
 | [git-workflow.md](git-workflow.md) | Ветка, commit, push и Pull Request |

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
@@ -10,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core.aggregate import aggregate_shift
 from core.analyze_visit import analyze_visit
+from core.results import save_result
 from core.data import load_catalog, load_script, load_shift
 from llm.client import AIStudioClient, AIStudioError
 
@@ -46,21 +45,8 @@ def main() -> int:
             )
         )
 
-    summary = aggregate_shift(
-        shift.shift_id,
-        analyses,
-        manager_by_visit={visit.visit_id: visit.manager for visit in visits},
-    )
-    result = {
-        "shift": shift.model_dump(),
-        "analyses": [item.model_dump() for item in analyses],
-        "summary": summary.model_dump(),
-    }
-    output_path = ROOT / "out" / f"{shift.shift_id}.json"
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(
-        json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    analyzed_shift = shift.model_copy(update={"visits": visits})
+    output_path = save_result(analyzed_shift, analyses, script=script, catalog=catalog)
     print(f"Saved: {output_path}")
     return 0
 
