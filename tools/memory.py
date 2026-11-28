@@ -107,33 +107,43 @@ def push_mine(nick):
     tree, separate = ensure_worktree()
     rel = "memory/%s.md" % nick
 
-    def stage_on_fresh_main():
-        """Берём свежий main и кладём на него только свой файл."""
-        if separate:
-            git("fetch", "-q", "origin", "+%s:refs/remotes/origin/%s" % (BRANCH, BRANCH))
-            git("reset", "-q", "--hard", "origin/" + BRANCH, cwd=tree)
-            target = tree / "memory" / ("%s.md" % nick)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
-        else:
-            git("pull", "-q", "--rebase", "origin", BRANCH, cwd=tree)
-        return bool(git("status", "--porcelain", "--", rel, cwd=tree).stdout.strip())
+    def copy_onto_fresh_main():
+        """Служебное дерево: берём свежий main и кладём на него только свой файл."""
+        git("fetch", "-q", "origin", "+%s:refs/remotes/origin/%s" % (BRANCH, BRANCH))
+        git("reset", "-q", "--hard", "origin/" + BRANCH, cwd=tree)
+        target = tree / "memory" / ("%s.md" % nick)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
 
-    if not stage_on_fresh_main():
+    def commit_if_changed():
+        if not git("status", "--porcelain", "--", rel, cwd=tree).stdout.strip():
+            return False
+        git("add", "--", rel, cwd=tree)
+        git("commit", "-q", "-m", "memory: %s" % nick, "--", rel, cwd=tree)
+        return True
+
+    if separate:
+        copy_onto_fresh_main()
+    # Когда мы уже на main, правка лежит прямо здесь незакоммиченной:
+    # сначала коммитим её, и только потом подтягиваем чужое, иначе
+    # pull --rebase откажется работать с грязным деревом.
+    if not commit_if_changed():
         print("Память не менялась, публиковать нечего.")
         return
 
     for attempt in range(RETRIES):
-        git("add", "--", rel, cwd=tree)
-        git("commit", "-q", "-m", "memory: %s" % nick, "--", rel, cwd=tree)
         res = git("push", "-q", "origin", "HEAD:" + BRANCH, cwd=tree, check=False)
         if res.returncode == 0:
             print("Опубликовал %s в %s." % (rel, BRANCH))
             return
-        # кто-то успел запушить раньше: берём его main и накладываем свой файл заново
-        if not stage_on_fresh_main():
-            print("Чужой пуш уже содержит эту версию памяти.")
-            return
+        # кто-то успел запушить раньше
+        if separate:
+            copy_onto_fresh_main()
+            if not commit_if_changed():
+                print("Чужой пуш уже содержит эту версию памяти.")
+                return
+        else:
+            git("pull", "-q", "--rebase", "origin", BRANCH, cwd=tree)
     raise SystemExit("Не смог запушить память за %d попытки." % RETRIES)
 
 
