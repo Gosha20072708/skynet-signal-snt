@@ -1,0 +1,24 @@
+{
+  "shift_id": "duplino-2026-06-23",
+  "swapped_speakers": {
+    "duplino-2026-06-23-v01": [
+      3
+    ],
+    "duplino-2026-06-23-v02": [
+      0
+    ],
+    "duplino-2026-06-23-v03": [
+      6
+    ],
+    "duplino-2026-06-23-v04": [
+      3,
+      14
+    ]
+  },
+  "unclear": {
+    "duplino-2026-06-23-v04": [
+      11
+    ]
+  },
+  "ghost_visits": []
+}

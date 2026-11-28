@@ -1,0 +1,32 @@
+{
+  "shift_id": "duplino-2026-07-01",
+  "swapped_speakers": {
+    "duplino-2026-07-01-v01": [
+      3,
+      5,
+      14
+    ],
+    "duplino-2026-07-01-v04": [
+      0
+    ],
+    "duplino-2026-07-01-v05": [
+      5
+    ],
+    "duplino-2026-07-01-v07": [
+      17
+    ]
+  },
+  "unclear": {},
+  "ghost_visits": [
+    {
+      "visit_id": "duplino-2026-07-01-x01",
+      "what": "manager_phone",
+      "expected_outcome": "not_a_visit"
+    },
+    {
+      "visit_id": "duplino-2026-07-01-x02",
+      "what": "radio",
+      "expected_outcome": "not_a_visit"
+    }
+  ]
+}

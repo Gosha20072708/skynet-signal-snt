@@ -1,0 +1,718 @@
+{
+  "shift_id": "duplino-2026-06-22",
+  "recording": {
+    "started_at": "09:00",
+    "duration_s": 43200,
+    "note": "запись идёт всё время, пока открыт вагончик"
+  },
+  "background": [
+    {
+      "kind": "background",
+      "label": "generator",
+      "t_start": 0.0,
+      "t_end": 43200.0,
+      "note": "генератор вагончика, ровный гул"
+    }
+  ],
+  "segments": [
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 0.0,
+      "t_end": 1318.2
+    },
+    {
+      "kind": "noise",
+      "label": "dog",
+      "t_start": 1318.2,
+      "t_end": 1351.8,
+      "note": "собака лает под вагончиком"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 1351.8,
+      "t_end": 2708.7
+    },
+    {
+      "kind": "noise",
+      "label": "wind",
+      "t_start": 2708.7,
+      "t_end": 2727.3,
+      "note": "ветер, хлопает дверь"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 2727.3,
+      "t_end": 3432.0
+    },
+    {
+      "kind": "noise",
+      "label": "cow",
+      "t_start": 3432.0,
+      "t_end": 3486.8,
+      "note": "коровы с поля"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 3486.8,
+      "t_end": 3702.0
+    },
+    {
+      "kind": "noise",
+      "label": "dog",
+      "t_start": 3702.0,
+      "t_end": 3707.2,
+      "note": "собака лает под вагончиком"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 3707.2,
+      "t_end": 3960.8
+    },
+    {
+      "kind": "visit",
+      "label": "new_connection",
+      "t_start": 3960.77,
+      "t_end": 4143.26,
+      "visit_id": "duplino-2026-06-22-v01",
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 4143.3,
+      "t_end": 4657.2
+    },
+    {
+      "kind": "noise",
+      "label": "road",
+      "t_start": 4657.2,
+      "t_end": 4666.8,
+      "note": "машина проехала рядом, грузовик"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 4666.8,
+      "t_end": 4894.3
+    },
+    {
+      "kind": "staff_talk",
+      "label": "staff",
+      "t_start": 4894.3,
+      "t_end": 4962.3,
+      "note": "два сотрудника, посетителя нет",
+      "text": "Ты обедал? / Нет ещё. Схожу, как эти разойдутся."
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 4962.3,
+      "t_end": 5038.1
+    },
+    {
+      "kind": "noise",
+      "label": "wind",
+      "t_start": 5038.1,
+      "t_end": 5063.9,
+      "note": "ветер, хлопает дверь"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 5063.9,
+      "t_end": 5168.4
+    },
+    {
+      "kind": "noise",
+      "label": "dog",
+      "t_start": 5168.4,
+      "t_end": 5197.7,
+      "note": "собака лает под вагончиком"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 5197.7,
+      "t_end": 6035.2
+    },
+    {
+      "kind": "noise",
+      "label": "wind",
+      "t_start": 6035.2,
+      "t_end": 6062.9,
+      "note": "ветер, хлопает дверь"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 6062.9,
+      "t_end": 9596.4
+    },
+    {
+      "kind": "noise",
+      "label": "kids",
+      "t_start": 9596.4,
+      "t_end": 9725.8,
+      "note": "дети бегают и кричат снаружи"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 9725.8,
+      "t_end": 10751.8
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 10751.8,
+      "t_end": 11306.2,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 11306.2,
+      "t_end": 11420.6
+    },
+    {
+      "kind": "noise",
+      "label": "cow",
+      "t_start": 11420.6,
+      "t_end": 11440.4,
+      "note": "коровы с поля"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 11440.4,
+      "t_end": 12883.1
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 12883.1,
+      "t_end": 12954.1,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 12954.1,
+      "t_end": 13941.5
+    },
+    {
+      "kind": "noise",
+      "label": "kids",
+      "t_start": 13941.5,
+      "t_end": 14053.5,
+      "note": "дети бегают и кричат снаружи"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 14053.5,
+      "t_end": 14111.5
+    },
+    {
+      "kind": "noise",
+      "label": "radio",
+      "t_start": 14111.5,
+      "t_end": 14249.7,
+      "note": "радио в вагончике: речь и музыка, но это не разговор"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 14249.7,
+      "t_end": 15503.0
+    },
+    {
+      "kind": "visit",
+      "label": "complaint_no_show",
+      "t_start": 15502.99,
+      "t_end": 15611.14,
+      "visit_id": "duplino-2026-06-22-v02",
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 15611.1,
+      "t_end": 16495.4
+    },
+    {
+      "kind": "manager_phone",
+      "label": "phone",
+      "t_start": 16495.4,
+      "t_end": 16528.0,
+      "note": "менеджер один, посетителя нет",
+      "text": "Да, я на месте. Четыре человека с утра было. Нет, терминалов не осталось, два штуки привези."
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 16528.0,
+      "t_end": 16567.3
+    },
+    {
+      "kind": "noise",
+      "label": "road",
+      "t_start": 16567.3,
+      "t_end": 16578.2,
+      "note": "машина проехала рядом, грузовик"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 16578.2,
+      "t_end": 17474.3
+    },
+    {
+      "kind": "visit",
+      "label": "small_talk",
+      "t_start": 17474.35,
+      "t_end": 17604.07,
+      "visit_id": "duplino-2026-06-22-v03",
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 17604.1,
+      "t_end": 17713.7
+    },
+    {
+      "kind": "noise",
+      "label": "kids",
+      "t_start": 17713.7,
+      "t_end": 17872.0,
+      "note": "дети бегают и кричат снаружи"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 17872.0,
+      "t_end": 17974.6
+    },
+    {
+      "kind": "noise",
+      "label": "kids",
+      "t_start": 17974.6,
+      "t_end": 18106.1,
+      "note": "дети бегают и кричат снаружи"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 18106.1,
+      "t_end": 18914.4
+    },
+    {
+      "kind": "noise",
+      "label": "cow",
+      "t_start": 18914.4,
+      "t_end": 18952.4,
+      "note": "коровы с поля"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 18952.4,
+      "t_end": 19631.9
+    },
+    {
+      "kind": "staff_talk",
+      "label": "staff",
+      "t_start": 19631.9,
+      "t_end": 19699.8,
+      "note": "два сотрудника, посетителя нет",
+      "text": "Сколько у тебя с утра? / Шесть человек. Из них пять — поговорить."
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 19699.8,
+      "t_end": 19888.7
+    },
+    {
+      "kind": "noise",
+      "label": "road",
+      "t_start": 19888.7,
+      "t_end": 19900.0,
+      "note": "машина проехала рядом, грузовик"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 19900.0,
+      "t_end": 20789.2
+    },
+    {
+      "kind": "noise",
+      "label": "radio",
+      "t_start": 20789.2,
+      "t_end": 21211.2,
+      "note": "радио в вагончике: речь и музыка, но это не разговор"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 21211.2,
+      "t_end": 23575.9
+    },
+    {
+      "kind": "noise",
+      "label": "road",
+      "t_start": 23575.9,
+      "t_end": 23580.2,
+      "note": "машина проехала рядом, грузовик"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 23580.2,
+      "t_end": 24249.6
+    },
+    {
+      "kind": "noise",
+      "label": "wind",
+      "t_start": 24249.6,
+      "t_end": 24256.0,
+      "note": "ветер, хлопает дверь"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 24256.0,
+      "t_end": 24844.8
+    },
+    {
+      "kind": "manager_phone",
+      "label": "phone",
+      "t_start": 24844.8,
+      "t_end": 24879.1,
+      "note": "менеджер один, посетителя нет",
+      "text": "Да, я на месте. Четыре человека с утра было. Нет, терминалов не осталось, два штуки привези."
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 24879.1,
+      "t_end": 25438.4
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 25438.4,
+      "t_end": 25783.5,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 25783.5,
+      "t_end": 27316.3
+    },
+    {
+      "kind": "noise",
+      "label": "cow",
+      "t_start": 27316.3,
+      "t_end": 27378.5,
+      "note": "коровы с поля"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 27378.5,
+      "t_end": 27466.7
+    },
+    {
+      "kind": "noise",
+      "label": "dog",
+      "t_start": 27466.7,
+      "t_end": 27492.6,
+      "note": "собака лает под вагончиком"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 27492.6,
+      "t_end": 28050.1
+    },
+    {
+      "kind": "noise",
+      "label": "kids",
+      "t_start": 28050.1,
+      "t_end": 28087.3,
+      "note": "дети бегают и кричат снаружи"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 28087.3,
+      "t_end": 28458.6
+    },
+    {
+      "kind": "noise",
+      "label": "cow",
+      "t_start": 28458.6,
+      "t_end": 28529.8,
+      "note": "коровы с поля"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 28529.8,
+      "t_end": 29043.2
+    },
+    {
+      "kind": "manager_phone",
+      "label": "phone",
+      "t_start": 29043.2,
+      "t_end": 29078.7,
+      "note": "менеджер один, посетителя нет",
+      "text": "Да, я на месте. Четыре человека с утра было. Нет, терминалов не осталось, два штуки привези."
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 29078.7,
+      "t_end": 29607.9
+    },
+    {
+      "kind": "noise",
+      "label": "wind",
+      "t_start": 29607.9,
+      "t_end": 29620.3,
+      "note": "ветер, хлопает дверь"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 29620.3,
+      "t_end": 29659.3
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 29659.3,
+      "t_end": 29722.2,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 29722.2,
+      "t_end": 31507.2
+    },
+    {
+      "kind": "noise",
+      "label": "dog",
+      "t_start": 31507.2,
+      "t_end": 31527.7,
+      "note": "собака лает под вагончиком"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 31527.7,
+      "t_end": 33595.0
+    },
+    {
+      "kind": "noise",
+      "label": "radio",
+      "t_start": 33595.0,
+      "t_end": 34202.8,
+      "note": "радио в вагончике: речь и музыка, но это не разговор"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 34202.8,
+      "t_end": 34689.1
+    },
+    {
+      "kind": "noise",
+      "label": "road",
+      "t_start": 34689.1,
+      "t_end": 34699.8,
+      "note": "машина проехала рядом, грузовик"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 34699.8,
+      "t_end": 35274.7
+    },
+    {
+      "kind": "visit",
+      "label": "small_talk",
+      "t_start": 35274.68,
+      "t_end": 35383.94,
+      "visit_id": "duplino-2026-06-22-v04",
+      "speakers": [
+        "manager",
+        "visitor"
+      ]
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 35383.9,
+      "t_end": 35854.2
+    },
+    {
+      "kind": "noise",
+      "label": "dog",
+      "t_start": 35854.2,
+      "t_end": 35897.3,
+      "note": "собака лает под вагончиком"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 35897.3,
+      "t_end": 36104.3
+    },
+    {
+      "kind": "noise",
+      "label": "wind",
+      "t_start": 36104.3,
+      "t_end": 36137.3,
+      "note": "ветер, хлопает дверь"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 36137.3,
+      "t_end": 36363.1
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 36363.1,
+      "t_end": 36713.3,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 36713.3,
+      "t_end": 37594.7
+    },
+    {
+      "kind": "staff_talk",
+      "label": "staff",
+      "t_start": 37594.7,
+      "t_end": 37627.3,
+      "note": "два сотрудника, посетителя нет",
+      "text": "Сколько у тебя с утра? / Шесть человек. Из них пять — поговорить."
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 37627.3,
+      "t_end": 37692.0
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 37692.0,
+      "t_end": 38241.7,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 38241.7,
+      "t_end": 38740.2
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 38740.2,
+      "t_end": 38874.3,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 38874.3,
+      "t_end": 39335.9
+    },
+    {
+      "kind": "noise",
+      "label": "cow",
+      "t_start": 39335.9,
+      "t_end": 39402.8,
+      "note": "коровы с поля"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 39402.8,
+      "t_end": 39429.6
+    },
+    {
+      "kind": "noise",
+      "label": "kids",
+      "t_start": 39429.6,
+      "t_end": 39457.1,
+      "note": "дети бегают и кричат снаружи"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 39457.1,
+      "t_end": 41280.7
+    },
+    {
+      "kind": "noise",
+      "label": "road",
+      "t_start": 41280.7,
+      "t_end": 41293.4,
+      "note": "машина проехала рядом, грузовик"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 41293.4,
+      "t_end": 41431.2
+    },
+    {
+      "kind": "noise",
+      "label": "chainsaw",
+      "t_start": 41431.2,
+      "t_end": 41662.0,
+      "note": "пила на соседнем участке"
+    },
+    {
+      "kind": "silence",
+      "label": "empty",
+      "t_start": 41662.0,
+      "t_end": 43200.0
+    }
+  ],
+  "stats": {
+    "silence": 37683.5,
+    "noise": 4716.0,
+    "visit": 529.6,
+    "staff_talk": 168.5,
+    "manager_phone": 102.4,
+    "visit_share": 1.2
+  }
+}

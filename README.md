@@ -14,6 +14,18 @@ MVP ИИ-агента для анализа живых консультаций 
 - работает в демонстрационном режиме без ключа и без доступа в интернет.
 
 ## Быстрый запуск
+| Часть | Состояние |
+|---|---|
+| Дизайн решения, контракты данных, план работ | [docs/design.md](docs/design.md) |
+| Что делать дальше и правило изоляции агента | [AGENTS.md](AGENTS.md) |
+| Эталонный скрипт консультации, таксономии | [config/script.yaml](config/script.yaml) |
+| Каталог тарифов и оборудования с сайта SkyNet | [data/catalog/skynet_catalog.json](data/catalog/skynet_catalog.json) |
+| Учебный датасет: 3 посёлка × 10 дней, 139 разговоров с разметкой | [data/README.md](data/README.md) |
+| Расшифровки с ошибками распознавания и ложными визитами | `data/shifts_asr/` |
+| Таймлайн записи смены: 12 часов, шум, тишина, звонки менеджера | `data/ground_truth_audio/` |
+| Нарезка записи на визиты и разделение голосов | [docs/audio.md](docs/audio.md), [audio/pipeline.py](audio/pipeline.py) |
+| Ядро агента: разбор визита, сводка смены | в работе |
+| Интерфейс руководителя | в работе |
 
 Требуются Git и Python 3.10 или новее.
 
@@ -47,6 +59,30 @@ python -m unittest discover -s tests -v
 python tools\check_isolation.py
 python eval\run_eval.py
 ```
+Для датасета — только Python 3.10 или новее, внешних зависимостей нет:
+
+```
+python tools/generate_dataset.py      # разговоры, разметка, таймлайн записи
+python tools/make_asr_variant.py      # вариант с ошибками распознавания
+python tools/make_answers.py          # ответы по каждому разговору, для человека
+```
+
+Результат: `data/shifts/` — вход для агента, `data/shifts_asr/` — он же после
+распознавания, `data/ground_truth/` и `data/ground_truth_audio/` — разметка,
+`data/index.json` — список смен и статистика. Генератор детерминированный,
+`SEED = 20261128`.
+
+Для звукового слоя нужны `numpy`, `soundfile`, `librosa`, `scikit-learn`, а для
+распознавания ещё `faster-whisper`. Нарезка и разделение голосов работают и без
+него — тогда текст реплик останется пустым. Проверить без настоящих записей:
+
+```
+python tools/make_fake_recording.py --shift kukuevo-2026-06-08
+python audio/pipeline.py --audio audio/fake/kukuevo-2026-06-08.wav --shift-id kukuevo-2026-06-08 --out out/asr/kukuevo-2026-06-08.json --no-asr
+python eval/run_eval_audio.py --pred out/asr/kukuevo-2026-06-08.json --map audio/fake/kukuevo-2026-06-08.map.json --shift data/shifts/kukuevo-2026-06-08.json
+```
+
+## Как проверяется качество
 
 Последняя команда оценивает уже сохранённый разбор против закрытой разметки.
 Код агента в `core/`, `llm/`, `audio/` и `app/` эту разметку не читает.
