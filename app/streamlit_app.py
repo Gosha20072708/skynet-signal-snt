@@ -20,7 +20,9 @@ from audio.transcribe import transcribe_audio, visit_from_transcription
 from core.aggregate import REASON_NAMES, STEP_NAMES, aggregate_shift
 from core.analyze_visit import analyze_visit
 from core.data import list_shift_paths, load_catalog, load_script, load_shift
-from core.decisions import delete_decision, load_decisions, save_decision
+from core.decisions import analysis_fingerprint, delete_decision, load_decisions, save_decision
+from core.results import load_result, save_result
+from app.learning_views import render_learning
 from core.models import Shift, Visit, VisitAnalysis
 from core.period import AnalysisScope, build_scope, select_shifts_for_period, shift_date
 from llm.client import AIStudioClient, AIStudioError
@@ -149,24 +151,16 @@ def format_shift(shift: Shift) -> str:
     )
 
 
-def load_saved_shift(shift: Shift) -> list[VisitAnalysis] | None:
-    path = ROOT / "out" / f"{shift.shift_id}.json"
-    if not path.exists():
-        return None
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    analyses = [VisitAnalysis.model_validate(item) for item in payload["analyses"]]
-    expected_ids = [visit.visit_id for visit in shift.visits]
-    if [item.visit_id for item in analyses] != expected_ids:
-        return None
-    return analyses
+def load_saved_shift(shift: Shift, *, script=None, catalog=None) -> list[VisitAnalysis] | None:
+    return load_result(shift, script=script, catalog=catalog)
 
 
-def analyze_visits(visits: list[Visit], *, force: bool = False) -> list[VisitAnalysis]:
+def analyze_visits(visits: list[Visit], *, force: bool = False, script=None, catalog=None) -> list[VisitAnalysis]:
     if not visits:
         return []
     client = AIStudioClient()
-    script = load_script()
-    catalog = load_catalog()
+    script = script if script is not None else load_script()
+    catalog = catalog if catalog is not None else load_catalog()
     progress = st.progress(0, text="Подготавливаем консультации…")
     results: list[VisitAnalysis] = []
     for index, visit in enumerate(visits, start=1):
@@ -188,16 +182,19 @@ def analyze_visits(visits: list[Visit], *, force: bool = False) -> list[VisitAna
 
 
 def resolve_scope(scope: AnalysisScope, *, force: bool = False) -> list[VisitAnalysis]:
+    script, catalog = load_script(), load_catalog()
     results: dict[str, VisitAnalysis] = {}
     pending: list[Visit] = []
     for shift in scope.shifts:
-        saved = None if force else load_saved_shift(shift)
+        saved = None if force else load_saved_shift(shift, script=script, catalog=catalog)
         if saved is None:
             pending.extend(shift.visits)
         else:
             results.update({item.visit_id: item for item in saved})
-    for item in analyze_visits(pending, force=force):
+    for item in analyze_visits(pending, force=force, script=script, catalog=catalog):
         results[item.visit_id] = item
+    for shift in scope.shifts:
+        save_result(shift, [results[v.visit_id] for v in shift.visits], script=script, catalog=catalog)
     return [results[visit.visit_id] for visit in scope.visits]
 
 
@@ -225,7 +222,8 @@ def load_saved_audio_demo() -> tuple[AnalysisScope, list[VisitAnalysis]]:
 
 
 def scope_summary(scope: AnalysisScope, analyses: list[VisitAnalysis]):
-    decisions = load_decisions(set(scope.visit_by_id))
+    decisions = load_decisions(set(scope.visit_by_id), fingerprints={
+        a.visit_id: analysis_fingerprint(scope.visit_by_id[a.visit_id], a) for a in analyses})
     dismissed = {key for key, value in decisions.items() if value == "dismissed"}
     summary = aggregate_shift(
         scope.scope_id,
@@ -251,7 +249,7 @@ def render_scope_header(scope: AnalysisScope, analyses: list[VisitAnalysis]) -> 
     )
     return st.segmented_control(
         "Раздел",
-        ["Обзор", "Консультации", "План действий"],
+        ["Обзор", "Консультации", "План действий", "Обучение"],
         default="Обзор",
         label_visibility="collapsed",
     )
@@ -373,7 +371,8 @@ def render_transcript(visit: Visit, evidence: set[int]) -> None:
 
 
 def render_consultations(scope: AnalysisScope, analyses: list[VisitAnalysis]) -> None:
-    decisions = load_decisions(set(scope.visit_by_id))
+    decisions = load_decisions(set(scope.visit_by_id), fingerprints={
+        a.visit_id: analysis_fingerprint(scope.visit_by_id[a.visit_id], a) for a in analyses})
     analysis_by_id = {item.visit_id: item for item in analyses}
 
     f1, f2, f3 = st.columns([1, 1, 1.2])
@@ -459,15 +458,15 @@ def render_consultations(scope: AnalysisScope, analyses: list[VisitAnalysis]) ->
             c1, c2, c3, _ = st.columns([1, 1, 1, 4])
             with c1:
                 if st.button("Подтвердить", key=f"confirm-{selected.visit_id}-{item.step_id}"):
-                    save_decision(selected.visit_id, item.step_id, "confirmed")
+                    save_decision(selected.visit_id, item.step_id, "confirmed", fingerprint=analysis_fingerprint(visit, selected))
                     st.rerun()
             with c2:
                 if st.button("Снять", key=f"dismiss-{selected.visit_id}-{item.step_id}"):
-                    save_decision(selected.visit_id, item.step_id, "dismissed")
+                    save_decision(selected.visit_id, item.step_id, "dismissed", fingerprint=analysis_fingerprint(visit, selected))
                     st.rerun()
             with c3:
                 if decision and st.button("Сбросить", key=f"reset-{selected.visit_id}-{item.step_id}"):
-                    delete_decision(selected.visit_id, item.step_id)
+                    delete_decision(selected.visit_id, item.step_id, fingerprint=analysis_fingerprint(visit, selected))
                     st.rerun()
         if selected.good_moves:
             st.markdown("### Что получилось хорошо")
@@ -771,8 +770,10 @@ if "active_scope" in st.session_state and "analyses" in st.session_state:
         render_overview(active_scope, active_analyses)
     elif page == "Консультации":
         render_consultations(active_scope, active_analyses)
-    else:
+    elif page == "План действий":
         render_plan(active_scope, active_analyses)
+    else:
+        render_learning(active_scope, active_analyses, STEP_NAMES, OUTCOME_NAMES)
 else:
     st.markdown(
         '<div class="signal-brand"><span class="signal-logo">⌁</span>'
