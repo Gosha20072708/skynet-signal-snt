@@ -55,3 +55,5 @@
 - Имя DuckDNS от пользователя: skynet-signal-snt.duckdns.org. DNS не изменяли, токен не запрашивали в чат. Доступ Sites по умолчанию приватный.
 
 Панель открывается на https://skynet-signal-btn.dascharakhm.chatgpt.site, проверена через IAB. 104 Python-теста и изоляция повторно прошли. DuckDNS добавлен в Sites, но DNS/SSL pending: требуются CNAME и две отдельные TXT, которые документированный DuckDNS API не задаёт. DNS не менялся. Подробности web/HOSTING.md. Исходники сайта в BTN, feature-коммит 5cef044; рабочее дерево было чистым после него.
+
+2026-11-29: DuckDNS завершён. skynet-signal-snt.duckdns.org -> 162.159.143.30; после TXT владения status/provider/SSL active. Анонимный HTTPS 200, панель и ресурсы доступны. Режим Sites public. Сертификатный TXT отдельно не понадобился. Ранее сделанный вывод о несовместимости DuckDNS/Sites неверен; старый what-if-finance.duckdns.org также работает в Sites через A. Токен в файлы не сохранялся.

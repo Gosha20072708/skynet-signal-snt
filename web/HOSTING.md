@@ -27,20 +27,17 @@ python web/scripts/export_project.py --project . --output out/dashboard.json
 
 ## DuckDNS
 
-Имя `skynet-signal-snt.duckdns.org` добавлено в Sites; состояние pending,
-DNS и SSL ещё не подтверждены. DNS аккаунта DuckDNS не менялся.
-Sites требует CNAME на `custom-domains.chatgpt.site.` и разные значения TXT
-на `_openai-site-verification...` и `_cf-custom-hostname...`.
-Точные возвращённые записи сохранены отдельно в outputs/duckdns-records.json
-рабочей папки Codex.
+Рабочий публичный адрес: https://skynet-signal-snt.duckdns.org
+Домен, провайдер и SSL имеют статус active. Проверка без авторизации:
+HTTPS 200, заголовок SkyNet Signal, app.js и demo.json загружаются.
 
-Официальный API DuckDNS описывает обновление A/AAAA и общий TXT для всех
-поддоменов: https://www.duckdns.org/spec.jsp. Прямая настройка требуемого
-CNAME и двух отдельных TXT этим API не предусмотрена. Для дальнейшей привязки
-потребуется совместимый DNS либо отдельно настроенный сервер/прокси с HTTPS.
-Не направлять домен на случайный IP и не присылать токен DuckDNS в чат.
-
+A-запись: 162.159.143.30. В DuckDNS установлен TXT подтверждения владения
+из Sites. После обновления TXT и refresh_custom_domain_status хостинг сам
+активировал сертификат и привязку; менять TXT на сертификатный не потребовалось.
+Прежний вывод о необходимости отдельного сервера был неверным.
+Токен DuckDNS в файлы не сохранялся.
 Проверки: 13 Node/jsdom-тестов, 104 Python-теста с RUN_UI_TESTS=1,
 проверка изоляции 20 файлов — всё прошло. CUA: сводка, периоды, СНТ,
 разговор, сравнение, сохранение инструктажа, мобильная ширина 390px и сайт
 на хостинге. Живые вызовы GigaChat не выполнялись.
+
