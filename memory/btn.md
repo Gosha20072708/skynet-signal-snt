@@ -53,3 +53,5 @@
 - В браузер не попадают ключи API. ASR/GigaChat остаются в Python-приложении. SQLite и localStorage веб-панели не синхронизируются; есть перенос экспортом.
 - 13 Node/jsdom-тестов прошли: даты, знаменатели, цитаты, версии проверок, пары, факты, DOM-переходы и импорт. Основной checkout публикации: Documents/Codex/2026-11-28/x20/work/skynet-dashboard. Sites project_id сохранён только там в .openai/hosting.json.
 - Имя DuckDNS от пользователя: skynet-signal-snt.duckdns.org. DNS не изменяли, токен не запрашивали в чат. Доступ Sites по умолчанию приватный.
+
+Панель открывается на https://skynet-signal-btn.dascharakhm.chatgpt.site, проверена через IAB. 104 Python-теста и изоляция повторно прошли. DuckDNS добавлен в Sites, но DNS/SSL pending: требуются CNAME и две отдельные TXT, которые документированный DuckDNS API не задаёт. DNS не менялся. Подробности web/HOSTING.md. Исходники сайта в BTN, feature-коммит 5cef044; рабочее дерево было чистым после него.
