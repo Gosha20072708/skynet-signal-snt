@@ -165,6 +165,8 @@ th.num, td.num { text-align: right; padding-right: 0; }
 tbody tr { cursor: pointer; transition: background .1s ease; }
 tbody tr:hover { background: var(--soft); }
 tbody tr.sel { background: #eef3fc; }
+td.empty { color: var(--muted); padding: 22px 0; text-align: center; }
+tbody tr:has(td.empty) { cursor: default; background: none; }
 .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; color: #fff; white-space: nowrap; }
 .mood-up { color: var(--clean); }
 .mood-down { color: var(--failed); }

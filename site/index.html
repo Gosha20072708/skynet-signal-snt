@@ -20,9 +20,9 @@
 
 <nav class="wrap controls" aria-label="Период">
   <div class="grain" role="tablist" id="grain">
-    <button role="tab" data-grain="day">День</button>
-    <button role="tab" data-grain="week" class="on">Неделя</button>
-    <button role="tab" data-grain="month">Месяц</button>
+    <button role="tab" aria-selected="false" data-grain="day">День</button>
+    <button role="tab" aria-selected="true" data-grain="week" class="on">Неделя</button>
+    <button role="tab" aria-selected="false" data-grain="month">Месяц</button>
   </div>
   <select id="period" aria-label="Выбор периода"></select>
   <span class="spacer"></span>
