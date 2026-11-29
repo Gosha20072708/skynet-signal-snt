@@ -86,16 +86,22 @@
     var sold = counts.sold || 0, failed = counts.failed || 0;
     var worse = analyzed.filter(function (v) { return v.mood && v.mood.trend === "worsened"; }).length;
     var tiles = [
-      [rows.length, "визитов"],
-      [business.length ? Math.round(100 * sold / business.length) + "%" : "—", "конверсия в заявку"],
-      [failed, "обращений потеряно", failed > 0],
-      [business.length ? Math.round(100 * failed / business.length) + "%" : "—", "доля потерь", failed > 0],
-      [worse, "ушли хуже, чем пришли"],
-      [counts.noise || 0, "зашли не по делу"]
+      [rows.length, "визитов", false,
+        "Все разговоры за выбранный период, включая тех, кто зашёл поговорить."],
+      [business.length ? Math.round(100 * sold / business.length) + "%" : "—", "конверсия в заявку", false,
+        "Доля деловых визитов, где услуга оформлена. Болтовня в знаменатель не идёт."],
+      [failed, "обращений потеряно", failed > 0,
+        "Человек пришёл с делом и ушёл ни с чем: заявка не оформлена или оформлена так, что мастера по ней не отправить."],
+      [business.length ? Math.round(100 * failed / business.length) + "%" : "—", "доля потерь", failed > 0,
+        "Потерянные обращения к числу деловых визитов."],
+      [worse, "ушли хуже, чем пришли", false,
+        "Агент сравнивает настроение посетителя в начале и в конце разговора. Здесь — сколько ушли раздражённее, чем зашли. Открой любой такой визит: в блоке «Эмоции» видно, какая реплика испортила разговор."],
+      [counts.noise || 0, "зашли не по делу", false,
+        "Зашли поговорить или вообще не разговор с посетителем. В конверсию не входят."]
     ];
     $("tiles").innerHTML = tiles.map(function (t) {
-      return '<div class="tile' + (t[2] ? " alarm" : "") + '"><b>' + esc(t[0]) +
-        "</b><span>" + esc(t[1]) + "</span></div>";
+      return '<div class="tile' + (t[2] ? " alarm" : "") + '" title="' + esc(t[3] || "") +
+        '"><b>' + esc(t[0]) + "</b><span>" + esc(t[1]) + "</span></div>";
     }).join("");
   }
 
@@ -128,20 +134,24 @@
   }
 
   function renderWeekdays(rows) {
+    // Столбец — вся активность дня недели относительно самого загруженного
+    // дня, тёмная часть — визиты по делу. Доля оформленных заявок здесь стояла
+    // раньше, но в понедельник она нулевая, и график выглядел сломанным.
     var by = {};
     rows.forEach(function (v) {
-      var d = by[v.weekday] || (by[v.weekday] = { n: 0, sold: 0, label: v.weekday_label });
+      var d = by[v.weekday] || (by[v.weekday] = { n: 0, biz: 0, label: v.weekday_label });
       d.n++;
-      if (v.bucket === "sold") d.sold++;
+      if (v.bucket !== "noise") d.biz++;
     });
     var names = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"];
     var max = 1;
     for (var k in by) max = Math.max(max, by[k].n);
     $("weekdays").innerHTML = names.map(function (nm, i) {
-      var d = by[i] || { n: 0, sold: 0 };
+      var d = by[i] || { n: 0, biz: 0 };
       var h = Math.round(100 * d.n / max);
-      var f = d.n ? Math.round(100 * d.sold / d.n) : 0;
-      return '<div class="bar" title="' + nm + ": " + d.n + " визитов, " + d.sold + ' заявок">' +
+      var f = d.n ? Math.round(100 * d.biz / d.n) : 0;
+      return '<div class="bar" title="' + nm + ": " + d.n + " визитов, из них " +
+        d.biz + ' по делу">' +
         '<div class="val">' + (d.n || "") + "</div>" +
         '<div class="stack" style="height:' + h + '%">' +
         '<i class="fill" style="height:' + f + '%"></i></div>' +

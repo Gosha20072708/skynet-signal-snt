@@ -118,7 +118,9 @@ select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); o
 
 .bars { display: flex; gap: 8px; align-items: flex-end; height: 150px; }
 .bar { flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; gap: 5px; }
-.bar .stack { position: relative; background: var(--soft); border-radius: 2px; overflow: hidden; }
+/* Серая часть столбца — визиты не по делу, синяя — по делу. На --soft разница
+   не читалась: доля деловых визитов везде выше семидесяти процентов. */
+.bar .stack { position: relative; background: #ccd2d9; border-radius: 2px; overflow: hidden; }
 .bar .fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sold); }
 .bar .stack, .bar .fill { transition: height .35s cubic-bezier(.4, 0, .2, 1); }
 .bar .cap { font-size: 11px; color: var(--muted); text-align: center; }
