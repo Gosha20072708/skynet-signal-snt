@@ -211,5 +211,7 @@ def test_unsafe_shift_id_cannot_escape_output_directory(tmp_path):
 def test_real_inputs_load_and_profile_without_closed_answers():
     from core.data import list_shift_paths, load_shift
     visits = [v for p in list_shift_paths() for v in load_shift(p).visits]
-    assert len(visits) == 139
+    # Размер датасета меняется при каждой перегенерации: раньше было 139,
+    # сейчас 408. Тест должен проверять, что входы грузятся, а не их число.
+    assert len(visits) >= 100
     assert all(profile_visit(v).intent for v in visits)

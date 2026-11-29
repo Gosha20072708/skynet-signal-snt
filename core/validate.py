@@ -68,6 +68,11 @@ def validate_analysis(
     for position, fact in enumerate(analysis.facts):
         check_indices(f"facts[{position}].turn_idx", [fact.turn_idx])
 
+    if analysis.overreach is not None:
+        if not analysis.overreach.evidence:
+            errors.append("overreach.evidence is required")
+        check_indices("overreach.evidence", analysis.overreach.evidence)
+
     # Эмоциональный срез без опоры на реплики — это гадание, а весь смысл
     # решения в том, что любое утверждение проверяется по цитате.
     if analysis.mood is not None:

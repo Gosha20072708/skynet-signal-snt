@@ -124,6 +124,28 @@ class GoodMove(BaseModel):
     evidence: list[int] = Field(default_factory=list)
 
 
+OverreachKind = Literal[
+    "upsell_unasked",
+    "blame_client",
+    "unrealistic_promise",
+    "rude_brushoff",
+]
+
+
+class Overreach(BaseModel):
+    """То, что менеджер сделал лишнего.
+
+    Чек-лист отвечает на вопрос «чего он не сделал». Но половина провалов —
+    наоборот: навязал услугу тому, кто не просил, переложил вину на клиента
+    до диагностики, пообещал срок, которого нет в регламенте, или отшил
+    посетителя. Без отдельного поля это некуда записать.
+    """
+
+    kind: OverreachKind
+    why: str = ""
+    evidence: list[int] = Field(default_factory=list)
+
+
 class Mood(BaseModel):
     """Эмоциональный срез визита.
 
@@ -152,6 +174,7 @@ class VisitAnalysis(BaseModel):
     visit_type: VisitType | None = None
     visit_type_confidence: Confidence | None = None
     mood: Mood | None = None
+    overreach: Overreach | None = None
     outcome: Outcome
     checklist: list[ChecklistItem] = Field(default_factory=list)
     refusal_reasons: list[RefusalReason] = Field(default_factory=list)

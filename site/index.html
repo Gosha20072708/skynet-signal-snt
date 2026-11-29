@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyNet Signal — разбор смен мобильного офиса</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>📻</text></svg>">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">SkyNet&nbsp;Signal</div>
+    <p class="lead">Разбор очных консультаций в мобильном офисе. Каждое замечание
+      агента привязано к номеру реплики — его видно в расшифровке и можно проверить глазами.</p>
+    <p class="meta" id="meta"></p>
+  </div>
+</header>
+
+<nav class="wrap controls" aria-label="Период">
+  <div class="grain" role="tablist" id="grain">
+    <button role="tab" data-grain="day">День</button>
+    <button role="tab" data-grain="week" class="on">Неделя</button>
+    <button role="tab" data-grain="month">Месяц</button>
+  </div>
+  <select id="period" aria-label="Выбор периода"></select>
+  <span class="spacer"></span>
+  <select id="village" aria-label="Посёлок"><option value="">Все посёлки</option></select>
+  <select id="manager" aria-label="Менеджер"><option value="">Все менеджеры</option></select>
+</nav>
+
+<main class="wrap">
+
+  <section class="tiles" id="tiles" aria-label="Сводка"></section>
+
+  <section class="cards">
+    <article class="card">
+      <h2>Чем закончились визиты</h2>
+      <p class="hint">Доля потерянных обращений — главное число этой страницы.</p>
+      <div class="donut-row">
+        <svg id="donut" viewBox="0 0 120 120" role="img" aria-label="Распределение итогов"></svg>
+        <ul class="legend" id="legend"></ul>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>По дням недели</h2>
+      <p class="hint">Столбец — визиты, тёмная часть — оформленные заявки.</p>
+      <div id="weekdays" class="bars"></div>
+    </article>
+  </section>
+
+  <section class="card">
+    <h2>Посёлки</h2>
+    <p class="hint">Один и тот же скрипт, разные посёлки — и разная цена ошибки.</p>
+    <div id="villages" class="village-grid"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Визиты <span class="count" id="rowcount"></span></h2>
+      <div class="chips" id="bucketchips"></div>
+    </div>
+    <div class="table-scroll">
+      <table id="table">
+        <thead><tr>
+          <th>Дата</th><th>Время</th><th>Посёлок</th><th>Менеджер</th>
+          <th>Зачем пришёл</th><th>Итог</th><th>Настроение</th><th class="num">Замечаний</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<aside class="panel" id="panel" hidden aria-live="polite">
+  <div class="panel-inner">
+    <button class="close" id="close" aria-label="Закрыть">×</button>
+    <div id="panel-body"></div>
+  </div>
+</aside>
+
+<footer class="wrap foot">
+  <p>Посёлки, имена, адреса и разговоры — учебные. Цены и условия услуг настоящие,
+     с сайта skynet.ru. Разбор выполнен моделью, разметка для проверки собрана отдельно.</p>
+</footer>
+
+<div class="nodata" id="nodata" hidden>
+  Данные не сгенерированы. Выполните <code>python tools/export_site_data.py</code>
+</div>
+
+<script src="data/dataset.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
