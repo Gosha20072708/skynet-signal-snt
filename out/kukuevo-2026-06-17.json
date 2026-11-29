@@ -833,7 +833,7 @@
         "at_start": "calm",
         "at_end": "satisfied",
         "trend": "improved",
-        "why": "Посетитель пришёл с вопросом о подключении (реплика 1), а после оформления заявки с проговорённым итогом (реплика 15) согласился и попросил оформлять (реплики 16-17).",
+        "why": "Посетитель пришёл с вопросом о подключении (реплика 1), а после оформления заявки и проговорённого итога согласился и поблагодарил (реплики 15-17).",
         "evidence": [
           1,
           15,
@@ -841,463 +841,11 @@
           17
         ]
       },
+      "overreach": null,
       "outcome": {
         "label": "application",
         "evidence": [
           12,
-          15,
-          16,
-          17
-        ]
-      },
-      "checklist": [
-        {
-          "step_id": "greeting",
-          "status": "done",
-          "evidence": [
-            0
-          ],
-          "comment": "Поздоровался, назвал компанию и себя."
-        },
-        {
-          "step_id": "identify",
-          "status": "done",
-          "evidence": [
-            2,
-            3
-          ],
-          "comment": "Спросил, как обращаться, и получил имя."
-        },
-        {
-          "step_id": "address",
-          "status": "done",
-          "evidence": [
-            4,
-            5
-          ],
-          "comment": "Уточнил улицу и номер дома."
-        },
-        {
-          "step_id": "account_check",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Визит нового подключения, не действующий абонент."
-        },
-        {
-          "step_id": "problem",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Нет жалобы, визит нового подключения."
-        },
-        {
-          "step_id": "needs",
-          "status": "done",
-          "evidence": [
-            6,
-            7,
-            8
-          ],
-          "comment": "Выяснил режим проживания (сезон, май-октябрь) и предложил тариф под него."
-        },
-        {
-          "step_id": "offer",
-          "status": "done",
-          "evidence": [
-            8,
-            9
-          ],
-          "comment": "Предложен конкретный тариф «Кантри» с ценой."
-        },
-        {
-          "step_id": "cost_clarity",
-          "status": "partial",
-          "evidence": [
-            8,
-            9
-          ],
-          "comment": "Названа примерная сумма (7-8 тысяч) и тариф, но платежи не разделены на месячную плату, подключение и оборудование, и не сказано, что входит бесплатно."
-        },
-        {
-          "step_id": "subscription",
-          "status": "done",
-          "evidence": [
-            15
-          ],
-          "comment": "В итоге проговорён абонемент на 90 дней с условиями."
-        },
-        {
-          "step_id": "objection",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Возражение не прозвучало, посетитель сказал «я подумаю», но это не возражение, а отложенное решение."
-        },
-        {
-          "step_id": "ticket",
-          "status": "done",
-          "evidence": [
-            12
-          ],
-          "comment": "Назван номер заявки 4449 и срок — мастер до конца недели."
-        },
-        {
-          "step_id": "contact",
-          "status": "done",
-          "evidence": [
-            13,
-            14
-          ],
-          "comment": "Телефон взят и проговорён как основной для связи."
-        },
-        {
-          "step_id": "referral_capture",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Никто никого не рекомендовал."
-        },
-        {
-          "step_id": "wrap_offtopic",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Визит не small_talk."
-        },
-        {
-          "step_id": "summary",
-          "status": "done",
-          "evidence": [
-            15,
-            16
-          ],
-          "comment": "Проговорён итог: заявка 4449, тариф «Кантри», абонемент 90 дней, подключение 1000 рублей; посетитель согласился."
-        }
-      ],
-      "refusal_reasons": [],
-      "break_point": null,
-      "good_moves": [
-        {
-          "comment": "Перевёл «я подумаю» в предварительную заявку без оплаты, не дав посетителю уйти без следующего шага.",
-          "evidence": [
-            10,
-            11
-          ]
-        }
-      ],
-      "facts": [
-        {
-          "claim": "Подключение стоит 1000 рублей при оплате тарифа на 90 дней и более.",
-          "turn_idx": 15,
-          "status": "correct",
-          "catalog_ref": "connection_fee.standard",
-          "expected": "1000 ₽ при оплате от 90 дней"
-        }
-      ],
-      "insufficient": []
-    },
-    {
-      "visit_id": "kukuevo-2026-06-17-v02",
-      "visit_type": "referral_outgoing",
-      "visit_type_confidence": "high",
-      "mood": {
-        "at_start": "grateful",
-        "at_end": "satisfied",
-        "trend": "improved",
-        "why": "Посетитель пришёл поблагодарить за работу мастера (реплика 1), а после оформления заявки и фиксации соседа ушёл с ясным итогом и «Спасибо» (реплика 10).",
-        "evidence": [
-          1,
-          10
-        ]
-      },
-      "outcome": {
-        "label": "application",
-        "evidence": [
-          4,
-          5,
-          9
-        ]
-      },
-      "checklist": [
-        {
-          "step_id": "greeting",
-          "status": "done",
-          "evidence": [
-            0
-          ],
-          "comment": "Поздоровалась, назвала себя Алиной и компанию SkyNet."
-        },
-        {
-          "step_id": "identify",
-          "status": "missed",
-          "evidence": [],
-          "comment": "Имя посетителя не спросила и не обращалась по имени."
-        },
-        {
-          "step_id": "address",
-          "status": "done",
-          "evidence": [
-            2,
-            3
-          ],
-          "comment": "Уточнила улицу и участок: Полевая, участок 42."
-        },
-        {
-          "step_id": "account_check",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Тип referral_outgoing не входит в applies_to."
-        },
-        {
-          "step_id": "problem",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Тип referral_outgoing не входит в applies_to."
-        },
-        {
-          "step_id": "needs",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Тип referral_outgoing не входит в applies_to."
-        },
-        {
-          "step_id": "offer",
-          "status": "done",
-          "evidence": [
-            4
-          ],
-          "comment": "Предложила конкретное решение — заявку на подключение участка соседа."
-        },
-        {
-          "step_id": "cost_clarity",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Тип referral_outgoing не входит в applies_to."
-        },
-        {
-          "step_id": "subscription",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Тип referral_outgoing не входит в applies_to."
-        },
-        {
-          "step_id": "objection",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Возражение не звучало; тип referral_outgoing в applies_to, но must не triggered."
-        },
-        {
-          "step_id": "ticket",
-          "status": "done",
-          "evidence": [
-            5
-          ],
-          "comment": "Назвала номер заявки 4450 и срок следующего шага — звонок во вторник с 10 до 14."
-        },
-        {
-          "step_id": "contact",
-          "status": "done",
-          "evidence": [
-            6,
-            7
-          ],
-          "comment": "Взяла телефон и проговорила, что мастер позвонит перед выездом."
-        },
-        {
-          "step_id": "referral_capture",
-          "status": "done",
-          "evidence": [
-            8,
-            9
-          ],
-          "comment": "Записала, кто рекомендует: сосед Пётр Семёнович, Малиновая, участок 34."
-        },
-        {
-          "step_id": "wrap_offtopic",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Тип referral_outgoing, не small_talk."
-        },
-        {
-          "step_id": "summary",
-          "status": "partial",
-          "evidence": [
-            5,
-            10
-          ],
-          "comment": "Проговорила следующий шаг по заявке (реплика 5), но не убедилась явно, что посетитель согласен с итогом; посетитель сам сказал «теперь ясно. Спасибо» (реплика 10)."
-        }
-      ],
-      "refusal_reasons": [],
-      "break_point": null,
-      "good_moves": [
-        {
-          "comment": "Зафиксировала рекомендацию соседа с именем, улицей и участком, превратив благодарность в заявку на подключение.",
-          "evidence": [
-            8,
-            9
-          ]
-        }
-      ],
-      "facts": [],
-      "insufficient": []
-    },
-    {
-      "visit_id": "kukuevo-2026-06-17-v03",
-      "visit_type": "small_talk",
-      "visit_type_confidence": "high",
-      "mood": {
-        "at_start": "chatty",
-        "at_end": "calm",
-        "trend": "improved",
-        "why": "Посетитель пришёл поболтать о клубнике и сене (реплики 1–7), а менеджер мягко свернула разговор, пригласив заходить по делу до девяти вечера (реплика 8), не обидев его.",
-        "evidence": [
-          1,
-          2,
-          4,
-          6,
-          8
-        ]
-      },
-      "outcome": {
-        "label": "no_business",
-        "evidence": [
-          1,
-          2,
-          4,
-          6,
-          8
-        ]
-      },
-      "checklist": [
-        {
-          "step_id": "greeting",
-          "status": "done",
-          "evidence": [
-            0
-          ],
-          "comment": "Поздоровалась, назвала себя и компанию: «Добрый день! SkyNet, меня зовут Алина»."
-        },
-        {
-          "step_id": "identify",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Этап не применим к small_talk: посетитель зашёл поговорить, имя не требуется."
-        },
-        {
-          "step_id": "address",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Этап не применим к small_talk: адрес подключения у человека, зашедшего поболтать, не спрашивают."
-        },
-        {
-          "step_id": "account_check",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Этап не применим к small_talk."
-        },
-        {
-          "step_id": "problem",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Этап не применим к small_talk."
-        },
-        {
-          "step_id": "needs",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Этап не применим к small_talk."
-        },
-        {
-          "step_id": "offer",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Этап не применим к small_talk: менеджер лишь упомянула интернет мимоходом (реплика 8), но тип визита определяется целью посетителя."
-        },
-        {
-          "step_id": "cost_clarity",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Этап не применим к small_talk."
-        },
-        {
-          "step_id": "subscription",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Этап не применим к small_talk."
-        },
-        {
-          "step_id": "objection",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Этап не применим к small_talk: возражений не звучало."
-        },
-        {
-          "step_id": "ticket",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Этап не применим к small_talk: ничего не оформлялось."
-        },
-        {
-          "step_id": "contact",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Этап не применим к small_talk."
-        },
-        {
-          "step_id": "referral_capture",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Этап применим к small_talk, но никто никого не рекомендовал и посетитель не пришёл по рекомендации — оснований судить нет, реплик о рекомендациях в расшифровке нет."
-        },
-        {
-          "step_id": "wrap_offtopic",
-          "status": "done",
-          "evidence": [
-            8
-          ],
-          "comment": "Вежливо обозначила, чем может помочь («я по интернету»), и свернула разговор, пригласив заходить до девяти вечера, не обидев посетителя и не заняв очередь."
-        },
-        {
-          "step_id": "summary",
-          "status": "not_applicable",
-          "evidence": [],
-          "comment": "Этап не применим к small_talk: проговорённый итог у человека, зашедшего поговорить, не требуется."
-        }
-      ],
-      "refusal_reasons": [],
-      "break_point": null,
-      "good_moves": [
-        {
-          "comment": "Менеджер поддержала разговор о клубнике и сене (реплики 3, 5, 7), а затем мягко обозначила свою тему и свернула беседу, не обидев посетителя (реплика 8).",
-          "evidence": [
-            3,
-            5,
-            7,
-            8
-          ]
-        }
-      ],
-      "facts": [],
-      "insufficient": [
-        "referral_capture"
-      ]
-    },
-    {
-      "visit_id": "kukuevo-2026-06-17-v04",
-      "visit_type": "referral_incoming",
-      "visit_type_confidence": "high",
-      "mood": {
-        "at_start": "chatty",
-        "at_end": "satisfied",
-        "trend": "improved",
-        "why": "Посетительница пришла по совету соседки (реплика 1) и к концу спокойно подтвердила итог и попросила оформлять (реплики 16-17).",
-        "evidence": [
-          1,
-          16,
-          17
-        ]
-      },
-      "outcome": {
-        "label": "application",
-        "evidence": [
-          10,
           15,
           16,
           17
@@ -1319,7 +867,7 @@
             2,
             3
           ],
-          "comment": "Спросила, как обращаться, и дальше использовала имя."
+          "comment": "Спросила, как обращаться, и получила имя."
         },
         {
           "step_id": "address",
@@ -1334,13 +882,459 @@
           "step_id": "account_check",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Визит не относится к типам действующего абонента."
+          "comment": "Визит нового подключения, не действующий абонент."
         },
         {
           "step_id": "problem",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Визит не является жалобой или сервисным обращением."
+          "comment": "Не жалоба, а новое подключение."
+        },
+        {
+          "step_id": "needs",
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ],
+          "comment": "Выяснила режим проживания — сезонно, с мая по октябрь."
+        },
+        {
+          "step_id": "offer",
+          "status": "done",
+          "evidence": [
+            8
+          ],
+          "comment": "Предложен конкретный тариф «Кантри» с параметрами."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "partial",
+          "evidence": [
+            9
+          ],
+          "comment": "Названа примерная сумма «тысяч семь-восемь», но платежи не разделены на месячную плату, подключение и оборудование, и не сказано, что входит бесплатно."
+        },
+        {
+          "step_id": "subscription",
+          "status": "done",
+          "evidence": [
+            15
+          ],
+          "comment": "В итоге проговорён абонемент на 90 дней с условиями."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Возражение не прозвучало: «я подумаю» не является возражением, требующим уточнения."
+        },
+        {
+          "step_id": "ticket",
+          "status": "partial",
+          "evidence": [
+            12
+          ],
+          "comment": "Назван номер обращения 4449, но срок «до конца недели» не является конкретным сроком следующего шага по регламенту; также номер в реплике 15 расходится (4449)."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            13,
+            14
+          ],
+          "comment": "Телефон запрошен и получен, проговорено, по какому номеру свяжутся."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Рекомендаций не было."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Не small_talk."
+        },
+        {
+          "step_id": "summary",
+          "status": "done",
+          "evidence": [
+            15,
+            16
+          ],
+          "comment": "Проговорён итог: заявка, тариф, абонемент, подключение; посетитель согласился."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Предложила оформить предварительную заявку без оплаты, чтобы посетитель мог спокойно обсудить решение дома — сняла давление после «я подумаю».",
+          "evidence": [
+            11
+          ]
+        }
+      ],
+      "facts": [],
+      "insufficient": []
+    },
+    {
+      "visit_id": "kukuevo-2026-06-17-v02",
+      "visit_type": "referral_outgoing",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "grateful",
+        "at_end": "satisfied",
+        "trend": "improved",
+        "why": "Посетитель пришёл поблагодарить за работу мастера (реплика 1), а после оформления заявки для соседа и записи его данных ушёл с ясным итогом и «Спасибо» (реплика 10).",
+        "evidence": [
+          1,
+          10
+        ]
+      },
+      "overreach": null,
+      "outcome": {
+        "label": "ticket",
+        "evidence": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровалась, назвала себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "missed",
+          "evidence": [],
+          "comment": "Имя посетителя не спрашивала и не обращалась по имени."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Уточнены улица и участок: Полевая, 42."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит referral_outgoing, этап не применим."
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит referral_outgoing, этап не применим."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит referral_outgoing, этап не применим."
+        },
+        {
+          "step_id": "offer",
+          "status": "partial",
+          "evidence": [
+            4
+          ],
+          "comment": "Предложено оформление заявки на участок соседа, но конкретный тариф, абонемент или оборудование не названы."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит referral_outgoing, этап не применим."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит referral_outgoing, этап не применим."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Возражений не прозвучало."
+        },
+        {
+          "step_id": "ticket",
+          "status": "done",
+          "evidence": [
+            5
+          ],
+          "comment": "Назван номер заявки 4450 и срок следующего шага: во вторник с десяти до четырнадцати свяжутся по дате работ."
+        },
+        {
+          "step_id": "contact",
+          "status": "done",
+          "evidence": [
+            6,
+            7
+          ],
+          "comment": "Телефон запрошен и получен, проговорено, что мастер позвонит перед выездом."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "done",
+          "evidence": [
+            8,
+            9
+          ],
+          "comment": "Записаны имя соседа, улица и участок: Пётр Семёнович, Малиновая, 34."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит не small_talk."
+        },
+        {
+          "step_id": "summary",
+          "status": "partial",
+          "evidence": [
+            4,
+            5,
+            10
+          ],
+          "comment": "Итог обозначен — заявка оформлена, время монтажа согласуют, — но явного подтверждения согласия посетителя не прозвучало."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Записала рекомендованного соседа с именем, улицей и участком, не упустив сарафанное радио.",
+          "evidence": [
+            8,
+            9
+          ]
+        }
+      ],
+      "facts": [],
+      "insufficient": []
+    },
+    {
+      "visit_id": "kukuevo-2026-06-17-v03",
+      "visit_type": "small_talk",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "chatty",
+        "at_end": "calm",
+        "trend": "improved",
+        "why": "Посетитель пришёл поговорить о клубнике и погоде (реплики 1–7), менеджер поддержала разговор и вежливо обозначила, чем может помочь (реплика 8), посетитель ушёл без обиды.",
+        "evidence": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "overreach": null,
+      "outcome": {
+        "label": "no_business",
+        "evidence": [
+          1,
+          8
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровалась, назвала себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "address",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "needs",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "offer",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "cost_clarity",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "subscription",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "objection",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "ticket",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "contact",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        },
+        {
+          "step_id": "referral_capture",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Посетитель никого не рекомендовал и не пришёл по рекомендации; упоминание соседки — часть разговора о клубнике, не сарафанное радио."
+        },
+        {
+          "step_id": "wrap_offtopic",
+          "status": "done",
+          "evidence": [
+            8
+          ],
+          "comment": "Вежливо обозначила, чем может помочь (интернет), и свернула разговор, не обидев посетителя и не заняв очередь надолго."
+        },
+        {
+          "step_id": "summary",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Этап не применим к small_talk."
+        }
+      ],
+      "refusal_reasons": [],
+      "break_point": null,
+      "good_moves": [
+        {
+          "comment": "Поддержала неформальный разговор о клубнике и сене, не оборвав посетителя, и мягко перевела к делу, оставив дверь открытой («заходите»).",
+          "evidence": [
+            3,
+            5,
+            7,
+            8
+          ]
+        }
+      ],
+      "facts": [],
+      "insufficient": []
+    },
+    {
+      "visit_id": "kukuevo-2026-06-17-v04",
+      "visit_type": "referral_incoming",
+      "visit_type_confidence": "high",
+      "mood": {
+        "at_start": "calm",
+        "at_end": "satisfied",
+        "trend": "improved",
+        "why": "Посетительница пришла по совету соседки (реплика 1) и спокойно отвечала на вопросы; после оформления заявки и подтверждения итога (реплики 15-17) поблагодарила и согласилась, что улучшило её состояние.",
+        "evidence": [
+          1,
+          15,
+          16,
+          17
+        ]
+      },
+      "overreach": null,
+      "outcome": {
+        "label": "application",
+        "evidence": [
+          10,
+          15,
+          16,
+          17
+        ]
+      },
+      "checklist": [
+        {
+          "step_id": "greeting",
+          "status": "done",
+          "evidence": [
+            0
+          ],
+          "comment": "Поздоровался, назвал себя и компанию."
+        },
+        {
+          "step_id": "identify",
+          "status": "done",
+          "evidence": [
+            2,
+            3
+          ],
+          "comment": "Спросил, как обращаться, и получил имя Татьяна."
+        },
+        {
+          "step_id": "address",
+          "status": "done",
+          "evidence": [
+            4,
+            5
+          ],
+          "comment": "Названы улица и номер дома."
+        },
+        {
+          "step_id": "account_check",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит не относится к типам, где требуется проверка лицевого счёта действующего абонента."
+        },
+        {
+          "step_id": "problem",
+          "status": "not_applicable",
+          "evidence": [],
+          "comment": "Визит не относится к типам с жалобой или проблемой."
         },
         {
           "step_id": "needs",
@@ -1349,7 +1343,7 @@
             6,
             7
           ],
-          "comment": "Выяснила режим проживания (сезонно), но не уточнила число пользователей и для чего именно нужен интернет — ответ «в сезон живём» не закрывает вопрос о количестве человек и задачах."
+          "comment": "Выяснено количество пользователей и режим проживания (сезонно), но не уточнено, для чего именно нужен интернет — реплика 6 осталась без прямого ответа по назначению."
         },
         {
           "step_id": "offer",
@@ -1363,10 +1357,9 @@
           "step_id": "cost_clarity",
           "status": "partial",
           "evidence": [
-            9,
-            15
+            9
           ],
-          "comment": "Названа примерная сумма и в итоге подключение 1000 рублей, но не разделены платежи (месячная плата, оборудование) и не сказано, что входит бесплатно."
+          "comment": "Названа примерная сумма, но платежи не разделены на месячную плату, подключение и оборудование, и не сказано, что входит бесплатно."
         },
         {
           "step_id": "subscription",
@@ -1374,7 +1367,7 @@
           "evidence": [
             15
           ],
-          "comment": "В итоге назван абонемент на 90 дней как часть оформления."
+          "comment": "В итоге назван абонемент на 90 дней как часть оформленной заявки."
         },
         {
           "step_id": "objection",
@@ -1388,7 +1381,7 @@
           "evidence": [
             10
           ],
-          "comment": "Назван номер заявки 4452 и срок до конца недели."
+          "comment": "Назван номер заявки 4452 и срок — до конца недели."
         },
         {
           "step_id": "contact",
@@ -1412,7 +1405,7 @@
           "step_id": "wrap_offtopic",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Визит не small_talk."
+          "comment": "Визит не является small_talk."
         },
         {
           "step_id": "summary",
@@ -1421,36 +1414,21 @@
             15,
             16
           ],
-          "comment": "Проговорён итог и получено согласие посетительницы."
+          "comment": "Проговорён итог (заявка 4452, тариф, абонемент, подключение) и получено согласие посетительницы."
         }
       ],
       "refusal_reasons": [],
       "break_point": null,
       "good_moves": [
         {
-          "comment": "Зафиксировала рекомендацию с улицей и участком, закрыв этап сарафанного радио.",
+          "comment": "Менеджер сам запросил данные о рекомендателе с улицей и участком и зафиксировал сарафанное радио.",
           "evidence": [
             13,
             14
           ]
         }
       ],
-      "facts": [
-        {
-          "claim": "Тариф «Кантри» — 250 Мбит/с.",
-          "turn_idx": 8,
-          "status": "correct",
-          "catalog_ref": "tariffs.country.speed_mbit",
-          "expected": "250"
-        },
-        {
-          "claim": "Подключение 1000 рублей при оплате тарифа на 90 дней.",
-          "turn_idx": 15,
-          "status": "correct",
-          "catalog_ref": "connection_fee.standard",
-          "expected": "1000 при оплате от 90 дней"
-        }
-      ],
+      "facts": [],
       "insufficient": []
     },
     {
@@ -1461,9 +1439,18 @@
         "at_start": "frustrated",
         "at_end": "angry",
         "trend": "worsened",
-        "why": "Вера Николаевна пришла с накопленным раздражением от звонков в поддержку (реплика 1), а после отказа оформить заявку и слов «ничего не изменится» (реплика 15) ушла ещё злее.",
+        "why": "Вера Николаевна пришла с накопившимся раздражением от звонков в поддержку (реплика 1), а после слов менеджера «пока ничего не оформляем» (реплика 13) ушла с выводом «ничего не изменится» (реплика 15).",
         "evidence": [
           1,
+          13,
+          15
+        ]
+      },
+      "overreach": {
+        "kind": "rude_brushoff",
+        "why": "Менеджер вместо оформления вызова свернул разговор словами «пока ничего не оформляем, адрес я записал» (реплика 13), хотя посетитель четыре раза звонил в поддержку и ждал мастера; посетитель ушёл с ощущением, что ничего не изменится (реплика 15).",
+        "evidence": [
+          13,
           15
         ]
       },
@@ -1499,16 +1486,17 @@
             4,
             5
           ],
-          "comment": "Уточнила улицу и номер дома: Полевая, 142."
+          "comment": "Уточнила улицу и номер дома: «Улица Полевая, дом 142»."
         },
         {
           "step_id": "account_check",
           "status": "partial",
           "evidence": [
             6,
-            7
+            7,
+            8
           ],
-          "comment": "Сказала, что посмотрит историю по лицевому счёту, и получила телефон и договор, но в расшифровке нет подтверждения, что счёт найден и история обращений проверена."
+          "comment": "Запросила историю по лицевому счёту и получила телефон и подтверждение, что договор на посетителя, но вслух поиск не подтвердила и историю обращений не проговорила; не выполнена часть «проверил историю обращений»."
         },
         {
           "step_id": "problem",
@@ -1518,49 +1506,52 @@
             8,
             9
           ],
-          "comment": "Выяснила, что посетитель звонил в поддержку и «ничего не меняется», спросила про номер обращения, но не задала ни одного уточняющего вопроса из must (когда началось, на каких устройствах, что уже делали, кто обещал)."
+          "comment": "Суть обращения (многократные звонки в поддержку без результата) прозвучала, но уточняющих вопросов по существу — когда началось, на каких устройствах, что уже делали, кто обещал мастера — не задано; не выполнена часть «задан минимум один уточняющий вопрос»."
         },
         {
           "step_id": "needs",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Этап applies_to не включает complaint_no_master."
+          "comment": "Этап не применим к complaint_no_master."
         },
         {
           "step_id": "offer",
-          "status": "partial",
+          "status": "missed",
           "evidence": [
-            10
+            10,
+            13
           ],
-          "comment": "Предложила вызов мастера с проверкой линии, терминала и настроек роутера — конкретное решение, но без названия тарифа, абонемента или номера заявки."
+          "comment": "Менеджер сказала «Оформляю вызов мастера» (реплика 10), но в итоге «пока ничего не оформляем» (реплика 13); конкретного оформленного решения с названием тарифа, абонемента или заявки посетитель не получил."
         },
         {
           "step_id": "cost_clarity",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Этап applies_to не включает complaint_no_master."
+          "comment": "Этап не применим к complaint_no_master."
         },
         {
           "step_id": "subscription",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Этап applies_to не включает complaint_no_master."
+          "comment": "Этап не применим к complaint_no_master."
         },
         {
           "step_id": "objection",
           "status": "missed",
           "evidence": [
-            11
+            11,
+            12
           ],
-          "comment": "Возражение про двое суток без интернета в сентябре прозвучало, но менеджер не уточнила, что за ним стоит, и не ответила по существу — вместо этого реплика 12 про цену."
+          "comment": "Посетитель высказал недоверие из-за двухдневного простоя в сентябре (реплика 11); менеджер не уточнила, что за этим стоит, и не ответила по существу, а ответила про прайс (реплика 12), не связанный с возражением."
         },
         {
           "step_id": "ticket",
           "status": "missed",
           "evidence": [
+            10,
             13
           ],
-          "comment": "В итоговой реплике 13 менеджер сама говорит «пока ничего не оформляем», номер обращения и срок следующего шага не названы."
+          "comment": "Номер обращения не назван и срок следующего шага не проговорён; «Оформляю вызов мастера» (реплика 10) осталось словами, итог — «ничего не оформляем» (реплика 13)."
         },
         {
           "step_id": "contact",
@@ -1568,41 +1559,38 @@
           "evidence": [
             7
           ],
-          "comment": "Телефон +7 911 269-76-31 посетитель назвал сам, но менеджер не проговорила, по какому номеру свяжутся."
+          "comment": "Телефон посетитель назвал сам (реплика 7), но менеджер не проговорила, по какому номеру свяжутся, и не оформила обращение, для которого контакт был бы нужен."
         },
         {
           "step_id": "referral_capture",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Этап applies_to включает complaint_works_badly, но не complaint_no_master; рекомендаций в разговоре нет."
+          "comment": "Этап не применим: посетитель никого не рекомендует и сам по рекомендации не приходил."
         },
         {
           "step_id": "wrap_offtopic",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Этап applies_to только small_talk, а визит — жалоба."
+          "comment": "Этап применим только к small_talk."
         },
         {
           "step_id": "summary",
-          "status": "partial",
+          "status": "missed",
           "evidence": [
             13,
             14
           ],
-          "comment": "Проговорила итог «пока ничего не оформляем, адрес я записал» и спросила, не упустили ли что, посетитель согласился; но следующий шаг не назван, потому что ничего не оформлено."
+          "comment": "Итог проговорён («пока ничего не оформляем, адрес я записал»), но следующий шаг не назван; посетитель согласился формально (реплика 14), а следующим ходом сам заключил, что ничего не изменится (реплика 15)."
         }
       ],
       "refusal_reasons": [],
       "break_point": {
         "turn_idx": 13,
-        "why": "В реплике 13 менеджер сама подводит итог «ничего не оформляем», после чего посетитель в реплике 15 говорит «ничего не изменится» и уходит — точка, где жалоба окончательно осталась без решения."
+        "why": "Менеджер подвёл итог «пока ничего не оформляем», хотя посетитель ждал оформления вызова мастера после четырёх звонков в поддержку; после этого посетитель сделал вывод, что ничего не изменится, и ушёл."
       },
       "good_moves": [],
       "facts": [],
-      "insufficient": [
-        "account_check",
-        "problem"
-      ]
+      "insufficient": []
     },
     {
       "visit_id": "kukuevo-2026-06-17-v06",
@@ -1610,13 +1598,25 @@
       "visit_type_confidence": "high",
       "mood": {
         "at_start": "chatty",
-        "at_end": "frustrated",
+        "at_end": "resigned",
         "trend": "worsened",
-        "why": "Посетитель пришёл поговорить о дороге (реплики 1–2), а после двух попыток менеджера дать листовку (8, 10) прямо попросил ничего не продавать (9) и закрылся отказом — компьютера нет (11).",
+        "why": "Посетитель пришёл поговорить о дороге и быте (реплики 1–2, 4, 6), а после двух отказов от листовки (9, 11) и повтора предложения менеджером (8, 10) замкнулся: «Нет-нет, мне не нужно. У меня и компьютера нет».",
         "evidence": [
           1,
           2,
+          4,
+          6,
           9,
+          11
+        ]
+      },
+      "overreach": {
+        "kind": "upsell_unasked",
+        "why": "Посетитель пришёл поговорить о дороге, а не за услугой, и прямо просил не продавать (9); менеджер дважды предложил листовку (8, 10) и получил отказ дважды.",
+        "evidence": [
+          8,
+          9,
+          10,
           11
         ]
       },
@@ -1624,6 +1624,7 @@
         "label": "no_business",
         "evidence": [
           1,
+          2,
           9,
           11
         ]
@@ -1635,79 +1636,79 @@
           "evidence": [
             0
           ],
-          "comment": "Поздоровалась, назвала себя и компанию."
+          "comment": "Поздоровалась, назвала себя и компанию: «Доброе утро! Я Алина, менеджер SkyNet»."
         },
         {
           "step_id": "identify",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "small_talk не требует имени."
+          "comment": "Этап не применим к small_talk."
         },
         {
           "step_id": "address",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "small_talk не требует адреса подключения."
+          "comment": "Этап не применим к small_talk."
         },
         {
           "step_id": "account_check",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Не применимо к small_talk."
+          "comment": "Этап не применим к small_talk."
         },
         {
           "step_id": "problem",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Не применимо к small_talk."
+          "comment": "Этап не применим к small_talk."
         },
         {
           "step_id": "needs",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Не применимо к small_talk."
+          "comment": "Этап не применим к small_talk."
         },
         {
           "step_id": "offer",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Не применимо к small_talk."
+          "comment": "Этап не применим к small_talk."
         },
         {
           "step_id": "cost_clarity",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Не применимо к small_talk."
+          "comment": "Этап не применим к small_talk."
         },
         {
           "step_id": "subscription",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Не применимо к small_talk."
+          "comment": "Этап не применим к small_talk."
         },
         {
           "step_id": "objection",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Не применимо к small_talk."
+          "comment": "Этап не применим к small_talk."
         },
         {
           "step_id": "ticket",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Не применимо к small_talk."
+          "comment": "Этап не применим к small_talk."
         },
         {
           "step_id": "contact",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Не применимо к small_talk."
+          "comment": "Этап не применим к small_talk."
         },
         {
           "step_id": "referral_capture",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Никто никого не рекомендовал."
+          "comment": "Никто никого не рекомендовал, реплик о рекомендации нет."
         },
         {
           "step_id": "wrap_offtopic",
@@ -1717,13 +1718,13 @@
             8,
             10
           ],
-          "comment": "Обозначила, чем может помочь (3), но вместо сворачивания дважды предлагала листовку (8, 10) и не свернула разговор без обиды — посетитель ушёл с отказом (11)."
+          "comment": "Обозначила, чем может помочь («Я по интернету, дорогами не занимаюсь», реплика 3), но не свернула разговор вежливо: вместо сворачивания дважды предложила листовку (8, 10), чем заняла посетителя и получила два отказа. Не хватило именно сворачивания без обиды и без затягивания."
         },
         {
           "step_id": "summary",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Не применимо к small_talk."
+          "comment": "Этап не применим к small_talk."
         }
       ],
       "refusal_reasons": [],
@@ -1740,19 +1741,22 @@
         "at_start": "frustrated",
         "at_end": "angry",
         "trend": "worsened",
-        "why": "Пришла с обидой на сбои и требованием отключить (реплика 1), а после отказа в пересчёте тарифа и итога «ничего не оформляем» (реплики 12, 15) сказала «Пойду к другим» (реплика 17).",
+        "why": "Пришла с требованием отключить из-за обиды на качество (реплика 1), а после отказа в пересчёте и ухода без решения сказала «Пойду к другим» (реплика 17).",
         "evidence": [
           1,
-          12,
-          15,
           17
+        ]
+      },
+      "overreach": {
+        "kind": "unrealistic_promise",
+        "why": "Менеджер пообещала «Отправлю мастера, и пересчитаю вам тариф» (реплика 10) без номера обращения и срока; регламент не гарантирует выезд «сегодня же», а пересчёт тарифа не подтверждён прайсом.",
+        "evidence": [
+          10
         ]
       },
       "outcome": {
         "label": "churn_risk",
         "evidence": [
-          1,
-          12,
           15,
           17
         ]
@@ -1773,7 +1777,7 @@
             2,
             3
           ],
-          "comment": "Спросила, как обращаться, и получила имя «Светлана»."
+          "comment": "Спросила, как обращаться, и получила имя."
         },
         {
           "step_id": "address",
@@ -1791,23 +1795,22 @@
             6,
             7
           ],
-          "comment": "Спросила телефон и сказала, что найдёт в базе, но проверка лицевого счёта и истории обращений в расшифровке не прозвучала."
+          "comment": "Запросила телефон для поиска в базе и получила его, но вслух «нашёл лицевой счёт» и проверку истории обращений не подтвердила."
         },
         {
           "step_id": "problem",
           "status": "partial",
           "evidence": [
             8,
-            9,
-            11
+            9
           ],
-          "comment": "Задала уточняющий вопрос о цене или качестве (реплика 8), но не выяснила, когда начались сбои и что уже делали; посетительница упомянула сентябрьский случай (реплика 11) без развития темы."
+          "comment": "Задала уточняющий вопрос «вопрос в цене или в качестве» и получила ответ, но не выяснила, когда началось и на каких устройствах."
         },
         {
           "step_id": "needs",
-          "status": "missed",
+          "status": "not_applicable",
           "evidence": [],
-          "comment": "Не выясняла, сколько человек пользуется, для чего нужен интернет и режим проживания."
+          "comment": "Этап не применим к cancel_threat."
         },
         {
           "step_id": "offer",
@@ -1815,7 +1818,7 @@
           "evidence": [
             10
           ],
-          "comment": "Предложила мастера и пересчёт тарифа (реплика 10), но конкретного тарифа или абонемента с названием не назвала, а затем отказалась от пересчёта (реплика 12)."
+          "comment": "Назвала отправку мастера и пересчёт тарифа, но конкретного тарифа, абонемента или номера заявки не предложила."
         },
         {
           "step_id": "cost_clarity",
@@ -1825,33 +1828,35 @@
         },
         {
           "step_id": "subscription",
-          "status": "missed",
+          "status": "not_applicable",
           "evidence": [],
-          "comment": "Абонемент на 90 или 180 дней как ответ на вопрос о цене/сезоне не предложен."
+          "comment": "Этап не применим к cancel_threat."
         },
         {
           "step_id": "objection",
-          "status": "partial",
+          "status": "missed",
           "evidence": [
             11,
             12
           ],
-          "comment": "Возражение о двух сутках без связи (реплика 11) прозвучало, но менеджер не уточнила, что за ним стоит, и ответила отказом «такой прайс» (реплика 12), не по существу претензии."
+          "comment": "Возражение про двое суток без интернета (реплика 11) осталось без уточнения; ответ «Дешевле не будет, такой прайс» (реплика 12) не отвечает по существу."
         },
         {
           "step_id": "ticket",
           "status": "missed",
-          "evidence": [],
-          "comment": "Номер заявки и срок следующего шага не названы; итог — «ничего не оформляем» (реплика 15)."
+          "evidence": [
+            15
+          ],
+          "comment": "Ни номера обращения, ни срока следующего шага не прозвучало; менеджер сама сказала «пока ничего не оформляем»."
         },
         {
           "step_id": "contact",
-          "status": "done",
+          "status": "partial",
           "evidence": [
             13,
             14
           ],
-          "comment": "Взяла телефон и проговорила, что мастер позвонит перед выездом."
+          "comment": "Телефон для связи взят и проговорён, но в контексте звонка мастера перед выездом, а не как оформленный контакт для обратной связи по обращению."
         },
         {
           "step_id": "referral_capture",
@@ -1863,7 +1868,7 @@
           "step_id": "wrap_offtopic",
           "status": "not_applicable",
           "evidence": [],
-          "comment": "Этап применим только к small_talk."
+          "comment": "Этап не применим к cancel_threat."
         },
         {
           "step_id": "summary",
@@ -1872,42 +1877,41 @@
             15,
             16
           ],
-          "comment": "Проговорила итог и спросила, не упустили ли что-то (реплика 15), посетитель согласился (реплика 16), но следующий шаг не назван — только «ничего не оформляем»."
+          "comment": "Итог проговорён и посетитель согласился, но следующий шаг не назван — «пока ничего не оформляем»."
         }
       ],
-      "refusal_reasons": [
-        {
-          "code": "trust",
-          "evidence": [
-            11,
-            12,
-            17
-          ]
-        }
-      ],
+      "refusal_reasons": [],
       "break_point": {
         "turn_idx": 12,
-        "why": "После «Дешевле не будет, такой прайс» (реплика 12) посетительница перестала спорить о цене, а в финале ушла к конкурентам (реплика 17): отказ без работы с претензией о сентябрьском сбое сломал разговор."
+        "why": "После «Дешевле не будет, такой прайс» (реплика 12) посетительница перестала спорить по существу и перешла к уходу: оставила телефон только для мастера, а в конце сказала «Пойду к другим» (реплика 17)."
       },
       "good_moves": [],
       "facts": [],
-      "insufficient": [
-        "account_check",
-        "problem"
-      ]
+      "insufficient": []
     }
   ],
+  "context_digest": "ed4d6ca66203c2de2db113a96a73da35914178cbed9fc9d01f556f05f22a30bc",
   "summary": {
     "shift_id": "kukuevo-2026-06-17",
     "total_visits": 7,
     "outcome_counts": {
-      "application": 3,
+      "application": 2,
+      "ticket": 1,
       "no_business": 2,
       "churn_risk": 2
     },
     "conversion_percent": 60,
-    "average_script_completion": 79,
+    "average_script_completion": 76,
     "step_gaps": [
+      {
+        "step_id": "offer",
+        "count": 3,
+        "visit_ids": [
+          "kukuevo-2026-06-17-v02",
+          "kukuevo-2026-06-17-v05",
+          "kukuevo-2026-06-17-v07"
+        ]
+      },
       {
         "step_id": "summary",
         "count": 3,
@@ -1918,7 +1922,24 @@
         ]
       },
       {
+        "step_id": "ticket",
+        "count": 3,
+        "visit_ids": [
+          "kukuevo-2026-06-17-v01",
+          "kukuevo-2026-06-17-v05",
+          "kukuevo-2026-06-17-v07"
+        ]
+      },
+      {
         "step_id": "account_check",
+        "count": 2,
+        "visit_ids": [
+          "kukuevo-2026-06-17-v05",
+          "kukuevo-2026-06-17-v07"
+        ]
+      },
+      {
+        "step_id": "contact",
         "count": 2,
         "visit_ids": [
           "kukuevo-2026-06-17-v05",
@@ -1934,23 +1955,7 @@
         ]
       },
       {
-        "step_id": "needs",
-        "count": 2,
-        "visit_ids": [
-          "kukuevo-2026-06-17-v04",
-          "kukuevo-2026-06-17-v07"
-        ]
-      },
-      {
         "step_id": "objection",
-        "count": 2,
-        "visit_ids": [
-          "kukuevo-2026-06-17-v05",
-          "kukuevo-2026-06-17-v07"
-        ]
-      },
-      {
-        "step_id": "offer",
         "count": 2,
         "visit_ids": [
           "kukuevo-2026-06-17-v05",
@@ -1966,21 +1971,6 @@
         ]
       },
       {
-        "step_id": "ticket",
-        "count": 2,
-        "visit_ids": [
-          "kukuevo-2026-06-17-v05",
-          "kukuevo-2026-06-17-v07"
-        ]
-      },
-      {
-        "step_id": "contact",
-        "count": 1,
-        "visit_ids": [
-          "kukuevo-2026-06-17-v05"
-        ]
-      },
-      {
         "step_id": "identify",
         "count": 1,
         "visit_ids": [
@@ -1988,10 +1978,10 @@
         ]
       },
       {
-        "step_id": "subscription",
+        "step_id": "needs",
         "count": 1,
         "visit_ids": [
-          "kukuevo-2026-06-17-v07"
+          "kukuevo-2026-06-17-v04"
         ]
       },
       {
@@ -2005,45 +1995,35 @@
     "manager_gap_matrix": {
       "Зотова": {
         "cost_clarity": 2,
+        "ticket": 3,
         "identify": 1,
+        "offer": 3,
         "summary": 3,
-        "needs": 2,
+        "needs": 1,
         "account_check": 2,
         "problem": 2,
-        "offer": 2,
         "objection": 2,
-        "ticket": 2,
-        "contact": 1,
-        "wrap_offtopic": 1,
-        "subscription": 1
+        "contact": 2,
+        "wrap_offtopic": 1
       }
     },
-    "top_refusal_reasons": [
-      {
-        "code": "trust",
-        "count": 1,
-        "visit_ids": [
-          "kukuevo-2026-06-17-v07"
-        ]
-      }
-    ],
+    "top_refusal_reasons": [],
     "good_moves": [
       {
-        "comment": "Перевёл «я подумаю» в предварительную заявку без оплаты, не дав посетителю уйти без следующего шага.",
+        "comment": "Предложила оформить предварительную заявку без оплаты, чтобы посетитель мог спокойно обсудить решение дома — сняла давление после «я подумаю».",
         "evidence": [
-          10,
           11
         ]
       },
       {
-        "comment": "Зафиксировала рекомендацию соседа с именем, улицей и участком, превратив благодарность в заявку на подключение.",
+        "comment": "Записала рекомендованного соседа с именем, улицей и участком, не упустив сарафанное радио.",
         "evidence": [
           8,
           9
         ]
       },
       {
-        "comment": "Менеджер поддержала разговор о клубнике и сене (реплики 3, 5, 7), а затем мягко обозначила свою тему и свернула беседу, не обидев посетителя (реплика 8).",
+        "comment": "Поддержала неформальный разговор о клубнике и сене, не оборвав посетителя, и мягко перевела к делу, оставив дверь открытой («заходите»).",
         "evidence": [
           3,
           5,
@@ -2052,7 +2032,7 @@
         ]
       },
       {
-        "comment": "Зафиксировала рекомендацию с улицей и участком, закрыв этап сарафанного радио.",
+        "comment": "Менеджер сам запросил данные о рекомендателе с улицей и участком и зафиксировал сарафанное радио.",
         "evidence": [
           13,
           14
@@ -2062,6 +2042,18 @@
     "next_shift_plan": [
       {
         "priority": 1,
+        "pattern": "Этап «Конкретное предложение» пропущен или выполнен частично в 3 консультациях.",
+        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Конкретное предложение» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Конкретное предложение» — не ниже 80%.",
+        "visit_ids": [
+          "kukuevo-2026-06-17-v02",
+          "kukuevo-2026-06-17-v05",
+          "kukuevo-2026-06-17-v07"
+        ]
+      },
+      {
+        "priority": 2,
         "pattern": "Этап «Итог и следующий шаг» пропущен или выполнен частично в 3 консультациях.",
         "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
         "action": "На следующей смене использовать короткий чек-лист этапа «Итог и следующий шаг» в каждой консультации.",
@@ -2073,25 +2065,15 @@
         ]
       },
       {
-        "priority": 2,
-        "pattern": "Этап «Проверка в системе» пропущен или выполнен частично в 2 консультациях.",
-        "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
-        "action": "На следующей смене использовать короткий чек-лист этапа «Проверка в системе» в каждой консультации.",
-        "target_metric": "Доля полностью выполненного этапа «Проверка в системе» — не ниже 80%.",
-        "visit_ids": [
-          "kukuevo-2026-06-17-v05",
-          "kukuevo-2026-06-17-v07"
-        ]
-      },
-      {
         "priority": 3,
-        "pattern": "Этап «Прозрачная стоимость» пропущен или выполнен частично в 2 консультациях.",
+        "pattern": "Этап «Регистрация заявки» пропущен или выполнен частично в 3 консультациях.",
         "business_impact": "Посетитель получает менее убедительное и менее конкретное предложение.",
-        "action": "На следующей смене использовать короткий чек-лист этапа «Прозрачная стоимость» в каждой консультации.",
-        "target_metric": "Доля полностью выполненного этапа «Прозрачная стоимость» — не ниже 80%.",
+        "action": "На следующей смене использовать короткий чек-лист этапа «Регистрация заявки» в каждой консультации.",
+        "target_metric": "Доля полностью выполненного этапа «Регистрация заявки» — не ниже 80%.",
         "visit_ids": [
           "kukuevo-2026-06-17-v01",
-          "kukuevo-2026-06-17-v04"
+          "kukuevo-2026-06-17-v05",
+          "kukuevo-2026-06-17-v07"
         ]
       }
     ],
