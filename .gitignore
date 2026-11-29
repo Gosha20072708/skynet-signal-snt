@@ -12,3 +12,6 @@ out/
 *.wav
 *.mp3
 .memory-main/
+
+# Временные файлы PowerPoint и Word
+~$*
