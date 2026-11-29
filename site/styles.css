@@ -72,7 +72,8 @@ select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); o
 
 .tiles {
   display: grid; gap: 1px; background: var(--line);
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  /* Шесть плиток: ряды всегда полные, пустых клеток в сетке не остаётся. */
+  grid-template-columns: repeat(2, 1fr);
   border: 1px solid var(--line); border-radius: var(--r);
   margin: 22px 0; overflow: hidden;
 }
@@ -206,6 +207,9 @@ tbody tr.sel { background: #eef3fc; }
 .foot { color: var(--muted); font-size: 12px; padding: 22px 20px 40px; border-top: 1px solid var(--line); margin-top: 24px; }
 .nodata { padding: 40px 20px; color: var(--failed); }
 code { background: var(--soft); padding: 1px 5px; border-radius: 3px; }
+
+@media (min-width: 620px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .tiles { grid-template-columns: repeat(6, 1fr); } }
 
 @media (max-width: 860px) {
   .cards { grid-template-columns: 1fr; }
