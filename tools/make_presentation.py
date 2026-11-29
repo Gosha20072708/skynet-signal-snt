@@ -43,6 +43,7 @@ TEMPLATE = ROOT / "skynet-signal-presentation-template.pptx"
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else (
     ROOT / "presentation" / "SkyNet_Signal_pitch_v3.pptx")
 SHOTS = ROOT / "presentation" / "shots"
+VIDEO = ROOT / "presentation" / "demo.mp4"
 
 # --------------------------------------------------------------------------- #
 # Фирменные константы — сняты с шаблона, не подобраны на глаз
@@ -478,12 +479,24 @@ def build(d: dict) -> None:
     text(s, LEFT + 0.3, 5.66, 3.7, 0.5, "%d%%" % d["ungrounded"], 34, LIME, bold=True)
     text(s, LEFT + 0.3, 6.22, 3.7, 0.36, "выводов без ссылки на реплику", 13, DIM)
 
-    # --- 08 место под видео: слайд шаблона, туда вставляется запись экрана ---
+    # --- 08 запись экрана: слайд шаблона, рамка ровно под видео 16:9 --------
     demo = clone_slide(prs, 3)
     retext(by_name(demo, "04 /"), "08 / %d" % TOTAL)
-    retext(by_name(demo, "[Вставьте видео"),
-           ["Демонстрация панели — 60 секунд",
-            "Смена, раскрытие визита, подсветка реплики"])
+    frame = by_name(demo, "[Вставьте видео")
+    if VIDEO.exists():
+        left, top = frame.left, frame.top
+        width, height = frame.width, frame.height
+        frame._element.getparent().remove(frame._element)
+        poster = SHOTS / "demo-poster.jpg"
+        demo.shapes.add_movie(
+            str(VIDEO), left, top, width, height,
+            poster_frame_image=str(poster) if poster.exists() else None,
+            mime_type="video/mp4")
+    else:
+        # Файл лежит вне git: 7 МБ видео уже вшиты в саму презентацию.
+        retext(frame, ["Демонстрация панели — 60 секунд",
+                       "Смена, раскрытие визита, подсветка реплики"])
+        print("внимание: presentation/demo.mp4 не найден, слайд 08 остался пустым")
 
     # --- 09 скриншот панели -------------------------------------------------
     s = slide_light(prs, 9, "Что видит руководитель")
