@@ -47,4 +47,4 @@ python tools\check_docs.py
 ```
 
 Проверка сверяет ключевые числа с `data/index.json`, обязательные разделы и
-локальные Markdown-ссылки. Она запускается автоматически в GitHub Actions.
+локальные Markdown-ссылки. Запускайте её вручную перед commit и push.

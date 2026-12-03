@@ -31,7 +31,6 @@ CURRENT_DOCS = [
 ]
 REQUIRED = CURRENT_DOCS + [
     ROOT / "data" / "index.json",
-    ROOT / ".github" / "workflows" / "docs-consistency.yml",
 ]
 LINK_RE = re.compile(r"(?<!!)\[[^]]+\]\(([^)]+)\)")
 
