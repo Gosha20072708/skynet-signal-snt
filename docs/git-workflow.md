@@ -1,118 +1,85 @@
-# Git: ветка, push и Pull Request
+# Git-процесс SkyNet Signal
 
-Для всего MVP достаточно одной ветки `feature/mvp`. Дополнительные ветки нужны
-только если несколько участников одновременно делают независимые изменения.
+## Актуальное правило
 
-## Что нельзя коммитить
+Законченные изменения не остаются только локально. После реализации, тестов и
+обновления документации выполните commit и push.
 
-В `.gitignore` уже добавлены:
+- По умолчанию для последовательной работы владельца проекта используется `main`.
+- При параллельной работе, эксперименте или рискованном изменении создайте ветку
+  `<ник>/<короткая-задача>` и PR в `main`.
+- Не перезаписывайте и не удаляйте чужие незакоммиченные изменения.
 
-- `.env` с ключом AI Studio;
-- `.venv/`;
-- `.presentation-build/`;
-- `cache/`;
-- `store.sqlite`;
-- `__pycache__/`, `*.pyc` и логи.
-
-Перед каждым commit проверяйте, что `.env` не попал в staged files.
-
-## Текущий репозиторий
-
-Сейчас `main` совпадает с `origin/main`, а MVP находится в незакоммиченных
-изменениях. Поэтому сначала создайте ветку прямо из текущего состояния:
+## Перед началом
 
 ```powershell
-git switch -c feature/mvp
+git status --short
+git pull --ff-only
+git log -5 --oneline
+gh pr list --state open
 ```
 
-Никакой `git stash` перед этой командой не нужен: незакоммиченные изменения
-останутся в рабочей папке и перейдут вместе с вами в новую ветку.
+Сначала прочитайте `PROJECT_STATE.md`. Старые ветки, PR и файлы `memory/` не
+являются доказательством, что задача всё ещё актуальна.
 
-## Подготовка коммита
-
-Добавляйте файлы осознанно, не через слепой `git add .`:
+## Перед commit
 
 ```powershell
-git add .gitignore README.md .env.example requirements.txt
-git add app audio core demo docs llm out tests tools
-git add eval/run_eval.py
-git add presentation/SkyNet_Signal_pitch_v2.pptx
-git add skynet-signal-presentation-template.pptx
-```
-
-Проверьте состав:
-
-```powershell
-git status
-git diff --cached --stat
-git diff --cached --check
-git diff --cached --name-only
-```
-
-В списке не должно быть `.env`, `.venv`, `cache` или `.presentation-build`.
-
-## Проверки перед commit
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-python -m unittest discover -s tests -v
+git status --short
+git diff --check
+python -m pytest -q
 python tools\check_isolation.py
-python eval\run_eval.py
+python tools\check_docs.py
 ```
 
-После успешных проверок:
+Запускайте релевантное подмножество, если полный набор не относится к изменению,
+и перечислите фактически выполненные проверки.
+
+Добавляйте файлы осознанно:
 
 ```powershell
-git commit -m "feat: add SkyNet Signal MVP"
-git push -u origin feature/mvp
+git add README.md PROJECT_STATE.md AGENTS.md docs tools tests
+git diff --cached --stat
+git diff --cached
 ```
 
-Флаг `-u` связывает локальную ветку с удалённой. Дальше в этой ветке достаточно
-обычного `git push`.
+Нельзя коммитить:
 
-## Создание Pull Request
+- `.env` и API-ключи;
+- `.venv/`, `__pycache__/`, `*.pyc`;
+- `store.sqlite`;
+- локальный `cache/`;
+- случайные логи, временные файлы и несогласованные медиа.
 
-После push GitHub обычно показывает кнопку `Compare & pull request`. Если её нет:
-
-1. Откройте репозиторий `eeioan/skynet-signal-snt` на GitHub.
-2. Перейдите в `Pull requests` и нажмите `New pull request`.
-3. Укажите `base: main` и `compare: feature/mvp`.
-4. Заголовок: `SkyNet Signal MVP`.
-5. Проверьте вкладки `Files changed` и `Checks`.
-6. Создайте PR. Не нажимайте merge, пока команда не просмотрит изменения.
-
-Рекомендуемое описание PR:
-
-```markdown
-## Что сделано
-
-- анализ консультаций через GigaChat 4;
-- обработка аудио через SaluteSpeech;
-- проверяемые evidence по индексам реплик;
-- сводка смены и план действий;
-- Streamlit-интерфейс и офлайн-демо;
-- документация по запуску и архитектуре.
-
-## Проверка
-
-- `python -m unittest discover -s tests -v`
-- `python tools/check_isolation.py`
-- `python eval/run_eval.py`
-
-## Демо
-
-`python -m streamlit run app/streamlit_app.py`, затем открыть смену
-`kukuevo-2026-06-11` без принудительного перезапуска анализа.
-```
-
-## После merge
-
-Обновите локальный `main` и удалите рабочую ветку:
+## Прямой push
 
 ```powershell
-git switch main
-git pull --ff-only origin main
-git branch -d feature/mvp
+git commit -m "docs: synchronize project handoff"
+git push origin main
 ```
 
-Удалить ветку на GitHub можно кнопкой `Delete branch` в закрытом PR.
+## Ветка и PR
+
+```powershell
+git checkout -b <ник>/<задача>
+git push -u origin <ник>/<задача>
+gh pr create --fill --base main
+```
+
+В описании PR укажите:
+
+- что изменено;
+- как воспроизвести;
+- какие проверки запускались;
+- какие документы обновлены;
+- известные ограничения.
+
+## После push
+
+```powershell
+git status --short
+git log -1 --oneline
+```
+
+В итоговом сообщении дайте SHA commit. Если push не выполнен, нельзя писать, что
+задача полностью завершена.
