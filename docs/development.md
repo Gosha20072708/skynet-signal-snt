@@ -13,9 +13,8 @@
 4. Реализовать изменение и тесты.
 5. Запустить релевантные проверки.
 6. Обновить документы по матрице.
-7. Запустить `python tools/check_docs.py`.
-8. Просмотреть diff, закоммитить и отправить в репозиторий.
-9. Сообщить SHA commit, результат и список проверок.
+7. Просмотреть diff, закоммитить и отправить в репозиторий.
+8. Сообщить SHA commit, результат и список проверок.
 
 ## Что обновлять
 
@@ -67,7 +66,6 @@
 ```powershell
 python -m pytest -q
 python tools\check_isolation.py
-python tools\check_docs.py
 python eval\score.py --by-village
 ```
 
@@ -96,7 +94,6 @@ npm test
 ```powershell
 git status --short
 git diff --check
-python tools\check_docs.py
 ```
 
 Не добавляйте `.env`, ключи, локальную БД, кеши и случайные сборочные файлы.

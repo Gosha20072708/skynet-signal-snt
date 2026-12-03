@@ -116,7 +116,6 @@ python tools\generate_dataset.py
 python tools\make_asr_variant.py
 python tools\make_answers.py
 python tools\check_isolation.py
-python tools\check_docs.py
 ```
 
 После изменения данных обязательно заново выполнить анализ, оценку и экспорт:

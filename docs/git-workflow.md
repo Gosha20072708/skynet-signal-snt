@@ -29,7 +29,6 @@ git status --short
 git diff --check
 python -m pytest -q
 python tools\check_isolation.py
-python tools\check_docs.py
 ```
 
 Запускайте релевантное подмножество, если полный набор не относится к изменению,

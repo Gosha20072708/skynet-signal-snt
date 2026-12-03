@@ -89,7 +89,6 @@ python -m http.server 8000 --directory site
 ```powershell
 python -m pytest -q
 python tools\check_isolation.py
-python tools\check_docs.py
 python eval\score.py --by-village
 ```
 

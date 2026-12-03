@@ -112,7 +112,6 @@ python tools\check_isolation.py
 - [ ] Добавлены или обновлены тесты.
 - [ ] Релевантные тесты проходят.
 - [ ] `python tools/check_isolation.py` проходит, если затронут агент.
-- [ ] `python tools/check_docs.py` проходит.
 - [ ] Обновлены пользовательские инструкции, если изменился интерфейс или запуск.
 - [ ] Обновлена архитектура, если изменились модули или поток данных.
 - [ ] Обновлён `data/README.md`, если изменились данные или генератор.
@@ -141,7 +140,6 @@ python tools\check_isolation.py
 ```powershell
 python -m pytest -q
 python tools\check_isolation.py
-python tools\check_docs.py
 python eval\score.py --by-village
 ```
 

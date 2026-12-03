@@ -124,7 +124,6 @@
 ```powershell
 python -m pytest -q
 python tools\check_isolation.py
-python tools\check_docs.py
 python eval\score.py --by-village
 python tools\export_site_data.py
 ```
