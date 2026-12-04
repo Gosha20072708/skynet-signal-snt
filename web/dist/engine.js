@@ -6,18 +6,23 @@ const POS=new Set(['application','ticket','resolved_onsite']);
 const NEG=new Set(['thinking','rejected','churn_risk']);
 const ASSESSED=new Set(['done','partial','missed']);
 const GAP=new Set(['partial','missed']);
+export function availableDates(records,site='all'){return [...new Set(records.filter(r=>site==='all'||r.village===site).map(r=>r.date).filter(validDate))].sort();}
+export function cleanEvents(events){return (Array.isArray(events)?events:[]).filter(e=>e&&typeof e==='object'&&typeof e.id==='string'&&e.id.length<=180&&typeof e.title==='string'&&e.title.trim()&&e.title.length<=120&&validDate(e.date)&&Object.hasOwn(STEPS,e.step)&&Number.isInteger(e.days)&&e.days>=1&&e.days<=90&&typeof e.manager==='string'&&typeof e.site==='string'&&(e.demo==null||typeof e.demo==='boolean')).map(e=>({...e,demo:e.demo===true}));}
+export function mergeRecords(existing,incoming){const rows=new Map(existing.map(r=>[r.visit_id,r]));let added=0,updated=0;for(const r of incoming){const old=rows.get(r.visit_id);if(old){if(!r.analysis&&old.analysis&&JSON.stringify({...r,analysis:null,fingerprint:null})===JSON.stringify({...old,analysis:null,fingerprint:null}))continue;if(old.fingerprint!==r.fingerprint)updated++;}else added++;rows.set(r.visit_id,r);}if(rows.size>3000)throw Error('В наборе может быть не больше 3000 консультаций');return{records:[...rows.values()],added,updated};}
+export function timeSeries(records,start,end){if(!validDate(start)||!validDate(end)||start>end)return[];const span=Math.round((Date.parse(end)-Date.parse(start))/86400000)+1,step=Math.max(1,Math.ceil(span/60)),bins=[];for(let i=0;i<span;i+=step){const from=addDays(start,i),to=addDays(start,Math.min(span-1,i+step-1));bins.push({date:from,end:to,...aggregate(records.filter(r=>r.date>=from&&r.date<=to))});}return bins;}
+export function csvStats(records){const rows=availableDates(records).map(date=>({date,...aggregate(records.filter(r=>r.date===date))}));const undated=records.filter(r=>!r.date);if(undated.length)rows.push({date:'Без даты',...aggregate(undated)});return '\uFEFFДата;Консультаций;Положительный итог;Без решения;Следующий контакт;Не по делу;Нет анализа\n'+rows.map(r=>[r.date,r.total,...Object.keys(GROUPS).map(k=>r.groups[k])].join(';')).join('\n');}
 export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const group=r=>!r.analysis?'unknown':POS.has(r.analysis.outcome.label)?'positive':NEG.has(r.analysis.outcome.label)?'negative':r.analysis.outcome.label==='promised_callback'?'pending':'other';
 export const pct=(n,d)=>d?100*n/d:null;
 export const fmtPct=v=>v==null?'—':`${Math.round(v)}%`;
-export function validDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T12:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===s;}
+export function validDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s)||s<'1900-01-01'||s>'2199-12-31')return false;const d=new Date(s+'T12:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===s;}
 export function addDays(day,n){if(!validDate(day))throw Error('Некорректная дата');const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
 export const dateLabel=s=>validDate(s)?new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z')):'Дата не указана';
 export const shortDate=s=>validDate(s)?`${s.slice(8,10)}.${s.slice(5,7)}`:'Без даты';
 export function periodRange(anchor,period){return [addDays(anchor,period==='day'?0:period==='week'?-6:-29),anchor];}
 export function filterRecords(records,{site='all',anchor,period='week',query='',outcome='all',manager='all'}={}){
- const range=validDate(anchor)?periodRange(anchor,period):null;const dated=records.some(r=>validDate(r.date));const q=query.trim().toLowerCase();
- return records.filter(r=>(site==='all'||r.village===site)&&(manager==='all'||r.manager===manager)&&(!dated||r.date&&(!range||r.date>=range[0]&&r.date<=range[1]))&&(outcome==='all'||group(r)===outcome||r.analysis?.outcome.label===outcome)&&(!q||[r.visit_id,r.village,r.manager,...r.turns.map(t=>t.text)].join(' ').toLowerCase().includes(q)));
+ const range=validDate(anchor)&&!['all','undated'].includes(period)?periodRange(anchor,period):null;const dated=records.some(r=>validDate(r.date));const q=query.trim().toLowerCase();
+ return records.filter(r=>(site==='all'||r.village===site)&&(manager==='all'||r.manager===manager)&&(period==='undated'?!r.date:period==='all'||!dated||r.date&&(!range||r.date>=range[0]&&r.date<=range[1]))&&(outcome==='all'||group(r)===outcome||r.analysis?.outcome.label===outcome)&&(!q||[r.visit_id,r.village,r.manager,...r.turns.map(t=>t.text)].join(' ').toLowerCase().includes(q)));
 }
 export function aggregate(records,reviews={}){
  const groups=Object.fromEntries(Object.keys(GROUPS).map(k=>[k,0]));let assessed=0,success=0,applications=0;const gaps=new Map();
@@ -74,12 +79,13 @@ function normalizeRecord(visit,analysis,shift={}){
  const day=shift.date||visit.date||null;assert(!day||validDate(day),'Некорректная дата смены');return{visit_id:id,shift_id:String(shift.shift_id||visit.shift_id||id),village:String(shift.village||visit.village||'СНТ не указано'),manager:String(visit.manager||shift.manager||'Менеджер не указан'),coverage:shift.coverage||visit.coverage||null,date:day,started_at:visit.started_at||null,turns,analysis:normalized};
 }
 export async function normalizePayload(payload){const rows=[];let sourceName='Загруженный разбор';
+ if(payload?.buckets_meta&&payload?.periods&&Array.isArray(payload.visits))throw Error('Это сокращённый экспорт read-only панели: в нём нет полного чек-листа. Загрузите JSON из out/ (shift + analyses) или файл web/scripts/export_project.py.');
  function addShift(shift,analyses=[]){assert(shift&&Array.isArray(shift.visits),'Нет списка консультаций');const byId=new Map();for(const a of analyses){assert(!byId.has(a.visit_id),'Повторяющиеся разборы');byId.set(a.visit_id,a);}const ids=new Set(shift.visits.map(v=>v.visit_id));for(const id of byId.keys())assert(ids.has(id),'Разбор без исходного разговора');for(const visit of shift.visits)rows.push(normalizeRecord(visit,byId.get(visit.visit_id),shift));}
  if(payload?.schemaVersion===1&&Array.isArray(payload.records)){sourceName=String(payload.title||sourceName);for(const r of payload.records)rows.push(normalizeRecord(r,r.analysis,r));}
- else if(Array.isArray(payload)){for(const s of payload)addShift(s.shift||s,s.analyses||[]);}
+ else if(Array.isArray(payload)){for(const s of payload){if(s?.turns)rows.push(normalizeRecord(s,s.analysis,s));else if(s?.visit)rows.push(normalizeRecord(s.visit,s.analysis,s.shift||{}));else addShift(s?.shift||s,s?.analyses||[]);}}
+ else if(payload?.visit)rows.push(normalizeRecord(payload.visit,payload.analysis,payload.shift||{}));
  else if(payload?.shift)addShift(payload.shift,payload.analyses||[]);
  else if(payload?.visits)addShift(payload,payload.analyses||[]);
- else if(payload?.visit)rows.push(normalizeRecord(payload.visit,payload.analysis,payload.shift||{}));
  else if(payload?.shifts){for(const s of payload.shifts)addShift(s.shift||s,s.analyses||[]);}
  else if(payload?.turns)rows.push(normalizeRecord(payload,null,{}));else throw Error('Не найден поддерживаемый формат разборов');
  assert(rows.length&&rows.length<=3000,'Допустимо от 1 до 3000 консультаций');assert(new Set(rows.map(r=>r.visit_id)).size===rows.length,'Повторяются ID консультаций');

@@ -27,7 +27,7 @@ test('UI opens a specific visit from overview and review survives navigation',as
  assert.match(d.querySelector('#app').textContent,/Оценка подтверждена/);
  d.querySelector('[data-action="back-dialogues"]').click();assert.ok(d.querySelector('table'));
  d.querySelector('a[href="#coaching"]').click();await until(()=>d.querySelector('#page-crumb').textContent==='После инструктажа');assert.match(d.querySelector('#app').textContent,/До|ДО/);
- assert.equal(Object.values(JSON.parse(w.localStorage.getItem('skynet-signal-v1')).reviews)[0],'confirmed');
+ assert.equal(Object.values(JSON.parse(w.localStorage.getItem('skynet-signal-v1-workspace')).reviews)[0],'confirmed');
  }finally{dom.window.close();}
 });
 test('UI changes date period and source; raw inputs never show an invented outcome',async()=>{
@@ -48,6 +48,6 @@ test('JSON import rejects bogus references and accepts pipeline JSON',async()=>{
  const importFile=async payload=>{Object.defineProperty(d.querySelector('#file-input'),'files',{value:[{name:'shift.json',size:100,text:async()=>JSON.stringify(payload)}],configurable:true});d.querySelector('#file-input').dispatchEvent(new w.Event('change'));await tick();await tick();};
  const payload={shift:{shift_id:r.shift_id,date:r.date,village:r.village,visits:[r]},analyses:[r.analysis]};
  const bad=structuredClone(payload);bad.analyses[0].outcome.evidence=[9999];await importFile(bad);assert.match(d.querySelector('#toast').textContent,/не загружен/);
- await importFile(payload);assert.equal(d.querySelector('.kpi-value').textContent,'1');assert.match(w.localStorage.getItem('skynet-signal-v1-data'),/shift.json/);
+ await importFile(payload);assert.equal(d.querySelector('.kpi-value').textContent,'1');assert.match(w.localStorage.getItem('skynet-signal-v1-workspace'),/shift.json/);
  }finally{dom.window.close();}
 });
