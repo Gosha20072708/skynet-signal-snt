@@ -20,9 +20,12 @@ export function addDays(day,n){if(!validDate(day))throw Error('Некоррек�
 export const dateLabel=s=>validDate(s)?new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z')):'Дата не указана';
 export const shortDate=s=>validDate(s)?`${s.slice(8,10)}.${s.slice(5,7)}`:'Без даты';
 export function periodRange(anchor,period){return [addDays(anchor,period==='day'?0:period==='week'?-6:-29),anchor];}
-export function filterRecords(records,{site='all',anchor,period='week',query='',outcome='all',manager='all'}={}){
- const range=validDate(anchor)&&!['all','undated'].includes(period)?periodRange(anchor,period):null;const dated=records.some(r=>validDate(r.date));const q=query.trim().toLowerCase();
- return records.filter(r=>(site==='all'||r.village===site)&&(manager==='all'||r.manager===manager)&&(period==='undated'?!r.date:period==='all'||!dated||r.date&&(!range||r.date>=range[0]&&r.date<=range[1]))&&(outcome==='all'||group(r)===outcome||r.analysis?.outcome.label===outcome)&&(!q||[r.visit_id,r.village,r.manager,...r.turns.map(t=>t.text)].join(' ').toLowerCase().includes(q)));
+export function checkedRange(start,end){if(!validDate(start)||!validDate(end))throw Error('Укажите обе даты периода');if(start>end)throw Error('Начало периода должно быть не позже окончания');return[start,end];}
+export function monthShift(month,offset){if(!validDate(month))throw Error('Некорректный месяц');const d=new Date(month.slice(0,7)+'-01T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+offset);const value=d.toISOString().slice(0,10);return validDate(value)?value:null;}
+export function calendarDays(month){if(!validDate(month))throw Error('Некорректный месяц');const first=month.slice(0,7)+'-01',d=new Date(first+'T12:00:00Z'),offset=(d.getUTCDay()+6)%7,count=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();return [...Array(offset).fill(null),...Array.from({length:count},(_,i)=>first.slice(0,8)+String(i+1).padStart(2,'0'))];}
+export function filterRecords(records,{site='all',anchor,period='week',start,end,query='',outcome='all',manager='all'}={}){
+ const range=period==='custom'?checkedRange(start,end):validDate(anchor)&&!['all','undated'].includes(period)?periodRange(anchor,period):null;const dated=records.some(r=>validDate(r.date));const q=query.trim().toLowerCase();
+ return records.filter(r=>(site==='all'||r.village===site)&&(manager==='all'||r.manager===manager)&&(period==='undated'?!r.date:period==='all'||(!dated&&period!=='custom')||r.date&&(!range||r.date>=range[0]&&r.date<=range[1]))&&(outcome==='all'||group(r)===outcome||r.analysis?.outcome.label===outcome)&&(!q||[r.visit_id,r.village,r.manager,...r.turns.map(t=>t.text)].join(' ').toLowerCase().includes(q)));
 }
 export function aggregate(records,reviews={}){
  const groups=Object.fromEntries(Object.keys(GROUPS).map(k=>[k,0]));let assessed=0,success=0,applications=0;const gaps=new Map();
